@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.80cm,y=.56cm,>=stealth,line cap=round]
+\node[draw=flowerblue,fill=flowerice,rounded corners=2pt,inner sep=4pt] (centre) at (5.85,0) {$\dim V_6=8$};
+\foreach \i/\d in {0/1,1/2,2/4,3/6,4/7}{
+  \node[inner sep=1pt] (l\i) at (\i,1) {$\d$};
+  \node[inner sep=1pt] (r\i) at (\i,-1) {$\d$};
+}
+\foreach \a/\b in {0/1,1/2,2/3,3/4}
+  {\draw[->,flowerblue] (l\a)--(l\b); \draw[->,flowerblue] (r\a)--(r\b);}
+\draw[->,flowerblue] (l4)--(centre);
+\draw[->,flowerblue] (r4)--(centre);
+\node[anchor=east,font=\small] at (-.35,1) {Left flag};
+\node[anchor=east,font=\small] at (-.35,-1) {Right flag};
+\end{tikzpicture}

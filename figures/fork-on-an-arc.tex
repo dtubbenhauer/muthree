@@ -1,0 +1,32 @@
+% One matching arc with its ends on the lower boundary of the web disk.
+% The signs determine the orientations in all three pictures.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+    web/.style={draw=flowerblue,line width=1.05pt,line cap=round,line join=round},
+    boundary/.style={draw=black!35,line width=.4pt},
+    move/.style={draw=black!80,line width=.6pt,-{Stealth[length=4pt]}},
+    sign/.style={below=1pt,inner sep=0pt,font=\small}]
+  \foreach \offset/\stage in {0/0,4.2/1,8.4/2}{
+    \begin{scope}[xshift=\offset cm]
+      \draw[boundary] (-1.15,0)--(1.15,0);
+      \draw[web] (-.72,0)--(-.72,.58)
+        .. controls (-.72,1.37) and (.48,1.37) .. (.48,.58);
+      \node[sign] at (-.72,0) {$+$};
+      \ifcase\stage
+        \draw[web] (.48,.58)--(.48,0);
+        \node[sign] at (.48,0) {$-$};
+      \or
+        \draw[web] (.48,.58) .. controls (.39,.38) and (.14,.26) .. (.14,0)
+                   (.48,.58) .. controls (.57,.38) and (.82,.26) .. (.82,0);
+        \node[sign] at (.14,0) {$+$};
+        \node[sign] at (.82,0) {$+$};
+      \or
+        \draw[web] (.48,.58) .. controls (.17,.48) and (.17,.31) .. (.48,.19)
+                              .. controls (.79,.31) and (.79,.48) .. cycle;
+        \draw[web] (.48,.19)--(.48,0);
+        \node[sign] at (.48,0) {$-$};
+      \fi
+    \end{scope}
+  }
+  \draw[move] (1.25,.60)--(2.85,.60) node[midway,above=3pt,font=\small] {graft};
+  \draw[move] (5.45,.60)--(7.05,.60) node[midway,above=3pt,font=\small] {graft back};
+\end{tikzpicture}

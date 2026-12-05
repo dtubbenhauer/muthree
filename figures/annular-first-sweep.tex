@@ -1,0 +1,44 @@
+% First forward sweep at m=4, positions 0,...,6, with the seam after 6.
+\begingroup
+\tikzset{
+  web/.style={draw=flowerblue,line width=.9pt,line cap=round,line join=round},
+  seam/.style={draw=flowerred,thin,dashed},
+  crossing strand/.style={web,draw=orange!75!black,line width=1.25pt}
+}
+% x=-.6 and x=6.4 meet at angle 90; the radius increases with height.
+\begin{tikzpicture}[font=\small,baseline=(current bounding box.center)]
+  \draw[black!25,thin] (0,0) circle[radius=.84cm] circle[radius=2.32cm];
+  \draw[seam] (90:.84)--(90:2.32);
+  \draw[web] (59.143:.89)--(59.143:2.28);
+  \draw[web] (-95.143:1.54)--(-95.143:2.28);
+  \draw[web] plot[domain=0:3,samples=32,variable=\sweepx]
+    ({90-360*(\sweepx+.6)/7}:{.89+.52*(.5+.25*\sweepx)});
+  \draw[crossing strand] plot[domain=3:7,samples=44,variable=\sweepx]
+    ({90-360*(\sweepx+.6)/7}:{.89+.52*(.5+.25*\sweepx)});
+  \foreach \angle/\radius in {59.143/1.15,-95.143/1.54,59.143/2.06}{
+    \fill[flowerblue] (\angle:\radius) circle[radius=1.25pt];
+  }
+  \node[inner sep=1pt] at (59.143:.62) {$9$};
+  \node[inner sep=1pt] at (59.143:2.48) {$8$};
+  \node[inner sep=1pt] at (-95.143:2.5) {$1$};
+  \node[text=orange!75!black,inner sep=1pt] at (153:1.64) {$4$};
+\end{tikzpicture}\hspace{.9cm}%
+\begin{tikzpicture}[x=9.5mm,y=8mm,font=\small,
+                    baseline=(current bounding box.center)]
+  \draw[seam] (-.6,-.10)--(-.6,2.70);
+  \draw[seam] (6.4,-.10)--(6.4,2.70);
+  \draw[web] (0,0)--(0,2.68);
+  \draw[web] (0,.50)--(3,1.25);
+  \draw[crossing strand] (3,1.25)--(6.4,2.10);
+  \draw[web] (3,1.25)--(3,2.68);
+  \draw[crossing strand] (-.6,2.10)--(0,2.25);
+  \foreach \x/\y in {0/.50,3/1.25,0/2.25}
+    \fill[flowerblue] (\x,\y) circle[radius=1.25pt];
+  \node[below] at (0,0) {$9$};
+  \node[above] at (0,2.68) {$8$};
+  \node[above] at (3,2.68) {$1$};
+  \node[right] at (0,1.58) {$4$};
+  \node[above] at (1.35,.84) {$5$};
+  \node[above,text=orange!75!black] at (4.9,1.73) {$4$};
+\end{tikzpicture}
+\endgroup

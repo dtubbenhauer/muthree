@@ -1,0 +1,64 @@
+% Vertical height is foam time. The lower and upper tripods are parallel
+% copies in an oblique projection of the cylinder on a source.
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+    web edge/.style={draw=flowerblue,line width=.9pt},
+    side/.style={draw=flowerblue!70,line width=.45pt},
+    hidden/.style={draw=flowerblue!75,dash pattern=on 1.25pt off 1.35pt,line width=.43pt},
+    web arrow/.style={draw=flowerblue,line width=.7pt,-{Stealth[length=3.8pt,width=3.3pt]}},
+    surface/.style={draw=flowerblue,line width=.65pt},
+    picture label/.style={font=\small,inner sep=1pt}]
+  \path[use as bounding box] (-.35,-.70) rectangle (13.55,3.32);
+  \draw[black!65,-{Stealth[length=4pt]}] (.03,.44)--(.03,2.39);
+  \node[font=\scriptsize,rotate=90,above] at (.00,1.39) {time};
+
+  % Three strips, one for each edge of Y. Draw the front strip last.
+  \coordinate (B) at (2.51,.58);   \coordinate (T) at (2.51,2.78);
+  \coordinate (LB) at (.91,.96);   \coordinate (LT) at (.91,3.16);
+  \coordinate (RB) at (4.00,1.06); \coordinate (RT) at (4.00,3.26);
+  \coordinate (FB) at (3.23,-.02); \coordinate (FT) at (3.23,2.18);
+  \fill[flowerice] (B)--(LB)--(LT)--(T)--cycle;
+  \fill[flowerblue!20] (B)--(RB)--(RT)--(T)--cycle;
+  \draw[side] (LB)--(LT) (RB)--(RT);
+  \draw[web edge] (B)--(LB) (T)--(LT) (B)--(RB) (T)--(RT);
+  \fill[flowerpale] (B)--(FB)--(FT)--(T)--cycle;
+  \draw[side] (FB)--(FT);
+  \draw[hidden] (B)--(3.23,.812);
+  \draw[web edge] (B)--(FB) (T)--(FT);
+  \draw[flowerred,line width=1.1pt] (B)--(T);
+  \foreach \c/\l/\r/\f in {B/LB/RB/FB,T/LT/RT/FT}{%
+    \foreach \w in {\l,\r,\f}{%
+      \draw[web arrow] ($(\c)!.59!(\w)$)--($(\c)!.70!(\w)$);
+    }%
+    \fill[flowerblue] (\c) circle[radius=1.0pt];
+  }
+  \node[picture label] at (2.42,-.44) {identity on the tripod $Y$};
+
+  % The reflected upper disk is read as a cap; its rear rim is hidden.
+  \begin{scope}[shift={(7.52,0)}]
+    \path[surface,top color=flowerice,bottom color=flowerblue!19]
+      (-.83,1.19) .. controls (-.80,.72) and (-.49,.28) .. (0,.28)
+      .. controls (.49,.28) and (.80,.72) .. (.83,1.19)
+      .. controls (.52,.91) and (-.52,.91) .. cycle;
+    \path[surface,fill=flowerice!55] (0,1.19) ellipse [x radius=.83,y radius=.22];
+    \fill[black!85] (-.22,.66) circle[radius=1.85pt];
+    \path[surface,top color=flowerice!50,bottom color=flowerblue!18]
+      (-.83,1.98) .. controls (-.80,2.45) and (-.49,2.89) .. (0,2.89)
+      .. controls (.49,2.89) and (.80,2.45) .. (.83,1.98)
+      .. controls (.52,1.69) and (-.52,1.69) .. cycle;
+    \draw[hidden] (.83,1.98) .. controls (.52,2.27) and (-.52,2.27) .. (-.83,1.98);
+    \node[picture label,anchor=east] at (-1.02,2.31) {$\varepsilon$};
+    \node[picture label,anchor=east] at (-1.02,.76) {$\eta_{\bullet}$};
+    \node[picture label] at (0,-.44) {cup and cap};
+  \end{scope}
+  \draw[black!65,-{Stealth[length=4pt]}] (8.95,1.55)--(10.11,1.55);
+  \node[font=\scriptsize,above] at (9.53,1.56) {glue};
+
+  % A dotted sphere. The dashed equator is the circle of composition.
+  \begin{scope}[shift={(11.84,1.55)}]
+    \path[surface,top color=flowerice!40,bottom color=flowerblue!28,shading angle=18]
+      (0,0) circle[radius=1.08];
+    \draw[hidden] (0,0) ellipse[x radius=1.08,y radius=.23];
+    \fill[black!85] (-.26,-.49) circle[radius=1.85pt];
+    \node[picture label] at (0,-1.99) {$\varepsilon\circ\eta_{\bullet}$};
+  \end{scope}
+\end{tikzpicture}

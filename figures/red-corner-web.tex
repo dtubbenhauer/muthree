@@ -1,0 +1,67 @@
+% The three red contacts cross alternate sides of the face at v.
+% Only the remaining top interval belongs to the exterior rim.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+ line cap=round,line join=round,font=\small,
+ web/.style={draw=flowerblue,line width=.86pt},
+ red/.style={draw=flowerred,line width=.75pt},
+ contact/.style={red,dash pattern=on 2.6pt off 1.7pt},
+ direction/.style={draw=flowerred,line width=.60pt,-{Stealth[length=3pt,width=2.7pt]}},
+ gray/.style={draw=black!64,line width=.86pt},
+ src/.style={circle,draw=flowerblue,fill=flowerblue,line width=.4pt,
+             minimum size=2.6pt,inner sep=0pt},
+ snk/.style={circle,draw=flowerblue,fill=white,line width=.65pt,
+             minimum size=2.6pt,inner sep=0pt},
+ lab/.style={inner sep=1.0pt}]
+
+ % A cropped part of the original polygon, with its single interior chord.
+ \begin{scope}
+   \node[lab,text=black!65] at (0,.80) {exterior};
+   \draw[red] (-1.23,.22)--(1.23,.22) (0,.22)--(0,-.90);
+   \fill[flowerred] (0,.22) circle[radius=1.5pt];
+   \node[lab,above right] at (0,.24) {$v$};
+   \node[lab] at (-.57,-.29) {$C_1$};
+   \node[lab] at (.57,-.29) {$C_2$};
+   \node[lab] at (0,-1.21) {polygon corner};
+   \node[lab] at (0,-1.54) {$d=3$};
+ \end{scope}
+
+ \foreach \shift/\marked in {4.35/0,8.83/1}{
+   \begin{scope}[xshift=\shift cm]
+     \coordinate (a) at (-.76,.60); \coordinate (b) at (.76,.60);
+     \coordinate (c) at (.76,-.08); \coordinate (d) at (.27,-.64);
+     \coordinate (e) at (-.27,-.64); \coordinate (f) at (-.76,-.08);
+     \ifnum\marked=1\relax
+       \fill[flowerpale] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+     \else
+       \fill[flowerice] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+     \fi
+     \draw[web] (a)--(b)--(c)--(d)--(e)--(f)--cycle
+         (a)--(-1.28,.60) (b)--(1.28,.60)
+         (c)--(1.23,-.25) (f)--(-1.23,-.25)
+         (e)--(-.44,-.93) (d)--(.44,-.93);
+
+     \draw[contact] (-1.24,.22)--(1.24,.22) (0,.22)--(0,-.92);
+     \draw[direction] (-.56,.22)--(-.33,.22);
+     \draw[direction] (0,-.08)--(0,-.32);
+     \ifnum\marked=1\relax
+       \draw[direction] (.32,.22)--(.55,.22);
+       \fill[flowerred] (0,.22) circle[radius=1.6pt];
+       \draw[gray] (-.28,.60)--(-.42,1.08) (.28,.60)--(.42,1.08);
+       \draw[gray,-{Stealth[length=3.1pt,width=3pt]}] (-.409,1.042)--(-.336,.792);
+       \draw[gray,-{Stealth[length=3.1pt,width=3pt]}] (.304,.682)--(.380,.945);
+       \node[snk] at (-.28,.60) {}; \node[src] at (.28,.60) {};
+       \node[lab] at (0,1.24) {gray pair};
+       \node[lab] at (0,-1.21) {marked, $2d+2=8$ sides};
+       \node[lab] at (0,-1.54) {outdegree $d-1=2$};
+     \else
+       \draw[direction] (.56,.22)--(.33,.22);
+       \draw[flowerred,fill=white,line width=.70pt] (0,.22) circle[radius=1.5pt];
+       \node[lab] at (0,.83) {rim};
+       \node[lab] at (0,-1.21) {unmarked, $2d=6$ sides};
+       \node[lab] at (0,-1.54) {outdegree $d-2=1$};
+     \fi
+     \foreach \v in {a,c,e}{\node[src] at (\v) {};}
+     \foreach \v in {b,d,f}{\node[snk] at (\v) {};}
+   \end{scope}
+ }
+\end{tikzpicture}

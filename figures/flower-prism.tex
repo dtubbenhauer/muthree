@@ -1,0 +1,23 @@
+% The six rim edges of the prism carry the digons in the mixed closure.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+    web/.style={draw=flowerblue,line width=.85pt,line cap=round,line join=round}]
+  \foreach \shift/\closed in {0/1,4.25/0}{
+    \begin{scope}[xshift=\shift cm]
+      \foreach \j in {0,...,5}{
+        \coordinate (a\j) at ({60*\j}:.54);
+        \coordinate (b\j) at ({60*\j}:1.17);
+      }
+      \foreach \j in {0,...,5}{
+        \pgfmathtruncatemacro{\k}{mod(\j+1,6)}
+        \draw[web] (a\j)--(a\k) (a\j)--(b\j) (b\j)--(b\k);
+        \ifnum\closed=1
+          \path (b\j)--(b\k) coordinate[pos=.25] (u) coordinate[pos=.75] (v);
+          \draw[flowerred,line width=.85pt] (u) to[bend right=55] (v);
+        \fi
+      }
+      \node at (0,-1.44) {\ifnum\closed=1 $\overline W R$\else $P_6$\fi};
+    \end{scope}
+  }
+  \draw[->,>=stealth] (1.53,0)--(2.72,0);
+  \node[above] at (2.12,.02) {$[2]^6$};
+\end{tikzpicture}

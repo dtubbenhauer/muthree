@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center),
+                    state/.style={circle,draw=flowerblue,fill=flowerice,
+                       minimum size=9mm,inner sep=2pt},font=\small]
+\node[state] (s) at (1.9,0) {$*$};
+\node[state] (a) at (4.9,0) {$\word{ABC}$};
+\draw[->] (-.3,0) -- node[above] {$\omega$} (s);
+\draw[->] (s) to[bend left=22] node[above] {$2$} (a);
+\draw[->] (a) to[bend left=22] node[below] {$1$} (s);
+\draw[->] (s) -- +(0,-.98) node[below] {$\word{AABBCC}$};
+\draw[->] (a) -- +(0,-.98) node[below] {$\word{ABCABC}$};
+\end{tikzpicture}

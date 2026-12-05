@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.41cm,y=-.41cm,font=\scriptsize]
+\foreach \r/\g in {1/3,2/3,3/2,4/1}{
+  \foreach \j in {1,...,\g}{
+    \draw[gray!58,fill=gray!10] (\j-1,\r-1) rectangle (\j,\r);
+  }
+  \foreach \a in {1,2}{
+    \pgfmathtruncatemacro{\j}{\g+\a}
+    \pgfmathtruncatemacro{\diag}{\r+\j}
+    \ifnum\diag=6\relax
+      \draw[flowerblue,fill=flowerice] (\j-1,\r-1) rectangle (\j,\r);
+    \else
+      \draw[flowerred,fill=flowerpale] (\j-1,\r-1) rectangle (\j,\r);
+    \fi
+    \node at (\j-.5,\r-.5) {$\diag$};
+  }
+}
+\end{tikzpicture}

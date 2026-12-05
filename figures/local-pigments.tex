@@ -1,0 +1,36 @@
+% \input{local-pigments.tex} inside a figure. Color names are local.
+\begin{tikzpicture}[line width=.8pt,line cap=round,line join=round,font=\small]
+\definecolor{pigmentA}{HTML}{15619B}
+\definecolor{pigmentB}{HTML}{C54C36}
+\definecolor{pigmentC}{HTML}{282C2E}
+\begin{scope}
+\draw[pigmentA] (-.28,-.56)--(-.28,.56) node[above] {$x$};
+\draw[pigmentB] (.28,-.56)--(.28,.56) node[above] {$y$};
+\draw[->,thin] (.55,.09)--(1.46,.09) node[midway,above] {\scriptsize zip};
+\draw[->,thin] (1.46,-.12)--(.55,-.12) node[midway,below] {\scriptsize unzip};
+\begin{scope}[xshift=2.02cm]
+\draw[pigmentA] (-.43,-.56)..controls(-.43,-.38) and (-.22,-.24)..(0,-.18);
+\draw[pigmentB] (.43,-.56)..controls(.43,-.38) and (.22,-.24)..(0,-.18);
+\draw[pigmentA] (-.43,.56) node[above] {$x$} ..controls(-.43,.38) and (-.22,.24)..(0,.18);
+\draw[pigmentB] (.43,.56) node[above] {$y$} ..controls(.43,.38) and (.22,.24)..(0,.18);
+\draw[pigmentC] (0,-.18)--(0,.18) node[midway,right] {\scriptsize $z$};
+\fill[pigmentC] (0,.18) circle[radius=.75pt] (0,-.18) circle[radius=.75pt];
+\end{scope}
+\node at (1,-.95) {\scriptsize round trip $\ \pm(x-y)$};
+\end{scope}
+\begin{scope}[xshift=4.65cm]
+\draw[pigmentC] (-1.1,-.17)--(-.62,-.17) node[midway,below] {\scriptsize $z$};
+\draw[pigmentC] (.62,-.17)--(1.1,-.17) node[midway,below] {\scriptsize $z$};
+\draw[pigmentA] (-.62,-.17) .. controls(-.32,.54) and (.32,.54) .. (.62,-.17)
+ node[pos=.5,above] {\scriptsize $x$};
+\draw[pigmentB] (-.62,-.17) .. controls(-.32,-.51) and (.32,-.51) .. (.62,-.17)
+ node[pos=.5,below] {\scriptsize $y$};
+\fill[pigmentC] (-.62,-.17) circle[radius=.75pt] (.62,-.17) circle[radius=.75pt];
+\node at (0,-.95) {\scriptsize the gray pair};
+\end{scope}
+\begin{scope}[xshift=7.45cm]
+\draw[pigmentA] (0,0) circle [radius=.37];
+\node[pigmentA] at (0,.60) {\scriptsize $x$};
+\node at (0,-.95) {\scriptsize cap--cup pairing $\ \pm 1/P'(x)$};
+\end{scope}
+\end{tikzpicture}

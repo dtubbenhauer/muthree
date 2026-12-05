@@ -1,0 +1,112 @@
+% Single-flower instance of code/check_colored_chain.py, build('').
+% The two grey stems of face (-1,1) are emphasized in all three panels.
+% Every contacted web edge separates two selected faces. On each side
+% the two remaining strands join after unzip; this produces six digons.
+\begin{tikzpicture}[x=.9cm,y=.9cm,>=stealth,line cap=round,line join=round,
+  web/.style={draw=flowerblue,line width=.72pt},
+  otherleg/.style={draw=black!53,line width=.65pt},
+  chosen/.style={draw=black!85,line width=1.12pt},
+  dual/.style={draw=flowerred,densely dashed,line width=.73pt}]
+\def\boundarycircle{\draw[black!24,line width=.35pt] (0,0) circle[radius=1.85214];}
+\def\pairarrows{%
+  \draw[->,>=stealth,black!85,line width=.46pt]
+    (-.447,1.775)--(-.335,1.580);
+  \draw[->,>=stealth,black!85,line width=.46pt]
+    (.301,1.522)--(.414,1.719);}
+\def\pairlabels{%
+  \node[anchor=south east,inner sep=.8pt,font=\small] at (-.45868,1.79445) {$a$};
+  \node[anchor=south west,inner sep=.8pt,font=\small] at (.45868,1.79445) {$b$};}
+\begin{scope}
+\fill[flowerice] (-0.57735,0.00000)--(-0.28868,0.50000)--(-0.57735,1.00000)--(-1.15470,1.00000)--(-1.44338,0.50000)--(-1.15470,0.00000)--cycle;
+\fill[flowerpale] (0.28868,0.50000)--(0.57735,1.00000)--(0.28868,1.50000)--(-0.28868,1.50000)--(-0.57735,1.00000)--(-0.28868,0.50000)--cycle;
+\fill[flowerice] (-0.57735,-1.00000)--(-0.28868,-0.50000)--(-0.57735,0.00000)--(-1.15470,0.00000)--(-1.44338,-0.50000)--(-1.15470,-1.00000)--cycle;
+\fill[flowerice] (1.15470,0.00000)--(1.44338,0.50000)--(1.15470,1.00000)--(0.57735,1.00000)--(0.28868,0.50000)--(0.57735,0.00000)--cycle;
+\fill[flowerice] (0.28868,-1.50000)--(0.57735,-1.00000)--(0.28868,-0.50000)--(-0.28868,-0.50000)--(-0.57735,-1.00000)--(-0.28868,-1.50000)--cycle;
+\fill[flowerice] (1.15470,-1.00000)--(1.44338,-0.50000)--(1.15470,0.00000)--(0.57735,0.00000)--(0.28868,-0.50000)--(0.57735,-1.00000)--cycle;
+\boundarycircle
+\draw[otherleg] (-1.32470,1.29445)--(-1.15470,1.00000);
+\draw[otherleg] (-1.78338,0.50000)--(-1.44338,0.50000);
+\draw[chosen] (-0.45868,1.79445)--(-0.28868,1.50000);
+\draw[chosen] (0.45868,1.79445)--(0.28868,1.50000);
+\draw[otherleg] (-1.78338,-0.50000)--(-1.44338,-0.50000);
+\draw[otherleg] (1.32470,1.29445)--(1.15470,1.00000);
+\draw[otherleg] (-1.32470,-1.29445)--(-1.15470,-1.00000);
+\draw[otherleg] (1.78338,0.50000)--(1.44338,0.50000);
+\draw[otherleg] (-0.45868,-1.79445)--(-0.28868,-1.50000);
+\draw[otherleg] (0.45868,-1.79445)--(0.28868,-1.50000);
+\draw[otherleg] (1.78338,-0.50000)--(1.44338,-0.50000);
+\draw[otherleg] (1.32470,-1.29445)--(1.15470,-1.00000);
+\draw[web] (-1.15470,1.00000)--(-1.44338,0.50000);
+\draw[web] (-1.15470,1.00000)--(-0.57735,1.00000);
+\draw[web] (-1.44338,0.50000)--(-1.15470,0.00000);
+\draw[web] (-0.28868,1.50000)--(-0.57735,1.00000);
+\draw[web] (-0.28868,1.50000)--(0.28868,1.50000);
+\draw[web] (-0.57735,1.00000)--(-0.28868,0.50000);
+\draw[web] (0.28868,1.50000)--(0.57735,1.00000);
+\draw[web] (-1.15470,0.00000)--(-1.44338,-0.50000);
+\draw[web] (-1.15470,0.00000)--(-0.57735,0.00000);
+\draw[web] (-1.44338,-0.50000)--(-1.15470,-1.00000);
+\draw[web] (-0.28868,0.50000)--(-0.57735,0.00000);
+\draw[web] (-0.28868,0.50000)--(0.28868,0.50000);
+\draw[web] (-0.57735,0.00000)--(-0.28868,-0.50000);
+\draw[web] (0.57735,1.00000)--(0.28868,0.50000);
+\draw[web] (0.57735,1.00000)--(1.15470,1.00000);
+\draw[web] (0.28868,0.50000)--(0.57735,0.00000);
+\draw[web] (1.15470,1.00000)--(1.44338,0.50000);
+\draw[web] (-1.15470,-1.00000)--(-0.57735,-1.00000);
+\draw[web] (-0.28868,-0.50000)--(-0.57735,-1.00000);
+\draw[web] (-0.28868,-0.50000)--(0.28868,-0.50000);
+\draw[web] (-0.57735,-1.00000)--(-0.28868,-1.50000);
+\draw[web] (0.57735,0.00000)--(0.28868,-0.50000);
+\draw[web] (0.57735,0.00000)--(1.15470,0.00000);
+\draw[web] (0.28868,-0.50000)--(0.57735,-1.00000);
+\draw[web] (1.44338,0.50000)--(1.15470,0.00000);
+\draw[web] (1.15470,0.00000)--(1.44338,-0.50000);
+\draw[web] (-0.28868,-1.50000)--(0.28868,-1.50000);
+\draw[web] (0.57735,-1.00000)--(0.28868,-1.50000);
+\draw[web] (0.57735,-1.00000)--(1.15470,-1.00000);
+\draw[web] (1.44338,-0.50000)--(1.15470,-1.00000);
+\draw[dual] (-0.86603,0.50000)--(0.00000,1.00000);
+\draw[dual] (-0.86603,0.50000)--(-0.86603,-0.50000);
+\draw[dual] (0.00000,1.00000)--(0.86603,0.50000);
+\draw[dual] (-0.86603,-0.50000)--(0.00000,-1.00000);
+\draw[dual] (0.86603,0.50000)--(0.86603,-0.50000);
+\draw[dual] (0.00000,-1.00000)--(0.86603,-0.50000);
+\fill[flowerred] (-0.86603,0.50000) circle[radius=1.1pt];
+\fill[flowerred] (0.00000,1.00000) circle[radius=1.1pt];
+\fill[flowerred] (-0.86603,-0.50000) circle[radius=1.1pt];
+\fill[flowerred] (0.86603,0.50000) circle[radius=1.1pt];
+\fill[flowerred] (0.00000,-1.00000) circle[radius=1.1pt];
+\fill[flowerred] (0.86603,-0.50000) circle[radius=1.1pt];
+\node[text=flowerred,anchor=south west,inner sep=1.1pt,font=\small] at (0,1) {$f$};
+\pairarrows\pairlabels
+\end{scope}
+\draw[->,black!75,line width=.65pt] (2.06,0)--(3.55,0)
+ node[midway,above=2pt,font=\small] {unzip};
+\begin{scope}[shift={(5.62,0)}]
+\boundarycircle
+\foreach \rot in {60,120,180,240,300,0}{
+  \begin{scope}[rotate=\rot]
+  \ifnum\rot=0\def\stemstyle{chosen}\def\digonstyle{chosen}%
+  \else\def\stemstyle{otherleg}\def\digonstyle{web}\fi
+  \draw[\stemstyle] (-.45868,1.79445)--(-.28868,1.5)
+                        (.28868,1.5)--(.45868,1.79445);
+  \draw[\digonstyle] (-.28868,1.5)--(.28868,1.5)
+      .. controls (.22,1.00) and (-.22,1.00) .. (-.28868,1.5);
+  \end{scope}}
+\pairarrows\pairlabels
+\end{scope}
+\draw[->,black!75,line width=.65pt] (7.69,0)--(9.17,0)
+ node[midway,above=1pt,align=center,font=\small] {remove\\digons};
+\begin{scope}[shift={(11.24,0)}]
+\boundarycircle
+\foreach \rot in {60,120,180,240,300,0}{
+  \begin{scope}[rotate=\rot]
+  \ifnum\rot=0\def\arcstyle{chosen}\else\def\arcstyle{web}\fi
+  \draw[\arcstyle] (-.45868,1.79445) .. controls (-.270,1.16)
+      and (.270,1.16) .. (.45868,1.79445);
+  \end{scope}}
+\draw[->,>=stealth,black!85,line width=.46pt] (-.089,1.324)--(.061,1.322);
+\pairlabels
+\end{scope}
+\end{tikzpicture}

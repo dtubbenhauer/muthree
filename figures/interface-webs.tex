@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=6.0mm,y=5.6mm,line width=.72pt,line cap=round,line join=round]
+% Three parallel ports in positions 0, 1, 2, from bottom to top.
+\def\wire#1#2#3{\draw (#1,#3)--(#2,#3);}
+\def\lowerH#1#2{%
+  \pgfmathsetmacro{\hhL}{#1+.32*(#2-#1)}
+  \pgfmathsetmacro{\hhR}{#1+.68*(#2-#1)}
+  \foreach \y in {0,1}{\draw (#1,\y) .. controls (\hhL,\y) .. (\hhL,.5);
+                        \draw (\hhR,.5) .. controls (\hhR,\y) .. (#2,\y);}
+  \draw (\hhL,.5)--(\hhR,.5);
+  \fill (\hhL,.5) circle[radius=.65pt] (\hhR,.5) circle[radius=.65pt];
+  \wire{#1}{#2}{2}}
+\def\upperH#1#2{%
+  \pgfmathsetmacro{\hhL}{#1+.32*(#2-#1)}
+  \pgfmathsetmacro{\hhR}{#1+.68*(#2-#1)}
+  \foreach \y in {1,2}{\draw (#1,\y) .. controls (\hhL,\y) .. (\hhL,1.5);
+                        \draw (\hhR,1.5) .. controls (\hhR,\y) .. (#2,\y);}
+  \draw (\hhL,1.5)--(\hhR,1.5);
+  \fill (\hhL,1.5) circle[radius=.65pt] (\hhR,1.5) circle[radius=.65pt];
+  \wire{#1}{#2}{0}}
+\begin{scope}\foreach \y in {0,1,2}{\wire{0}{2}{\y}}\node at (1,-.65) {$1$};\end{scope}
+\begin{scope}[xshift=2.8cm]\upperH{0}{2}\node at (1,-.65) {$h_2$};\end{scope}
+\begin{scope}[xshift=5.6cm]\lowerH{0}{2}\node at (1,-.65) {$h_1$};\end{scope}
+\begin{scope}[xshift=8.4cm]
+  \foreach \y in {0,1,2}{\draw (0,\y)..controls(.30,\y)..(.72,1);
+                          \draw (1.28,1)..controls(1.70,\y)..(2,\y);}
+  \fill (.72,1) circle[radius=.65pt] (1.28,1) circle[radius=.65pt];
+  \node at (1,-.65) {$d$};
+\end{scope}
+\begin{scope}[xshift=11.2cm]\lowerH{0}{1.25}\upperH{1.25}{2.50}
+  \node at (1.25,-.65) {$h_1h_2$};\end{scope}
+\begin{scope}[xshift=14.3cm]\upperH{0}{1.25}\lowerH{1.25}{2.50}
+  \node at (1.25,-.65) {$h_2h_1$};\end{scope}
+\end{tikzpicture}

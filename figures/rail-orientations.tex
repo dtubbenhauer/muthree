@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.83cm,y=.83cm,line cap=round,line join=round,
+  rail/.style={draw=flowerred,line width=.8pt},
+  direction/.style={draw=flowerred,line width=.8pt,-{Stealth[length=3.4pt,width=3.2pt]}}]
+\foreach \shift/\state/\outer/\direct/\captiontext in
+    {0/-1/1/-1/{},4.2/-1/-1/1/{},8.4/1/1/1/{}}{
+  \begin{scope}[xshift=\shift cm]
+    \coordinate (X) at (-.78,0); \coordinate (Y) at (.78,0);
+    \coordinate (l) at (-1.43,0); \coordinate (r) at (1.43,0);
+    \draw[fill=flowerpale,rail] (X) -- (-.99,.5) -- (-.52,.99) --
+      (.52,.99) -- (.99,.5) -- (Y) -- cycle;
+    \draw[rail] (l)--(X) (Y)--(r);
+    \foreach \cx in {-1.10,1.10}
+      \draw[direction] ({\cx-.13*\state},0)--({\cx+.13*\state},0);
+    \draw[direction] ({-.15*\direct},0)--({.15*\direct},0);
+    \draw[direction] ({-.15*\outer},.99)--({.15*\outer},.99);
+    \fill[flowerred] (X) circle (.060);
+    \draw[flowerred,fill=white,line width=.7pt] (Y) circle (.056);
+    \ifdim\shift pt=0pt\relax
+       \node[below,font=\scriptsize] at (X) {$X$};
+       \node[below,font=\scriptsize] at (Y) {$Y$};
+    \fi
+    \foreach \x/\y in {-.99/.5,-.52/.99,.52/.99,.99/.5}
+      \draw[flowerred,fill=white,line width=.55pt] (\x,\y) circle (.041);
+  \end{scope}}
+\end{tikzpicture}

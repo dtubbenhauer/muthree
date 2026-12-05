@@ -1,0 +1,29 @@
+% A=(12)(34), B=(14)(23) on the same four boundary points.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+  web/.style={draw=flowerblue,line width=1.05pt,line cap=round},
+  seam/.style={draw=black!55,line width=.42pt,dash pattern=on 2pt off 1.6pt},
+  sign/.style={font=\scriptsize,inner sep=0pt,below=2pt},
+  lab/.style={font=\small,inner sep=0pt}]
+  \def\pairsA{\foreach \x in {-.56,.56}{
+    \draw[web] (\x-.28,0) arc[start angle=180,end angle=0,
+                          x radius=.28,y radius=.43];}}
+  \def\pairsB{
+    \draw[web] (-.84,0) arc[start angle=180,end angle=0,
+                            x radius=.84,y radius=.85];
+    \draw[web] (-.28,0) arc[start angle=180,end angle=0,
+                            x radius=.28,y radius=.39];}
+  \foreach \offset/\stage/\labeltext in
+          {0/0/A,2.55/1/B,5.85/2/\overline A A,8.4/3/\overline A B}{
+    \begin{scope}[xshift=\offset cm]
+      \draw[seam] (-1.02,0)--(1.02,0);
+      \ifodd\stage\relax\pairsB\else\pairsA\fi
+      \ifnum\stage<2\relax
+        \foreach \x/\marktext in {-.84/+,-.28/-,.28/+,.84/-}
+          \node[sign] at (\x,0) {$\marktext$};
+      \else
+        \begin{scope}[yscale=-1]\pairsA\end{scope}
+      \fi
+      \node[lab] at (0,-.78) {$\labeltext$};
+    \end{scope}
+  }
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.275cm,y=.275cm]
+\foreach \offset/\values/\permutation in
+ {0/{1,4,3,2,7,6,5,8}/{x=14327658},12/{4,6,7,1,8,2,3,5}/{w=46718235}}{
+   \begin{scope}[shift={(\offset,0)}]
+     \fill[flowerice!65] (.5,.5) rectangle (8.5,8.5);
+     \foreach \i in {1,...,8}{\draw[white] (\i-.5,.5) -- (\i-.5,8.5)
+         (.5,\i-.5)--(8.5,\i-.5);}
+     \foreach[count=\i] \a in \values {\fill[flowerblue] (\i,\a) circle (.165);}
+     \node[anchor=north] at (4.5,0) {$\permutation$};
+   \end{scope}}
+\end{tikzpicture}

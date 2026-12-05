@@ -1,0 +1,28 @@
+% The left vertex represents the marked octagon. Horizontal position of the
+% arrowheads is fixed so all three orientations can be compared directly.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  forward/.style={draw=flowerred!72!black,line width=.7pt},
+  backward/.style={draw=flowerred,line width=1.12pt},
+  branch/.style={circle,draw=flowerred,line width=.75pt,inner sep=1.65pt},
+  >=stealth]
+  \foreach \panel/\returnroute in {0/1,1/0,2/-1}{
+    \begin{scope}[xshift={3.20cm*\panel}]
+      \foreach \route in {1,0,-1}{
+        \ifnum\route=\returnroute\relax
+          \def\edgestyle{backward}\def\direction{-1}%
+        \else
+          \def\edgestyle{forward}\def\direction{1}%
+        \fi
+        \draw[\edgestyle]
+          (-.92,0)--(-.66,{.39*\route})--(-.25,{.54*\route})
+          --(.25,{.54*\route})--(.66,{.39*\route})--(.92,0);
+        \draw[\edgestyle,->] ({-.18*\direction},{.54*\route})
+                          --({.07*\direction},{.54*\route});
+      }
+      \node[branch,fill=flowerred] at (-.92,0) {};
+      \node[branch,fill=white] at (.92,0) {};
+      \node[anchor=east,inner sep=3pt,font=\small] at (-.92,0) {$A$};
+      \node[anchor=west,inner sep=3pt,font=\small] at (.92,0) {$B$};
+    \end{scope}
+  }
+\end{tikzpicture}
