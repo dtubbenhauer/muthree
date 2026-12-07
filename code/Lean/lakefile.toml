@@ -1,0 +1,17 @@
+name = "muThree"
+version = "0.1.0"
+defaultTargets = ["MuThree"]
+
+[[lean_lib]]
+name = "BinaryRail"
+
+[[lean_lib]]
+name = "WebMu"
+globs = ["WebMu.+"]
+
+[[lean_lib]]
+name = "WebReduction"
+precompileModules = true
+
+[[lean_lib]]
+name = "MuThree"

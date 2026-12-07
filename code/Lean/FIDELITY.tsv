@@ -1,0 +1,40 @@
+statement	detailed_register	core_declarations	application_declarations
+1B.1	FIDELITY-23.tsv		MuThree.Application.UniversalBinary.integer_pairings
+1C.1	FIDELITY-4.tsv		MuThree.Application.ManuscriptFlags.flags MuThree.Application.FlagDrawingInterpretation.upper_table
+1D.1	FIDELITY-157.tsv		MuThree.Application.ManuscriptFlags.james MuThree.Application.ManuscriptFlags.large_prime
+1E.1	FIDELITY-157.tsv		MuThree.Application.HoneycombVerified.honeycomb MuThree.Application.HoneycombVerified.Integral.inclusion_injective MuThree.Application.HoneycombVerified.degree_zero MuThree.Application.ReducedHoneycomb.fixed_card MuThree.Application.HoneycombVerified.single_disk
+1E.2	FIDELITY-6.tsv	MuThree.Strip.ordinary_mu_pair	
+1E.3	FIDELITY-157.tsv	MuThree.Affine.Windows.first_exponential_bound MuThree.Affine.Mean.third_exponential_bound	MuThree.Application.real_second_bound MuThree.Application.AffineOptimality.longest_sum MuThree.Application.AffineOptimality.longest_witness
+2A.1	FIDELITY-23.tsv	MuThree.SmallWebs.ring_and_theta	MuThree.Application.Flower.cokernel MuThree.Application.Flower.residue_fields MuThree.Application.Flower.flower_shifted_rank MuThree.Application.Flower.field_objects MuThree.Application.Flower.no_shifted_object
+2B.1	FIDELITY-23.tsv	MuThree.BoundaryFoams.mixed_basis MuThree.BoundaryFoams.degree_zero_and_below	
+2C.3	FIDELITY-23.tsv	MuThree.RedGrading.paired_red_count	
+3B.3	FIDELITY-23.tsv	MuThree.RedGrading.minimal_scalar_bound	MuThree.Application.UniversalBinary.integer_pairings
+3C.1	FIDELITY-23.tsv	MuThree.OrdinaryMixed.physical_cut MuThree.OrdinaryMixed.physical_polynomial MuThree.OrdinaryMixed.physical_top	
+3D.1	FIDELITY-23.tsv	MuThree.FoamTrace.unit_coefficient MuThree.FoamTrace.round_trip	MuThree.Application.RedGenerators.generators
+3E.1	FIDELITY-23.tsv		MuThree.Application.OrdinaryFoamOrder.full_pairing MuThree.Application.OrdinaryFoamOrder.order MuThree.Application.OrdinaryFoamOrder.field_objects
+3F.1	FIDELITY-23.tsv		MuThree.Application.OrdinaryRealization.all_entries MuThree.Application.OrdinaryRealization.size_from_digits MuThree.Application.PrimeChainDensity.density_one
+3F.3	FIDELITY-23.tsv		MuThree.Application.OrdinaryRealization.prescribed_valuations
+3F.4	FIDELITY-23.tsv	MuThree.Ladder.Axial.degree_count MuThree.Ladder.maximum_bound MuThree.Ladder.maximum_attained MuThree.OrdinaryPlanar.resolved_prime_bound	
+3G.2	FIDELITY-23.tsv		MuThree.Application.Polygon.full_polygon
+3G.3	FIDELITY-23.tsv		MuThree.Application.PhysicalFoamOrder.flower MuThree.Application.PhysicalFoamOrder.theta MuThree.Application.PhysicalFoamOrder.binary MuThree.Application.FoamOrderClassification.residue
+4B.1	FIDELITY-4.tsv		MuThree.Application.FlagOrbitConstruction.orbit MuThree.Application.FlagOrbitConstruction.unique MuThree.Application.FlagKwon.arrays
+4C.1	FIDELITY-4.tsv		MuThree.Application.SignedWebEquivalence.signed_equivalence MuThree.Application.SignedWebEquivalence.scalar_square MuThree.Application.SignedWebEquivalence.split_after_base_change
+4C.2	FIDELITY-4.tsv		MuThree.Application.Labels.rectangular_orbits
+4D.1	FIDELITY-4.tsv		MuThree.Application.FlagHomogeneousLift.arbitrary MuThree.Application.FlagHomogeneousLift.whole_generic MuThree.Application.FlagHomogeneousLift.select MuThree.Application.FlagMatchingScalars.ring MuThree.Application.FlagMatchingTable.signed
+4D.2	FIDELITY-4.tsv		MuThree.Application.FlagEveryCut.flower_at_cut MuThree.Application.FlagEveryCut.theta_at_cut MuThree.Application.FlagEveryCut.ordinary_at_cut MuThree.Application.FlagEveryCut.binary_at_cut MuThree.Application.FlagEveryCut.word_census MuThree.Application.FlagEveryCut.pocket_count MuThree.Application.OrdinaryDiskDual.from_leg MuThree.Application.FlagEveryCut.genericCut MuThree.Application.FlagEveryCut.BaseChange.stable
+4F.1	FIDELITY-4.tsv		MuThree.Application.FlagGeneralMatrix.from_lattice MuThree.Application.FlagUniformLocal.form MuThree.Application.FlagUniformLocal.prime_power MuThree.Application.FlagPrimitiveLift.Model.labelsOfUnshiftedCharacter MuThree.Application.FlagIntegralGeometry.unique_smith
+4F.2	FIDELITY-4.tsv		MuThree.Application.FlagUniformLocal.all_words MuThree.Application.FlagReducedWords.unique_top
+4G.1	FIDELITY-157.tsv		MuThree.Application.ManuscriptFlags.common
+4G.2	FIDELITY-157.tsv		MuThree.Application.ManuscriptFlags.components
+5A.1	FIDELITY-157.tsv		MuThree.Application.HoneycombVerified.every_ordinary_sector MuThree.Application.HoneycombVerified.fixed_mask_rank MuThree.Application.HoneycombVerified.single_disk MuThree.Application.ReducedHoneycomb.six_arcs MuThree.Application.ColorGluing.Charts.restrict_mul MuThree.Application.PlanarFlower.fullMaps MuThree.Application.PlanarFlower.insertion
+5B.1	FIDELITY-157.tsv		MuThree.Application.HoneycombVerified.sharp MuThree.Application.HoneycombVerified.all_odd_sectors MuThree.Application.HoneycombDescent.residue_coordinates
+6C.1	FIDELITY-6.tsv	MuThree.Strip.Variation.ordinary_mu MuThree.Strip.Variation.phi_recurrence MuThree.Strip.Variation.ordinary_mu_mass MuThree.Strip.Examples.incomparable MuThree.Strip.Examples.cubic	
+6D.1	FIDELITY-6.tsv	MuThree.StripMass.SingleKL.sixty_six MuThree.StripMass.AllTopKL.ordinary_distribution MuThree.Strip.Examples.pigments MuThree.Strip.Examples.vectors	
+7A.1	FIDELITY-157.tsv	MuThree.Annular.physical_column	MuThree.Application.real_cohomology_bounds MuThree.Application.AnnularLength.cubic_gap
+7B.1	FIDELITY-157.tsv	MuThree.Affine.Windows.spherical_to_ordinary	
+7C.1	FIDELITY-157.tsv	MuThree.Affine.PairedChoices.charge_product MuThree.Affine.PairedChoices.exact_top_lower	
+7C.4	FIDELITY-157.tsv		MuThree.Application.real_second_bound MuThree.Application.PathSpectrum.fixed_height
+7D.1	FIDELITY-157.tsv	MuThree.Affine.Band.first_spherical_charges	MuThree.Application.BandRate.narrow_windows MuThree.Application.BandRate.narrow_asymptotic MuThree.Application.BandRate.spherical_asymptotic MuThree.Application.BandRate.positive_spherical_rate MuThree.Application.BandPartitions.log_cumulative_sqrt MuThree.Application.BandPartitions.log_cumulative_isBigO
+7E.1	FIDELITY-157.tsv	MuThree.Affine.Kostant.charge_profile MuThree.Affine.Mean.charge_mean_order MuThree.Affine.Mean.third_exponential_bound	
+CA.1	FIDELITY-6.tsv	MuThree.StripAxial.physical_cut MuThree.StripAxial.ordinary_chain_double	
+CD.1	FIDELITY-23.tsv	MuThree.BinaryGeometry.DoubleCut.physical_cut MuThree.BinaryGeometry.DoubleDegree.physical_top MuThree.SmallWebs.Doubles.flower_and_theta	

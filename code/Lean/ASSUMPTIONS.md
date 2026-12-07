@@ -1,0 +1,20 @@
+# Mathematical inputs and computational trust
+
+The results in [FIDELITY.tsv](FIDELITY.tsv) are Lean theorems with explicit hypotheses. These hypotheses give published constructions and their identifications on the webs, modules, sheaves and permutations used in the paper. A declaration's Lean type records the precise assumptions. The chapter registers list the sources and identify the results derived from them.
+
+| Result | Mathematical inputs | Conclusion proved in Lean |
+| --- | --- | --- |
+| 1B.1, integral foam pairings | Integral spider relations, the closed foam basis and graded freeness, universal red-graph resolution, and the colored zip and trace identities. | A web and matching for every integer at least two, integral generators of both mixed groups, the prescribed composition ideal and the logarithmic size bound. |
+| 1C.1, Schubert torsion | The signed foam–KLR realization, the Kato–Kwon orbit labeling, graded Brauer reciprocity, parity and IC comparison, and compatibility of the coefficient functors with the drawn web. | A common pair of explicit permutations chosen before the prime, its divisibility coefficient and the detected torsion primes. For the local integral form, ordinary cochains and their changes of coefficients are identified on the same objects. |
+| 1D.1, modular characters | Williamson's comparisons for regular restricted weights and for decomposition multiplicities, with the respective prime thresholds. | The two counterexamples and their flag and symmetric-group size bounds. |
+| 1E.1, honeycomb | Planar foam composition, split color lines, graded freeness and the ordinary web character in canonical coordinates. | The restricted cup–cap matrix on the six-arc matching, nonzero orthogonal idempotents for each subset, and the multiplicity bound at one shift. |
+| 1E.2, finite strip | The finite companion's bar, elementary tensor coordinates and canonical-basis characterization, plus the ordinary/parabolic Hecke comparison and the FKK tensor dictionary (`BarReferences`, `AtomicCoordinates`, `WebCanonical.References`, `KLReferences` and `TensorKL`). | Both ordinary mu-coefficients for every strip length, including the parity split and length zero. |
+| 1E.3, affine coefficients | Ordinary affine Hecke and finite symmetrizer identities, positivity, the Nelsen–Ram spherical and charge formulas, Weyl–Kostant, weight-string and Casimir identities. | All three lower bounds for ordinary coefficients with their degree cutoffs. |
+
+The finite-group application uses the algebraic-to-finite cohomology comparison in sufficiently large characteristic, coefficient-field descent and the central quotient. The formalization chooses the three degrees before the prime and obtains one module for all three bounds at each sufficiently large prime. In the integral flag application, the prime-power summand belongs to the Bott–Samelson cokernel. The assertion about ordinary integral IC detects the prime. Detailed inputs for these different conclusions are recorded in [FIDELITY-4.tsv](FIDELITY-4.tsv) and [FIDELITY-157.tsv](FIDELITY-157.tsv).
+
+## Proof and data checks
+
+[The core audit](tools/Audit.lean) and [the application audit](Applications/Audit.lean) inspect the imported project declarations. They reject project axioms and transitive axiom dependencies beyond `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`. This excludes `sorryAx`. Some finite enumerations use `native_decide`, whose `Lean.ofReduceBool` brings Lean's native evaluation into their trusted base. A separate importing process requests `#print axioms` for every declaration in the index. These axiom queries concern logical dependencies. The literature inputs above appear as parameters of the theorems.
+
+The Python checks compare the stored Laurent coefficients, graph encodings and cut diagrams with the Lean inputs. They also read the branched seven-cell drawing and the colored flower drawing using Poppler. The two Lean projects then use the finite data to derive statements for arbitrary members of the families.
