@@ -1,7 +1,7 @@
 """Compute Lusztig multisegments and two flags for the first flower.
 
-Initial all-positive word and on-boundary forks are from Figure 7, Section 5A
-and the six arcs. A cut rotation is ordinary promotion before rejoining pairs.
+Start with the all-positive words for the flower and its six-arc matching in
+Section 4A. A cut rotation is ordinary promotion before rejoining pairs.
 A box j in row i counts the interval [i,j-1] for the equioriented PBW word
 (Kwon, Proposition 5.1). Rank-two tropical braid transformations put this
 datum in a word adapted to the sink r. No KL or parity-sheaf calculation is

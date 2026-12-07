@@ -1,4 +1,4 @@
-"""Check the charge distribution of the chosen tableaux in Section 6C.
+"""Check the charge distribution of the chosen tableaux in Section 7C.
 
 Run python3 check_charge.py for m=2,...,6, or add --max-m 7 to include
 all 32,768 roundings at m=7. Only the Python standard library is needed.

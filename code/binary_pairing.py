@@ -264,16 +264,16 @@ def write_tikz(graph,filename,primal=False):
     else:
         _,edges,_=incidence(graph)
         pos=graph.pos
+    def point(p):
+        # Coordinates that round to zero use the same spelling on every Python version.
+        return f"({p[0]:.3f},{p[1]:.3f})".replace("-0.000", "0.000")
     def xy(v):
-        x,y=pos[v]
-        return f"({x:.3f},{y:.3f})"
+        return point(pos[v])
     lines=[r"\begin{tikzpicture}[line join=round,line cap=round]"]
     if not primal:
         for cycle in graph.cells:
             shade="flowerpale" if any(x.startswith("ear") for x in cycle) else "flowerice"
             lines.append(r"\fill["+shade+"] "+" -- ".join(xy(v) for v in cycle)+" -- cycle;")
-    def point(p):
-        return f"({p[0]:.3f},{p[1]:.3f})"
     if primal:
         for red,poly in polygons.items():
             conn=defaultdict(list)

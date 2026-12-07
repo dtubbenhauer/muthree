@@ -1,7 +1,7 @@
 """Count extensions of the periodic honeycomb coloring on one flower disk.
 
 The boundary legs use the coloring of the infinite hexagonal lattice in
-Section 4. Check the closed formula for the number of boundary legs too.
+Section 5A. Check the closed formula for the number of boundary legs too.
 """
 from collections import Counter
 

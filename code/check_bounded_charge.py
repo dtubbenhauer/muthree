@@ -1,4 +1,4 @@
-"""Enumerate the bounded walks supplementing the roundings in Section 6."""
+"""Enumerate the bounded walks supplementing the roundings in Section 7C."""
 from collections import Counter
 from itertools import product
 from math import prod

@@ -1,4 +1,4 @@
-"""Check the local tensor calculations of Hexagons in hexagons, §5 and Appendix A.
+"""Check the local tensor calculations of Section 6 and Appendix A.
 
 Run with python3 check_strip.py. Uses only the Python standard library.
 The tensors below are the Y, H, cup, merge and tripod tables in G+26b, §3C.
