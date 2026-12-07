@@ -1,0 +1,21 @@
+Lean replay for Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients
+7 December 2026
+
+Command from the repository root
+    sh code/Lean/verify_lean.sh
+
+Exit status 0
+Manuscript SHA-256 fbe32161f5314731ba9c7756e5ca2e6f1bede201a526f9fc599d412c1116501d
+Lean v4.22.0-rc2
+mathlib 49af9b7fd7e19db08a946b5bd08d1a5bc39dfd3d
+
+The core import audit checked 17,958 declarations. A separate Lean process
+queried the axiom dependencies of its 38 distinct indexed declarations.
+The application import audit checked 10,445 declarations, with 79
+distinct indexed declarations queried separately. The import counts
+include generated declarations and dependencies shared between the projects.
+
+The replay matched all 40 theorem and lemma headings. It passed for the
+six theorems and 33 lemmas in the proof inventory, relative to the
+stated mathematical inputs. Lemma 4I.1 is outside this inventory.
+See ../ASSUMPTIONS.md and ../FIDELITY.tsv for the hypotheses and endpoints.
