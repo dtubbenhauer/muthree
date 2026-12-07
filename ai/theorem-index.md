@@ -1,29 +1,57 @@
-# Theorem index
+# Theorem and lemma index
 
-Numbers follow the [compiled manuscript](../Hexagonal_webs.pdf).
-The links open the statements in the [Markdown reading copy](paper.md).
+Each entry links to the exact statement and its proof. The source key is the manuscript’s LaTeX label. The Lean column links to the detailed statement comparison for that chapter; the [declaration index](../code/Lean/FIDELITY.tsv) gives all qualified names.
 
-| Statement | Result |
-| --- | --- |
-| [Theorem 1B.1](paper.md#thm:integer-pairings) | Every integer $n\ge2$ occurs as the absolute value of a full integral degree-zero foam pairing with $O(\log n)$ faces and legs. |
-| [Theorem 1C.1](paper.md#thm:flags) | A pair of $4321$-avoiding permutations detects exactly the primes dividing $n$ in one $p$-canonical coefficient. Each such prime occurs as stalk or costalk torsion of the integral intersection complex. |
-| [Theorem 1D.1](paper.md#cor:james) | The same construction disproves Lusztig's conjectured bound for $p>D$ and James's conjecture for $p>\binom D2$, with $D$ the flag size. The paper gives both counterexamples for every prime $p\ge2^{14}$. |
-| [Theorem 1E.1](paper.md#thm:honeycomb) | A radius-$L$ honeycomb has $2^{\Omega(L^2)}$ nonzero orthogonal degree-zero idempotents and a dual canonical coefficient of this order. |
-| [Theorem 1E.2](paper.md#thm:strip) | In the strip family, the parity of the number of middle blocks selects one of two ordinary KL coefficients and gives its exact power of two. |
-| [Theorem 1E.3](paper.md#thm:affine) | The affine double cosets of the annular family have large coefficients in explicit degree ranges. |
+[Full text](paper.md) · [Proof map](proof_map.md) · [Formal inputs](../code/Lean/ASSUMPTIONS.md)
 
-## Further results
+## Six theorems
 
-| Statement | Result |
-| --- | --- |
-| [Lemma 2A.1](paper.md#thm:flower-pairing) | The one-flower pairing on generators is $(\pm2)$. |
-| [Lemma 3D.1](paper.md#lem:pigments) | A pigment colouring proves that the reduction foams are primitive under the hypotheses of the lemma. |
-| [Lemma 3G.3](paper.md#cor:binary-order) | The degree-zero endomorphism ring of the signed binary web is $\mathbb Z[x]/(x^2-nx)$ up to a choice of generator. |
-| [Remark 4D.3](paper.md#rem:three-row-threshold) | The two-row case has no off-diagonal coefficient at the lower label. |
-| [Lemma 4F.2](paper.md#cor:integral-local-intersection) | The middle local intersection form for the aligned binary labels gives a cyclic direct summand $\mathbb Z/n$ in the relevant cokernel for every reduced expression. |
-| [Lemma 4G.1](paper.md#thm:layered) | A fixed Schubert variety has strata with prescribed prime-divisibility patterns in the stated size range. |
-| [Lemma 5B.1](paper.md#cor:optimal-web) | The largest single coefficient for a non-elliptic web with at most $b$ legs has sharp order $2^{\Theta(b^2)}$. |
-| [Lemma 6C.1](paper.md#prop:strip-sum) | Summing the indicated ordinary coefficients over the varying strip boundary words gives $4^k$. |
-| [Lemma 7A.1](paper.md#cor:affine) | For the chosen annular family in sufficiently large characteristic, the affine coefficient bounds give the same bounds for finite group cohomology dimensions. |
-| [Lemma 7D.1](paper.md#prop:first-charges) | The first three spherical charge coefficients are computed explicitly. |
-| [Lemma CD.1](paper.md#lem:binary-top-degree) | The bracket of the doubled binary web has top degree equal to its number of legs and leading coefficient two. |
+| Statement | Result | Proof | Lean |
+| --- | --- | --- | --- |
+| [Theorem 1B.1](paper.md#thm:integer-pairings) · `thm:integer-pairings` | Every $n\ge2$ occurs as the full integral degree-zero pairing of a connected web and its matching, with $O(\log n)$ faces and legs. | [§3G](paper.md#proof-thm:integer-pairings) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Theorem 1C.1](paper.md#thm:flags) · `thm:flags` | A single pair $x<w$ in $S_D$, with $D=O(\log n)$ and both permutations avoiding $4321$, detects exactly the prime divisors of $n$ in its indicated $p$-canonical coefficient. Each divisor gives torsion in an integral IC stalk or costalk. | [§4D](paper.md#proof-thm:flags) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Theorem 1D.1](paper.md#cor:james) · `cor:james` | For $p\mid n$, the character-formula counterexample requires $p>D$ and the James counterexample requires $p>\binom D2$. Choosing $n=p$ supplies both for every prime $p\ge2^{14}$. | [§4H](paper.md#proof-cor:james) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Theorem 1E.1](paper.md#thm:honeycomb) · `thm:honeycomb` | The radius-$L$ disk has exponentially many orthogonal projectors in $L^2$ and a coefficient at one shift of size $2^{\Omega(L^2)}$, including with all boundary signs positive. | [§5A](paper.md#proof-thm:honeycomb) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Theorem 1E.2](paper.md#thm:strip) · `thm:strip` | The strip coefficients are $(0,2^{k/2})$ for even $k$ and $(2^{(k+1)/2},0)$ for odd $k$. | [§6B](paper.md#proof-thm:strip) | [Register](../code/Lean/FIDELITY-6.tsv) |
+| [Theorem 1E.3](paper.md#thm:affine) · `thm:affine` | Three bounds for ordinary affine KL coefficients have different degree cutoffs. They hold uniformly over the specified longest right-coset representatives. | [§7E](paper.md#proof-thm:affine) | [Register](../code/Lean/FIDELITY-157.tsv) |
+
+## Thirty-four lemmas
+
+| Statement | Result | Proof | Lean |
+| --- | --- | --- | --- |
+| [Lemma 2A.1](paper.md#thm:flower-pairing) · `thm:flower-pairing` | The single-flower matrix is $(\pm2)$. The matching splits once except in characteristic two. | [§2D](paper.md#proof-thm:flower-pairing) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 2B.1](paper.md#lem:mixed-hom) · `lem:mixed-hom` | The bracket of a reflected closure, shifted by the leg count, gives the graded rank of integral mixed Hom. | [§2B](paper.md#proof-lem:mixed-hom) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 2C.3](paper.md#prop:red-count) · `prop:red-count` | Robert’s scalar counts fitting orientations up to sign for an exact paired red graph. | [§2C](paper.md#proof-prop:red-count) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3B.3](paper.md#prop:scalars) · `prop:scalars` | The absolute scalars of minimal exact paired red graphs realize precisely the integers at least two. | [§3B](paper.md#proof-prop:scalars) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3C.1](paper.md#lem:chain-closure) · `lem:chain-closure` | An exact product formula makes the mixed closure of an ordinary chain monic in degree $6n+6$ for every marking. | [§3C](paper.md#proof-lem:chain-closure) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3D.1](paper.md#lem:pigments) · `lem:pigments` | The pigment calculation proves the two reduction foams primitive under the stated boundary and bracket hypotheses. | [§3D](paper.md#proof-lem:pigments) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3E.1](paper.md#thm:chain-order) · `thm:chain-order` | The degree-zero endomorphism order of an ordinary chain is $\mathbb Z[z]/(z^2-\lambda z)$ and determines its field decompositions. | [§3E](paper.md#proof-thm:chain-order) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3F.1](paper.md#thm:prime) · `thm:prime` | Ordinary chains realize all integers with a near-logarithmic size bound. Logarithmic size suffices for a density-one set of primes. | [§3F](paper.md#proof-thm:prime) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3F.3](paper.md#cor:log-prime) · `cor:log-prime` | Logarithmic-size ordinary chains realize all prescribed valuations at the primes dividing $h$. | [§3F](paper.md#proof-cor:log-prime) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3F.4](paper.md#prop:size) · `prop:size` | The largest scalar of an $n$-flower chain is $F_{n+2}$. An odd prime dividing an exact planar red-graph scalar is at most $2^{b-2}$ for $b$ legs. | [§3F](paper.md#proof-prop:size) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3G.2](paper.md#lem:polygon-closure) · `lem:polygon-closure` | The polygon construction has $2(V-F+1)$ legs and full pairing equal up to sign to its orientation count. | [§3G](paper.md#proof-lem:polygon-closure) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 3G.3](paper.md#cor:binary-order) · `cor:binary-order` | The signed binary web has vanishing negative endomorphisms and degree-zero order $\mathbb Z[z]/(z^2-nz)$. | [§3G](paper.md#proof-cor:binary-order) | [Register](../code/Lean/FIDELITY-23.tsv) |
+| [Lemma 4B.1](paper.md#lem:rectangle-two-rsk) · `lem:rectangle-two-rsk` | The column-complement rule produces the insertion and recording tableaux of the orbit permutation. | [§4B](paper.md#proof-lem:rectangle-two-rsk) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4C.1](paper.md#lem:integral) · `lem:integral` | The integral signed web and cyclotomic KLR projective categories are equivalent compatibly with base change on word projectives. | [§4C](paper.md#proof-lem:integral) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4C.2](paper.md#lem:dynkin) · `lem:dynkin` | The inflated cyclotomic simples have characteristic-independent orbit labels in the open set $U$. | [§4C](paper.md#proof-lem:dynkin) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4D.1](paper.md#prop:fixed-parabolic-correction) · `prop:fixed-parabolic-correction` | At an aligned cut the lower permutation is a product of block reversals, and the indicated coefficient equals one for $p\mid\lambda$. | [§4D](paper.md#proof-prop:fixed-parabolic-correction) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4D.2](paper.md#cor:chain-flag-coefficient) · `cor:chain-flag-coefficient` | For any cut of the chain or binary web, the specified pair detects $p\mid\lambda$. | [§4D](paper.md#proof-cor:chain-flag-coefficient) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4F.1](paper.md#prop:local-primary-form) · `prop:local-primary-form` | The middle costalk-to-stalk map has one nonzero Smith invariant over the complete DVR. The construction realizes $p^k$ at flag size $O(k\log p)$. | [§4F](paper.md#proof-prop:local-primary-form) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4F.2](paper.md#cor:integral-local-intersection) · `cor:integral-local-intersection` | For each reduced word of the upper label, the integral Bott–Samelson middle form has a cyclic summand of order $n$ in its cokernel. | [§4F](paper.md#proof-cor:integral-local-intersection) | [Register](../code/Lean/FIDELITY-4.tsv) |
+| [Lemma 4G.1](paper.md#thm:layered) · `thm:layered` | One upper Schubert label has strata with the indicated multiplicity for all primes and for each $n$ in the stated range. | [§4G](paper.md#proof-thm:layered) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 4G.2](paper.md#cor:many-constituents) · `cor:many-constituents` | Squarefree choices give many multiplicity-one constituents and exponentially many characteristic-cycle components. | [§4G](paper.md#proof-cor:many-constituents) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 4I.1](paper.md#L:Optimal) · `L:Optimal` | Proof sketch for optimality of the square-root logarithmic scale in order for almost all primes. | [§4I](paper.md#proof-L:Optimal) | Proof sketch only |
+| [Lemma 5A.1](paper.md#lem:packing-projectors) · `lem:packing-projectors` | Every subset of the packed flowers yields a nonzero projector. The fixed-exterior rank calculation takes place over the split complex fiber. | [§5A](paper.md#proof-lem:packing-projectors) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 5B.1](paper.md#cor:optimal-web) · `cor:optimal-web` | The maximum single coefficient at leg budget $b$ has order $2^{\Theta(b^2)}$; the projectors also survive in odd characteristic. | [§5B](paper.md#proof-cor:optimal-web) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 6C.1](paper.md#prop:strip-sum) · `prop:strip-sum` | Varying the lower strip word gives powers of two governed by a two-step recurrence; their sum is $4^k$. | [§6C](paper.md#proof-prop:strip-sum) | [Register](../code/Lean/FIDELITY-6.tsv) |
+| [Lemma 6D.1](paper.md#prop:square-mass) · `prop:square-mass` | The all-top chains have only zero or one in the indicated row. The formula counts its nonzero entries, starting at 66, 185 and 532. | [§6D](paper.md#proof-prop:square-mass) | [Register](../code/Lean/FIDELITY-6.tsv) |
+| [Lemma 7A.1](paper.md#cor:affine) · `cor:affine` | For each sufficiently large prime one faithful absolutely irreducible module realizes all three cohomology bounds. In each bound the degree is chosen before the prime. | [§7F](paper.md#proof-cor:affine) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 7B.1](paper.md#lem:affine-averaging) · `lem:affine-averaging` | A spherical coefficient $A$ in degree $j$ supplies an ordinary coefficient at least $A/N!$ by degree $2j+a$. | [§7B](paper.md#proof-lem:affine-averaging) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 7C.1](paper.md#statement-7C.1) · — | A product lower bound for the charge polynomial counts the independently rounded tableaux. | [§7C](paper.md#proof-statement-7C.1) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 7C.4](paper.md#prop:charge-walks) · `prop:charge-walks` | For each $\delta>0$, a bounded-height family gives a coefficient at least $2^{(1-\delta)m^2}$ by degree $K_\delta m^2$ for large $m$. | [§7C](paper.md#proof-prop:charge-walks) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 7D.1](paper.md#prop:first-charges) · `prop:first-charges` | The first three nonzero spherical charge coefficients are $1,m-1,(m-1)^2$; wider bands give further lower bounds. | [§7D](paper.md#proof-prop:first-charges) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma 7E.1](paper.md#prop:mean-charge) · `prop:mean-charge` | The mean charge has order $N^{5/2}$ and yields the third affine estimate. | [§7E](paper.md#proof-prop:mean-charge) | [Register](../code/Lean/FIDELITY-157.tsv) |
+| [Lemma CA.1](paper.md#lem:ordinary-chain-double) · `lem:ordinary-chain-double` | Every marked ordinary chain has doubled bracket of degree $6n+6$ and leading coefficient two. | [§CA](paper.md#proof-lem:ordinary-chain-double) | [Register](../code/Lean/FIDELITY-6.tsv) |
+| [Lemma CD.1](paper.md#lem:binary-top-degree) · `lem:binary-top-degree` | The signed binary web has doubled bracket of degree equal to the leg count and leading coefficient two. | [§CD](paper.md#proof-lem:binary-top-degree) | [Register](../code/Lean/FIDELITY-23.tsv) |
+
+For bibliographic keys, see the [references](sections/references.md). The [coverage table](../code/Lean/COVERAGE.tsv) records the scope of each numbered statement.

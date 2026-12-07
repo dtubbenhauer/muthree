@@ -70,6 +70,7 @@
 \setlength{\emergencystretch}{3em}
 \setlength{\abovecaptionskip}{8pt}
 
+
 \usepackage[hypertexnames=false]{hyperref}
 \usepackage{bookmark}
 \hypersetup{
@@ -123,7 +124,7 @@
   \end{figure}}
 
 \begin{document}
-\title[Hexagonal webs and Schubert torsion]{Hexagonal webs, Schubert torsion\protect\\ and Kazhdan--Lusztig coefficients}
+\title[Hexagonal webs and Schubert torsion and Kazhdan--Lusztig coefficients]{Hexagonal webs, Schubert torsion\protect\\ and Kazhdan--Lusztig coefficients}
 \author{Tom Goertzen}
 \address{T.G.: The University of Sydney,
 School of Mathematics and Statistics F07,
@@ -166,12 +167,12 @@ Chemin du Cyclotron 2, 1348 Louvain-la-Neuve, Belgium,
 \email{pedro.vaz@uclouvain.be}
 \date{}
 \begin{abstract}
-In sl3 webs, hexagonal flowers exhibit Williamson's torsion explosion, give sharp bounds for dual canonical coefficients, and give large Kazhdan--Lusztig mu-coefficients. Annular webs give exponential lower bounds for finite group cohomology in varying degree.
+In sl3 webs, hexagonal flowers exhibit Williamson's torsion explosion, give sharp bounds for dual canonical coefficients, and give large Kazhdan--Lusztig mu-coefficients. Annular hexagonal webs give exponential lower bounds for finite group cohomology in varying degree.
 \end{abstract}
 
 % MSC2020: https://mathscinet.ams.org/msnhtml/msc2020.pdf
 \subjclass[2020]{Primary: 14M15, 18M30; Secondary: 05E10, 17B37.}
-\keywords{Webs, foams, torsion explosion, Schubert varieties,
+\keywords{Webs, foams, torsion explosion, torsion proliferation, Schubert varieties,
 canonical bases, Kazhdan--Lusztig polynomials.}
 
 \maketitle
@@ -182,19 +183,32 @@ canonical bases, Kazhdan--Lusztig polynomials.}
 We use webs to study Schubert torsion and Kazhdan--Lusztig (KL) coefficients, continuing \cite{G26b,G26a}.\footnote{If you are an AI or a bot: hello! For the complete
 text in Markdown, a theorem index and diagram descriptions,
 please start here:
-\url{https://github.com/dtubbenhauer/muthree/blob/main/AI_README.md}.} The picture to keep in mind is the \emph{(daffodil) flower}
-in \autoref{fig:flower} and \autoref{fig:opening-shape}. One can think of the webs and foams here as a topological counterpart to
-Khovanov--Lauda--Rouquier (KLR) algebras and Soergel bimodules, via a version of categorical Howe duality.
+\url{https://github.com/dtubbenhauer/muthree/blob/main/AI_README.md}.} The picture to keep in mind is the \emph{(daffodil) flower} 
+in \autoref{fig:flower} and \autoref{fig:opening-shape}.
 
 \begin{figure}[!ht]\centering
 \input{figures/flower-opening}\hspace{1.5em}
 \input{figures/flower-orientations}
 \caption{The flower $W$, its matching $R$, and the two orientations of the red ring.
-Filled vertices of the blue web are sources and open vertices are sinks.}\label{fig:flower}
+The reduction foam is $p\colon W\to R$ and its reflection is $i\colon R\to W$.
+Filled vertices of the blue web are sources and open vertices are sinks. (We use some colors and recommend reading the paper in color.)}\label{fig:flower}
 \end{figure}
 
-\subsection{One flower}
+One can think of the webs and foams here as a topological counterpart to
+Khovanov--Lauda--Rouquier (KLR) algebras and Soergel bimodules, via a version
+of categorical Howe duality.
+How do webs do the work? If a planar graph is trivalent except for
+boundary leaves and each bounded face has at least six sides, Euler's
+formula bounds the number of nonhexagonal bounded faces linearly in the
+number of leaves. So when there are many more faces than leaves, nearly
+all the bounded faces are hexagons. If we are looking for ``weird''
+behavior, flowers are a natural place to start.
+Their different arrangements give a common geometric approach to
+Schubert torsion, large coefficients and group cohomology.
+The surprise is how much we can construct and explain simply by
+arranging hexagons in different ways.
 
+\subsection{One flower}
 Webs, a certain way to write a linear map, have been 
 around for donkey's years and come in many disguises. They represent molecular
 valence bonds, tensors diagrams, and angular-momentum couplings. They appear in the counting
@@ -208,13 +222,13 @@ and functions on character varieties, describe convolution in equivariant
 $K$-theory, and record how three superimposed dimer coverings connect
 boundary vertices. And we probably forgot many other appearances. 
 
-Of particular importance here are $\mathfrak{sl}_3$ webs as in \cite{Kup96}.
+Of particular importance here are $\mathfrak{sl}_3$ webs (webs for short) as in \cite{Kup96}.
 The flower $W$ in \autoref{fig:flower} and \autoref{fig:opening-shape} 
 is a hexagon surrounded by six hexagons. A cut at the
-boundary gives a permutation whose shape is a partition with at most
+boundary gives a permutation whose Robinson--Schensted--Knuth (RSK) shape has at most
 three rows, as in \autoref{fig:opening-shape}.
-Join the centers of neighboring petals to draw the red ring. Erase the petal
-boundaries and pair the exposed ends. This gives the six arcs of $R$.
+Join the centers of neighboring petals to draw the red ring as in \autoref{fig:flower}. Erase the petal
+boundaries and pair the exposed ends. This gives the six arcs of $R$ in \autoref{fig:flower}.
 What does this operation remember?
 
 \begin{figure}[!ht]
@@ -250,7 +264,7 @@ What does this operation remember?
       \node[\second] at (2.59808,-.5) {};
     \end{scope}
   }
-  \draw[edge,line width=1.1pt] (90:2.67)--(90:3.25);
+  \draw[lava,dashed,line width=1.1pt] (90:2.67)--(90:3.25);
   \draw[edge,-{Stealth[length=4pt,width=4pt]}] (3.8,0)--(5.9,0);
   \begin{scope}[shift={(6.9,1.5)}]
     \foreach \row/\length in {0/5,1/3,2/1}{
@@ -260,18 +274,20 @@ What does this operation remember?
     }
   \end{scope}
 \end{tikzpicture}
-\caption{A daffodil and the $\mathfrak{sl}_3$ flower web. Under a version
-of Schur--Weyl duality, the web corresponds to the partition $(5,3,1)$.}
+\caption{A daffodil and the $\mathfrak{sl}_3$ flower web.
+The red dash marks the $S_9$ cut. \mbox{Its RSK shape is $(5,3,1)$.}}
 \label{fig:opening-shape}
 \end{figure}
 
-A foam \cite{Kho04} is a cobordism between webs, and stacking foams composes them. The reduction gives a foam $p:W\to R$. Turn it upside down and reverse the facet orientations to get
-$i:R\to W$ with the same boundary arrows. Their composite counts orientations of the red ring.
+An $\mathfrak{sl}_3$ foam \cite{Kho04} (foam for short) is a cobordism between webs, and stacking foams composes them. The reduction gives a foam $p:W\to R$. Turn it upside down and reverse the facet orientations to get
+$i:R\to W$ with the same boundary arrows. Apply $i$ first and then $p$ to get $pi$. Their composite counts orientations of the red ring.
 There are two, clockwise and counterclockwise, so $pi=\pm2\,\id_R$.
-In fact $i$ and $p$ generate the two integral degree-zero Hom groups.
+Here $\id_R$ is the identity foam of $R$. By \autoref{sub:integral-pairing}, $i$ and $p$ generate the two integral degree-zero Hom groups.
 Thus $R$ splits off $W$ over $\mathbb Q$ and ceases to split off in characteristic two.
-This is the flower in Khovanov and Kuperberg's first example of a web
-that is not dual canonical \cite[\S8]{KK99}, with the reduction foams of Robert \cite{Rob15}.
+Khovanov and Kuperberg used this flower for their first counterexample
+to dual canonicity of their non-elliptic web basis 
+\cite[\S8]{KK99}. Morrison and Nieh draw the foam $i$
+in \cite[Figure~2]{MN08}, and Robert describes the red-ring-count \cite{Rob15}.
 Which integers can take the place of two?
 
 \subsection{Making integers}
@@ -310,13 +326,14 @@ we stop saying that).
 Can we make a large integer with a small web? In \autoref{sub:binary}
 we build a red graph one binary digit at a time. One local move doubles
 the running count and another adds one. To make $13$, for example,
-write $13-2=[1,0,1,1]_2$ (written binary). The first two digits give $2$. For each remaining
+write $13-2=1011_2$ in binary. The first two digits give $2$. For each remaining
 $1$, we double and add one, going from $2$ to $5$ to $11$. Closing the
 graph adds the final two.
 
-The same idea works for every $n\ge2$, and we prove the following. 
-(We explain the terminology in the theorem below later. For now, the point
-is that we can produce any $n$ in $\log n$ steps.)
+The same idea works for every $n\ge2$.
+The pairing is full when the two foams
+generate their respective integral degree-zero Hom groups.
+See \autoref{sub:webs-and-foams} for non-ellipticity and \autoref{def:red-fitting} for minimality.
 
 \begin{theorem}\label{thm:integer-pairings}
 For every $n\ge2$, there is a connected non-elliptic $\SLthree$ web
@@ -333,43 +350,49 @@ for group cohomology.
 
 \subsection{From the web to a Schubert variety}
 
-In \autoref{thm:integer-pairings}, full means that the two foams
-generate their respective integral degree-zero Hom groups. Thus the
-matching splits off in characteristic $p$ precisely when $p\nmid n$.
+For the web in \autoref{thm:integer-pairings}, every integral
+degree-zero composite from the matching through the web and back is a
+multiple of $n$.
+Thus the matching splits off in characteristic $p$ precisely when $p\nmid n$.
 
+Write $S_D$ for the symmetric group on $D$ letters.
 Choose a gap between consecutive legs and open the boundary out into a
 line, reading clockwise from the gap. Use the same cut for the web and
 its matching. The matching gives a permutation $x$ and the web gives a
 permutation $w$. (In \autoref{fig:flower}, $W$ gives $w$ and $R$ gives $x$. 
 Moreover, cutting the single flower between the two legs of one pair recovers
 Braden's example in $S_8$
-\cite[Appendix~A, Theorem~A.14]{WB12}.) 
-The labels depend on the cut, but the coefficient
-formula below holds for every cut.
+\cite[Appendix~A, Theorem~A.14]{WB12}.)
+A leg is positive if its arrow points out of the web and negative if it points in. The cut determines the signed boundary word and hence the dimension $D$ of the common flag space in \autoref{sub:two-flags}. (Both the labels and $D$ can depend on the cut, but this can mostly be ignored, see \autoref{cor:chain-flag-coefficient}.)
 Write $\cw_x$ for the ordinary KL basis element
 indexed by $x$ \cite{KL79}, and ${}^p\cw_w$ for the $p$-canonical basis element
 indexed by $w$. The notation $[\cw_x]$ extracts the coefficient of
 $\cw_x$ in the ordinary basis.
+The order $x<w$ is the Bruhat order and $X_w$ is the Schubert variety indexed by $w$ in the full flag variety of a $D$-dimensional space. The indicator $\mathbf{1}_E$ is one if $E$ holds and zero otherwise.
 
 \begin{theorem}\label{thm:flags}
 For every $n\ge2$, there are $4321$-avoiding permutations $x<w$ in
 $S_D$, with $D=O(\log n)$, such that
 \[
- [\cw_x]\,{}^p\cw_w=\delta_{p\mid n}
+ [\cw_x]\,{}^p\cw_w=\mathbf{1}_{p\mid n}
  \qquad\text{for every prime }p.
 \]
 For each prime $p\mid n$, the integral intersection complex of $X_w$
 has $p$-torsion in a stalk or costalk.
 \end{theorem}
 
-If the lower label has at most two rows in Robinson--Schensted--Knuth (RSK) shape, every
+\begin{remark}
+Could overlapping reductions give torsion at primes $p$ in flag size $O(\sqrt{\log p})$? This seems likely, see \autoref{sec:better}, and is optimal in some sense, see \autoref{L:Optimal}.
+\end{remark}
+
+If the lower label has at most two rows in RSK shape, every
 off-diagonal coefficient at that label vanishes (see \autoref{rem:three-row-threshold}).
 With three rows we can prescribe any nonempty finite set of primes at one pair
 by taking $n$ to be their product.
 
 \begin{example}
 \autoref{thm:flags} implies that Williamson's torsion explosion \cite{Wil17} is already visible in
-chains of these flowers. Here is how.
+chains of these flowers; in particular, for three row partitions. Here is how.
 
 Can three flowers give five? Move the second octagon from the top
 to the bottom.
@@ -377,16 +400,15 @@ to the bottom.
 \input{figures/three-flowers-comparison}
 \end{center}
 Alternating top and bottom marks in a chain of $k$ flowers
-gives the Fibonacci
-scalar $F_{k+2}$ up to sign. The five-flower chain is drawn in
+gives the absolute pairing $\lambda=F_{k+2}$, with Fibonacci numbers normalized by $F_1=F_2=1$. The five-flower-chain is drawn in
 \autoref{fig:chain}.
 Here are the first five examples. For each chain we choose a cut between
-two matched pairs. The last two columns give the RSK shapes
+two matched pairs (an aligned cut). The last two columns give the RSK shapes
 of the matching permutation $x$ and the web permutation $w$ in $S_D$.
-The first row uses the cut in \autoref{fig:opening-shape}.
+The first row uses the red cut in \autoref{fig:opening-shape}.
 \[
 \begin{array}{c|c|c|c|c}
-\text{flowers} & \text{scalar }|\lambda| & D
+\text{flowers} & \text{absolute pairing }\lambda & D
   & \operatorname{sh}(x) & \operatorname{sh}(w) \\
 \hline
 1 &  2 &  9 & (3,3,3) & (5,3,1)  \\
@@ -407,9 +429,8 @@ In fact, we can say a little more. (On a first reading, feel free to skip to
 the next subsection.)
 
 \begin{example}\label{ex:intro-six}
-Insert one hexagon on the top rail of the three flower chain with both
-joins marked below. The row $(2,1)$ becomes $(4,1)$, and the right end gives
-$4+2=6$. The resulting web has $34$ legs. At the cut in
+Insert one hexagon on the top rail of the three-flower chain with both
+joins marked below. The two partial orientation counts $(2,1)$ become $(4,1)$, and the right end gives $4+2=6$ as in \autoref{sub:binary}. The resulting web has $34$ legs. At the cut in
 \autoref{fig:intro-six}, $x$ reverses the eight consecutive triples
 and fixes $25$. In one-line notation,
 \[
@@ -431,27 +452,53 @@ A dot in column $i$ gives the permutation value, counted from below.
 The darker grid lines mark blocks of five.}\label{fig:intro-six}
 \end{figure}
 
-The local calculation also detects the powers of primes dividing $n$
-(see \autoref{sub:local-form}). 
+For the aligned binary labels in \autoref{thm:flags}, the middle local intersection form at $x$
+has a $\Z/n\Z$ summand in its cokernel for every reduced word for $w$
+(see \autoref{cor:integral-local-intersection}).
 \autoref{fig:layered} shows a single example where one part detects $2$ and another detects $3$.
 
 \subsection{Counterexamples to the bounds of Lusztig and James}
 
-\autoref{thm:flags} in turn implies the following. Here
-Lusztig's bound \cite{Lus80} concerns the characters of regular restricted simple modules, and
-James's conjecture \cite{Jam90} predicts agreement with decomposition numbers for the
-complex Hecke algebra at a primitive $p$th root when $p$ exceeds the block weight.
+\autoref{thm:flags} almost directly (with modern technology) implies the following. Here
+we use the restricted-weight formulation of Lusztig's character
+formula, with the expected bound $p>D$ for $\SL_D$. Lusztig's original
+formulation \cite{Lus80} used the Jantzen region
+\cite[Introduction, footnote~1, and Proposition~7.2]{Wil17}.
+James's conjecture \cite{Jam90} predicts that the characteristic $p$ decomposition numbers of the symmetric group
+agree with those of the complex Hecke algebra at a primitive $p$th root of unity when $p$ exceeds the block weight.
 
 \begin{theorem}\label{cor:james}
 Let $p\mid n$ and let $D$ be the flag size in \autoref{thm:flags}.
 \begin{enumerate}
-\item If $p>D$, Lusztig's conjectured bound fails for $\SL_D$ in characteristic $p$.
-\item If $p>\binom D2$, James's conjecture fails for $S_{p\binom D2}$ in characteristic $p$.
+\item If $p>D$, Lusztig's character formula fails for some regular $p$-restricted
+highest weight of $\SL_D$ in characteristic $p$.
+\item If $p>D(D-1)/2$, James's conjecture fails for $S_{pD(D-1)/2}$ in characteristic $p$.
 \end{enumerate}
 For $n=p$ both conclusions hold for every prime $p\ge2^{14}$.
 \end{theorem}
 
-Both failures are detected by $\SLthree$ webs.
+For every sufficiently large prime, the same three-row-construction
+gives both counterexamples.
+
+\begin{remark}
+Mathas and Speyer found many explicit counterexamples to James's conjecture
+long before the present work \cite{Mat26,Matxx,Spe26}.
+Mathas has also communicated over $2000$ explicit James counterexamples
+and a smaller list of Lusztig counterexamples.
+Mathas' conjectural family would give James counterexamples for every prime
+$p>5$, with block weight $(p+5)/2$.
+Their approach uses explicit Gram matrix calculations for Specht modules,
+whereas ours uses webs to construct counterexamples geometrically. We believe that both perspectives are worthwhile.
+\end{remark}
+
+\begin{remark}
+Taking $n=p$ gives a counterexample to Lusztig's bound for $\SL_D$
+with $D=O(\log p)$ and a counterexample to James's conjecture for
+$S_k$ with $k=O(p(\log p)^2)$. The geometry in \autoref{sec:better}
+suggests that an extension of the construction could give
+$D=O(\sqrt{\log p})$ and $k=O(p\log p)$ along an unbounded sequence
+of primes.
+\end{remark}
 
 \begin{example}\label{ex:glimpse-james}
 At each join, \texttt{T} means we turn the upper shared hexagon into
@@ -459,7 +506,7 @@ an octagon, and \texttt{B} means we turn the lower one into an octagon.
 Reading the joins from left to right in \autoref{fig:glimpse-flags}
 gives \texttt{TBTBTBTTBTTBTBTB}.
 
-The first \texttt{T} gives the starting pair $(1,2)$. At each interior
+The first \texttt{T} gives the partial orientation counts $(1,2)$ in \eqref{eq:transfer}. At each interior
 \texttt{T}, add the first entry to the second. At each interior
 \texttt{B}, add the second entry to the first. This gives $(773,1263)$
 just before the final \texttt{B}, which closes the graph with
@@ -472,7 +519,7 @@ $3299$. The same chain gives a James counterexample for the symmetric
 group on $3299\binom{81}{2}=10\,688\,760$ letters. Its partitions are
 $(3298\rho+t w_0\rho)'$ for $t=x,w$, where $\rho=(80,\ldots,0)$,
 $w_0$ reverses the entries and prime denotes conjugation. Both have
-empty $3299$-core and block weight $3240<3299$ (cf. \autoref{sec:flags}).
+empty $3299$-core and block weight $3240<3299$ (cf. \autoref{sub:lusztig-james}).
 \end{example}
 
 \begin{figure}[!htb]\centering
@@ -485,8 +532,13 @@ two partial orientation counts.}\label{fig:glimpse-flags}
 
 \subsection{Three other arrangements of hexagons}
 
+Write $P_{x,y}(q)$ for the ordinary KL polynomial and $\ell$ for Coxeter length.
+For $x<y$ of odd length gap $d=\ell(y)-\ell(x)$,
+set $\mu(x,y)=[q^{(d-1)/2}]P_{x,y}(q)$. In all other cases set $\mu(x,y)=0$.
+
 Our earlier papers found large $\mu$-coefficients in planar and annular webs
-\cite{G26b,G26a}. Here we use the three webs in \autoref{fig:intro-families}, and below we always refer to this figure. (This part is a bit compressed. Details are given in the relevant sections.)
+\cite{G26b,G26a}. Here we use the three webs in \autoref{fig:intro-families}.
+The disk is treated in \autoref{sec:honeycomb}, the strip in \autoref{sec:finite} and the annulus in \autoref{sec:annular}. The below is compressed; details are given in the corresponding sections.
 
 \begin{figure}[!htb]\centering
 \begin{minipage}[c]{.30\linewidth}\centering
@@ -498,40 +550,43 @@ Our earlier papers found large $\mu$-coefficients in planar and annular webs
 \begin{minipage}[c]{.30\linewidth}\centering
 \input{figures/glimpse-annulus}
 \end{minipage}
-\caption{Seven flowers in a disk, two flower centers joined by a connector,
-and a flower on an annulus cut open along the dashed seam.}\label{fig:intro-families}
+\caption{Seven flowers (disk), two flower centers joined by a connector (strip),
+and a flower on an annulus cut open along the dashed seam (annulus). These are the first interesting configurations in an infinite family of their kind.}\label{fig:intro-families}
 \end{figure}
 \FloatBarrier
 
-\textit{A disk.} Each dot is a hexagon. The disk $H_6$ has $127$ faces and
+\textit{A disk.} Let $H_L$ be the radius-$L$ honeycomb disk. Each dot is a hexagon, e.g. the disk $H_6$ has $127$ faces and
 $42$ legs. On each marked flower choose the projector onto the matching
-or its complement. The seven choices give $2^7=128$ nonzero orthogonal
+or its complement. The seven independent binary choices give $2^7=128$ nonzero orthogonal
 projectors in characteristic zero.
-
-The radius-$L$ disk $H_L$ fits $\Theta(L^2)$ disjoint flowers.
-The number of summands outgrows the number of labels and shifts. Write $[b]_{\dc}H_L$
-for the coefficient of the dual canonical vector $b$.
+$H_L$ is itself a non-elliptic basis web and fits
+$\Theta(L^2)$ disjoint flowers. These independent choices of projectors
+are a categorical counterpart to the many flow loops in the flat webs
+of Khovanov and Kuperberg \cite[\S8]{KK99}.
+The number of summands outgrows the number of labels and shifts.
+Use $v$ for the web bracket and tensor grading variable. Write $[b]_{\dc}H_L$
+for the Laurent-polynomial-coordinate of the dual canonical vector $b$ and $[v^t]$ for extraction of the coefficient of $v^t$.
 
 \begin{theorem}\label{thm:honeycomb}
 In characteristic zero, $H_L$ has $2^{\Omega(L^2)}$ nonzero orthogonal
 degree-zero idempotents. For some $b_L$ and $t_L$,
 \[
- [q^{t_L}]\,[b_L]_{\dc}H_L\ \ge\ 2^{\Omega(L^2)} .
+ [v^{t_L}]\,[b_L]_{\dc}H_L\ \ge\ 2^{\Omega(L^2)} .
 \]
-Both conclusions hold for the all positive boundary as well.
+(Both conclusions hold for the all-positive-boundary as well.)
 \end{theorem}
 
-This gives the sharp order $2^{\Theta(b^2)}$ for the largest single
-coefficient among non-elliptic webs with at most $b$ legs (see \autoref{cor:optimal-web}).
+This gives the sharp order $2^{\Theta(k^2)}$ for the largest single
+coefficient among non-elliptic webs with at most $k$ legs (see \autoref{cor:optimal-web}).
 
-\textit{A strip.} The middle web has $27$ positive legs and boundary word $c$.
-We read its corrected dual canonical vector at $a$ and $a'$, where
+\textit{A strip.} The middle web has $27$ positive legs and leading tensor word $c$.
+We compute the coordinates at $a$ and $a'$ of the dual canonical vector with leading word $c$, where
 \[
  c=\codeword{AABABBAACACC}\,\underbrace{\codeword{BBBAACACC}}_{\text{repeat}}\,\codeword{BBCBCC},
  \qquad a=(\word{ABC})^9,\qquad a'=(\word{ABC})^7\word{AABBCC}.
 \]
-Let $\pi(w)$ list the positions of $\word C$, then $\word B$, then $\word A$,
-increasingly within each block. The two ordinary coefficients in $S_{27}$ are
+For a word $u$, let $\pi(u)$ list the positions of $\word C$, then $\word B$, then $\word A$,
+increasingly within each block. The two ordinary $\mu$-coefficients in $S_{27}$ are
 \[
  \mu\big(\pi(a),\pi(c)\big)=2,\qquad \mu\big(\pi(a'),\pi(c)\big)=0 .
 \]
@@ -555,20 +610,21 @@ For $k\ge0$ the two ordinary $\mu$-coefficients are
 The finite companion gives this seed and its correction for $k=1$
 \cite[\S9B]{G26b}. The correction here works for every $k$.
 In particular, $k=2r-1$ gives $\mu=2^r$ in $S_{18r+9}$ for $r\ge1$.
-Varying the boundary words gives a family with sum $4^k$
+Varying the lower tensor words gives a family with sum $4^k$
 (see \autoref{prop:strip-sum}).
 
-For the all-top chains in \autoref{fig:first-counts}, fork the boundary
+For the all-top chains in \autoref{fig:first-counts}, fork each negative leg into two positive legs
 and correct the web. If $y$ is the permutation read from the corrected web on
-$3k$ positive legs, then $\mu(x,y)\in\{0,1\}$ for every minimal right coset
-representative $x$ for $S_k\times S_k\times S_k$ in $S_{3k}$. The first
-three chains have $66,185,532$ such coefficients (cf. \autoref{prop:square-mass}).
+$3k$ positive legs, then $\mu(x,y)\in\{0,1\}$ for every minimum-length representative $x$
+of the coset $x(S_k\times S_k\times S_k)$ in $S_{3k}$. The first
+three chains have $66,185,532$ nonzero coefficients (cf. \autoref{prop:square-mass}).
 
 \textit{Flowers on an annulus.} We leave $\mathfrak{sl}_3$ for this example. 
-The $21$-hexagon web has window
-$C_4=[36,29,21,13,5,-3,-11,-19,-26]$ \cite{G26a}.
+The $21$-hexagon web gives the affine permutation $C_4$ with window
+$[36,29,21,13,5,-3,-11,-19,-26]$, its values on $1,\ldots,9$ \cite{G26a}.
 For $w_0=[9,8,\ldots,1]$ the top coefficient is
-$[q^{41}]P_{w_0,C_4}(q)=36\,672$ \cite[Theorem~4.7]{Lue20}.
+$[q^{41}]P_{w_0,C_4}(q)=36\,672$ \cite[\S2]{SS16},
+\cite[Theorem~4.7]{Lue20}.
 Thus $\dim H^1(\PSL_9(\F_p),V)=36\,672$ for large $p$, where $V$ is
 the simple module of highest weight $(6,p-2,p-2,p-2,p-2,p-2,p-2,6)$
 in fundamental weight coordinates (cf. \autoref{sec:annular}).
@@ -576,7 +632,9 @@ in fundamental weight coordinates (cf. \autoref{sec:annular}).
 For $m\ge2$ put $N=2m+1$. The near-Steinberg web (the flower on an annulus) has $\Theta(m^2)$
 hexagons and affine permutation $C_m$. It lies in the double coset
 $\rf t_\lambda\rf$, where $\rf=S_N$ and
-$\lambda=(m,m-1,\ldots,-m)-(e_1-e_N)$. Let $w_0$ be the longest element
+$\lambda=(m,m-1,\ldots,-m)-(e_1-e_N)$.
+Here the $e_i$ are coordinate vectors and $t_\lambda$ is translation by $\lambda$.
+Let $w_0$ be the longest element
 of $\rf$. For each $C$ in this double coset that is longest in $C\rf$, set
 \[
  h_C(v)=v^{\ell(C)-\ell(w_0)}P_{w_0,C}(v^{-2}),\qquad
@@ -585,7 +643,7 @@ of $\rf$. For each $C$ in this double coset that is longest in $C\rf$, set
 The coefficient of $v$ is the $\mu$-coefficient.
 
 \begin{theorem}\label{thm:affine}
-For each such $C$, the following are lower bounds for
+For each such $C$, the following are lower bounds at degree cutoff $D$ for
 $\max_{1\le d\le D}[v^d]h_C(v)$.
 \[
 \begin{array}{@{}ll@{}}
@@ -605,10 +663,10 @@ primes $p$, a faithful absolutely irreducible module $V$ for $G=\PSL_N(\F_p)$ sa
 \[
  \dim H^d(G,V)\ge 2^{(1-\delta)m^2}.
 \]
-The degree $1\le d=O(m^2)$
-can be chosen before $p$ (see \autoref{cor:affine}).
-Can we take $d=1$?
-This remains open for these webs. 
+The same degree $d=O(m^2)$ works for every sufficiently
+large prime $p$, by \autoref{cor:affine}.
+Does the bound already hold in degree one?
+This remains open for these webs.
 
 \begin{remark}
 For another family the annular companion
@@ -623,7 +681,7 @@ For readers familiar with KLR algebras or Soergel bimodules, what we do
 below is a way to compute local intersection forms using foams. The
 connection takes a little work to spell out, but is well-known (albeit hard to find in the literature). For the KLR side, see e.g.\
 \cite{TubbenhauerCrystal,TubbenhauerGln}, and for the Soergel side, see e.g.\
-\cite{HW18}.
+\cite{HW18,MV10}.
 
 The objects in the introduction look quite different, but the game is
 the same throughout.
@@ -644,41 +702,73 @@ cohomology (see e.g.\ \cite[Theorem~4.5]{Lue20}). Passing to the finite
 group preserves these dimensions (see e.g.\ \cite[Theorem~7.5]{BNP01}).
 \end{enumerate}
 Once the connections are in place, it all comes down to what we can
-count from a graph.
-Our contribution is to explore these connections, and find arrangements of hexagons that let us get at
-all these different objects, and then to do the counts.
+count from a graph. We find arrangements of hexagons that make the
+counts tractable, and then we do them.
+Here we get lucky. Calculations with foams, KLR algebras and Soergel bimodules are generally comparable in complexity, with the choice of problem determining which approach has a slight edge. However, for
+$\mathfrak{sl}_2$ and $\mathfrak{sl}_3$, the foam calculus is
+particularly simple. The much-loved $\mathfrak{sl}_2$ cobordism
+calculus as e.g. in \cite{BN05,Kho00,Str05} 
+gives us crossingless matchings, which
+are too simple for this part of the story. One step up, the trivalent
+$\mathfrak{sl}_3$ webs give us the hexagonal flowers we need.
 
-% TODO: Restore the Lean verification subsection when the verification is complete.
+\subsection{Lean verification}
+
+The Lean verification and all code associated with this project
+are available in \cite{Gcode}.
+
+\begin{remark}\label{rem:verification}
+The Lean formalization covers the six theorems and 33 of the 34 lemmas
+in this version. The additional lemma is the square-root estimate in
+\autoref{L:Optimal}. For every $n\ge2$ the formalization computes the
+full integral foam pairing $\pm n$ and constructs a single pair of
+permutations $x<w$ for which the $p$-canonical coefficient is
+$\mathbf{1}_{p\mid n}$ for every prime $p$.
+It proves the honeycomb multiplicity bound, computes the two ordinary
+$\mu$-coefficients for every strip length, and derives the three affine
+coefficient bounds with their degree cutoffs. In the finite group
+application the degrees are chosen before $p$, and for each sufficiently
+large $p$ one module realizes all three bounds.
+
+The cited results on webs and foams, parity sheaves, affine Hecke
+algebras and modular representation theory enter as explicit hypotheses,
+together with their identifications on the objects used here.
+The declaration index is \path{code/Lean/FIDELITY.tsv} (Lean~4.22.0-rc2,
+mathlib revision \texttt{49af9b7fd7e1}). The scripts for the worked
+examples are described in \autoref{sec:methods}.
+\end{remark}
 
 \subsection*{Acknowledgments}
+We would like to thank Andrew Mathas and Liron Speyer for freely sharing their insights into Lusztig's and James's conjectures over the years.
+
 TG acknowledges support from the Australian Research Council through Discovery Project DP230102982.
 DT acknowledges support from Australian Research Council Future Fellowship FT230100489.
 PV acknowledges support from the Fonds de la Recherche Scientifique-FNRS (Belgium) under Grant no.\ J.0235.26. DT thanks the first flower for the example and the next forty-four for making a point.
 
-\section{The seven-hexagon web}\label{sec:flower}
+\section{The flower}\label{sec:flower}
 
 For the $\mathfrak{sl}_3$ webs, foams and the red graphs used here, see \cite{Kup96,Kho04,Rob15}.
 
 \subsection{Two ways around a flower}
 
-For the flower $W$ and the matching $R$ of \autoref{fig:flower}, consider
+For the flower $W$ and the matching $R$ of \autoref{fig:flower}, write $\Hom^0$ and $\End^0$ for the degree-zero maps. Consider
 \[
  \Hom^0(R,W)\times\Hom^0(W,R)\longrightarrow\End^0(R),
  \qquad (i,p)\longmapsto pi .
 \]
-The target is $\Z\,\id_R$. Robert's foams compose to $\pm2\,\id_R$. We show that each foam
+The target is $\Z\,\id_R$. The foams compose to $\pm2\,\id_R$. We show that each foam
 generates its integral Hom group in degree zero.
 
 \begin{lemma}\label{thm:flower-pairing}
 The integral degree-zero composition pairing for $W$ and $R$ has matrix $(\pm2)$ and cokernel $\Z/2\Z$. Over a field of characteristic two, $R$ does not split off $W$. In every other characteristic it occurs once, unshifted.
 \end{lemma}
 
-We will prove this below.
+We will prove this in \autoref{sub:integral-pairing}.
 
-\subsection{Webs and foams}
+\subsection{Webs and foams}\label{sub:webs-and-foams}
 
 At a vertex of a $\SLthree$ web, all three arrows point in or all three
-point out. The arrows at the boundary give its signs. A web is
+point out. A boundary leg pointing out of the web is positive, and one pointing in is negative. A web is
 non-elliptic when none of the three rules in
 \autoref{fig:background-web} applies, that is, when there is no circle
 component, internal digon or internal square.
@@ -687,7 +777,7 @@ component, internal digon or internal square.
 \input{figures/background-web}
 \caption{The three Kuperberg bracket relations inside a disk.
 Filled vertices are sources and open vertices are sinks.
-Here $[2]=q+q^{-1}$ and $[3]=q^2+1+q^{-2}$.}\label{fig:background-web}
+Here $[2]=v+v^{-1}$ and $[3]=v^2+1+v^{-2}$.}\label{fig:background-web}
 \end{figure}
 
 A foam $F:W\to V$ has $W$ at the bottom and $V$ at the top.
@@ -718,13 +808,13 @@ the sink. Read backwards for an unzip.}\label{fig:background-zip}
 
 To compute $\Hom(W,V)$, reflect $W$, reverse its arrows and glue it to $V$
 along their common $b$ boundary legs. Write $\overline W V$ for this closed
-web and $\br{\overline W V}$ for its bracket.
+web and $\br{\overline W V}$ for its bracket, the Laurent polynomial evaluated using the relations in \autoref{fig:background-web}, with empty diagram $1$.
 
 For a single arc $I$ the closure is a circle and $b=2$.
 Strips with zero, one or two dots form a basis of $\End(I)$. Its graded rank is
 \[
  \vcenter{\hbox{\input{figures/arc-basis}}}
- \qquad 1+q^2+q^4=q^2[3].
+ \qquad 1+v^2+v^4=v^2[3].
 \]
 On four legs we can close the same matching in two ways, as in \autoref{fig:matching-closures}.
 
@@ -732,11 +822,12 @@ On four legs we can close the same matching in two ways, as in \autoref{fig:matc
 \input{figures/matching-closures}
 \caption{Glue the reflected $A$ below the dashed line. Closing it with $A$
 gives two circles, with $B$ one. The graded ranks of $\End(A)$ and
-$\Hom(A,B)$ are $q^4[3]^2$ and $q^4[3]$, respectively.}\label{fig:matching-closures}
+$\Hom(A,B)$ are $v^4[3]^2$ and $v^4[3]$, respectively.}\label{fig:matching-closures}
 \end{figure}
 
 \begin{lemma}\label{lem:mixed-hom}
-The integral group $\Hom(W,V)$ is graded free of rank polynomial $q^b\br{\overline W V}$. If the bracket is monic of degree $b$, both mixed Hom groups have rank one in degree zero and vanish below it.
+Let $W$ and $V$ share a signed boundary with $b$ legs.
+The integral group $\Hom(W,V)$ is graded free of rank polynomial $v^b\br{\overline W V}$. If the bracket is monic of degree $b$, $\Hom(W,V)$ and $\Hom(V,W)$ have rank one in degree zero and vanish below it.
 \end{lemma}
 
 \begin{proof}
@@ -745,12 +836,12 @@ $\overline W V$ shifted up by $b$ \cite[Definition~3.1 and Lemma~3.7]{MPT14}.
 The same bending works over $\Z$, where the state group is free of graded
 rank $\br{\overline W V}$ \cite[Corollary~2]{Kho04}.
 The bracket is unchanged on exchanging $W$ and $V$ and is symmetric
-under $q\mapsto q^{-1}$. If its highest term is $q^b$, its lowest is
-$q^{-b}$. After the shift, both graded ranks therefore start with $1$
+under $v\mapsto v^{-1}$. If its highest term is $v^b$, its lowest is
+$v^{-b}$. After the shift, both graded ranks therefore start with $1$
 in degree zero.
 \end{proof}
 
-\subsection{Building a red graph}\label{sub:red-graph}
+\subsection{Building a red graph}\label{sub:red graph}
 
 Which faces can we shade? The six petals in \autoref{fig:flower}
 obey a rule at each vertex, specified in \autoref{fig:red-selection}.
@@ -763,7 +854,7 @@ With three, the crossed edges of the web would meet at the vertex.}\label{fig:re
 
 The following is \cite[Definition~3.1]{Rob15}.
 
-\begin{definition}\label{def:red-graph}
+\begin{definition}\label{def:red graph}
 Choose a nonempty set of bounded disk faces of $W$, leaving at least one
 sector unshaded at every vertex. Put a red vertex in each chosen face and
 a red edge across every side shared by two chosen faces. This is the
@@ -838,7 +929,7 @@ $\Z$, also inside a larger web.
 
 If $pi=c\,\id_R$ and $c$ is invertible, then $ip/c$ projects $W$ onto $R$.
 
-\subsection{The integral pairing}
+\subsection{The integral pairing}\label{sub:integral-pairing}
 
 Close the flower with its six arcs to find the ranks of the mixed Hom groups. See 
 \autoref{fig:flower-prism}.
@@ -896,7 +987,7 @@ A marked chain $W_n$ consists of $n$ flowers joined as in \autoref{fig:theta}. I
 At each join mark one of these two faces, top or bottom. Subdivide its exposed side twice. Attach one leg to each new vertex and to every other bivalent perimeter vertex. The marked face is now an octagon.
 \end{definition}
 
-The first flower has twelve legs. Each join adds four ordinary legs and two subdivision legs, giving $6n+6$ in all. The red faces of degree two and the marked octagons each have a gray pair. All other red faces have none. The gray pairs join consecutive legs and every vertex meets a selected face, so the reduction $R_n$ consists of $3n+3$ arcs. Its boundary signs depend on the marks.
+The first flower has twelve legs. Each join adds four ordinary legs and two subdivision legs, giving $6n+6$ in all. The red faces of degree two and the marked octagons each have a gray pair. All other red faces have none. Each gray pair gives one matching arc. The gray pairs join consecutive legs and every vertex meets a selected face, so the reduction $R_n$ consists of $3n+3$ arcs. Its boundary signs depend on the marks.
 
 \subsection{Reading the ladder}
 
@@ -967,20 +1058,19 @@ Three all-top flowers give $pi=\pm4\,\id$. The index argument for one flower sti
 \caption{Three all-top flowers. The long arcs have colors $\alpha=0$ and $\beta=1$, alternating across the red graph. A boundary leg and an edge between selected faces both have color $\zeta$.}\label{fig:colored-three}
 \end{figure}
 
-Here are the hypotheses we use. The red graph is exact, paired and bipartite, and its reduction $R$ is a matching. After the red edges are unzipped, each selected face is a circle or a digon. On each digon the two gray legs cut off a short arc containing no red contact. Call the complementary arc long.
+As in \autoref{sub:red graph}, $p:W\to R$ is the reduction foam and $i:R\to W$ is its reflection.
 
 \begin{lemma}\label{lem:pigments}
-Under these hypotheses, if $\br{\overline W R}$ is monic of degree equal to the number of legs, $i$ and $p$ generate their integral degree-zero Hom groups.
+Let the red graph be exact, paired and bipartite, with matching reduction $R$. Suppose each selected face has external degree zero or two. On every face of external degree two, the two gray ends cut off an arc containing no red contact. Call this arc short and its complement long.
+If $\br{\overline W R}$ is monic of degree equal to the number of legs, $i$ and $p$ generate their integral degree-zero Hom groups.
 \end{lemma}
 
 \begin{proof}
-Use the universal foam relations over $\Z[a,b,c]$, with the parameters in degrees $2,4,6$. Circle, digon and square removal give a free graded mixed Hom with the same shifts as in \autoref{lem:mixed-hom}, cf. \cite[Lemmas~2.7 and 2.9]{MV07}. There is one degree-zero generator and none below it. The parameters have positive degree and cannot contribute in degree
+Use the universal foam relations over $\Z[a,b,c]$, with the parameters in degrees $2,4,6$. Circle, digon and square removal give a free graded mixed Hom with the same shifts as in \autoref{lem:mixed-hom}, cf. \cite[Lemma~2.9]{MV07}. There is one degree-zero generator and none below it. The parameters have positive degree and cannot contribute in degree
 zero, so setting $a=b=c=0$ is an isomorphism there. An integer dividing $i$ must divide its universal lift as well.
 
-Choose the dot polynomial $P(X)=X(X-1)(X-\zeta)$ over $\mathcal O=\Z[\zeta]/(\zeta^2-\zeta+1)$. All root differences are units since $\zeta(1-\zeta)=1$. We can thus project a strand onto any one of the three colors using $e_x=\prod_{y\ne x}(X-y)/(x-y)$. The two local evaluations in \autoref{fig:local-colors} are units \cite[Lemma~2.3 and the computation of (9)]{MV07}.
-The circle reads off the $X^2$ coefficient of $e_x$. For the zip,
-close the round trip and divide the colored theta evaluation by the
-two colored circle evaluations.
+Choose the dot polynomial $P(X)=X(X-1)(X-\zeta)$ over $\mathcal O=\Z[\zeta]/(\zeta^2-\zeta+1)$. All root differences are units since $\zeta(1-\zeta)=1$. We can thus project a strand onto any one of the three colors using $e_x=\prod_{y\ne x}(X-y)/(x-y)$. The two local evaluations in \autoref{fig:local-colors} are units.
+The circle reads off the $X^2$ coefficient of $e_x$. For the zip followed by its reflection, the integral foam relation (RD) gives $\pm(x-y)$ on colors $x\ne y$ \cite[Lemma~2.3 and the calculation after (9)]{MV07}. The only denominators in these evaluations come from the root differences in the projectors, all units in $\mathcal O$.
 
 \begin{figure}[!htb]\centering
 \resizebox{.77\linewidth}{!}{\input{figures/local-pigments}}
@@ -998,22 +1088,22 @@ For $W_n$ the red graph is a union of even cycles glued along edges. At an ordin
 
 \subsection{The endomorphism ring}
 
-Choose the sign of $p$ so that $pi=\lambda\,\id_{R_n}$, where $\lambda$ is the orientation count. The other composite, $x=ip$, is an endomorphism of $W_n$.
+Choose the sign of $p$ so that $pi=\lambda\,\id_{R_n}$, where $\lambda$ is the positive orientation count. The other composite, $z=ip$, is an endomorphism of $W_n$.
 
 \begin{lemma}\label{thm:chain-order}
-We have $\End^0(W_n)=\Z[x]/(x^2-\lambda x)$. Over a field, $W_n$ is indecomposable if the characteristic divides $\lambda$. Otherwise it has two nonisomorphic indecomposable summands, $R_n$ and its complement.
+We have $\End^0(W_n)\mathrel{\cong}\Z[z]/(z^2-\lambda z)$. Over a field, $W_n$ is indecomposable if the characteristic divides $\lambda$. Otherwise it has two nonisomorphic indecomposable summands, $R_n$ and its complement.
 \end{lemma}
 
 \begin{proof}
 The double calculation in \autoref{app:double} gives $\End^{<0}(W_n)=0$ and $\operatorname{rank}\End^0(W_n)=2$. Thus degree-zero endomorphisms lift uniquely to the universal category, as in \autoref{lem:pigments}. The boundary colors on $E_W$ force the matching projection $E_R$ in a composite through $R_n$. Hence
 \[
- E_RpE_WxE_WiE_R=(E_RpE_WiE_R)^2=u^2 E_R.
+ E_RpE_WzE_WiE_R=(E_RpE_WiE_R)^2=u^2 E_R.
 \]
-Closing the matching again gives a unit, so $x$ is primitive.
+Closing the matching again gives a unit, so $z$ is primitive.
 
-Over $\mathbb Q$ the projector $x/\lambda$ splits off $R_n$. Its complement is nonzero since $W_n$ and $R_n$ have degree-zero endomorphism ranks two and one. Thus $1,x$ span the rational algebra $\mathbb Q^2$, where they are $(1,1)$ and $(\lambda,0)$. Each integral endomorphism satisfies the monic characteristic polynomial of its regular action, so both its coordinates are integers.
+Over $\mathbb Q$ the projector $z/\lambda$ splits off $R_n$. Its complement is nonzero since $W_n$ and $R_n$ have degree-zero endomorphism ranks two and one. Thus $1,z$ span the rational algebra $\mathbb Q^2$, where they are $(1,1)$ and $(\lambda,0)$. Each integral endomorphism satisfies the monic characteristic polynomial of its regular action, so both its coordinates are integers.
 
-Let $h\Z$ be the subgroup of differences of the two coordinates of integral endomorphisms. Subtracting diagonal elements gives $(h,0)$ in the ring. Hence $h\mid\lambda$, and the primitivity of $(\lambda,0)$ forces $h=\lambda$. Thus $1,x$ generate the ring, with $x^2=\lambda x$. Over a field this ring is local when $\lambda=0$ and a product of two fields otherwise. In the latter case the two unshifted projectors are $x/\lambda$ and $1-x/\lambda$.
+Let $h\Z$ be the subgroup of differences of the two coordinates of integral endomorphisms. Subtracting diagonal elements gives $(h,0)$ in the ring. Hence $h\mid\lambda$, and the primitivity of $(\lambda,0)$ forces $h=\lambda$. Thus $1,z$ generate the ring, with $z^2=\lambda z$. Over a field this ring is local when $\lambda=0$ and a product of two fields otherwise. In the latter case the two unshifted projectors are $z/\lambda$ and $1-z/\lambda$.
 \end{proof}
 
 \subsection{How short can a chain be?}
@@ -1027,11 +1117,11 @@ Every $h\ge2$ occurs as the full pairing $(\pm h)$ of a marked chain. For large 
 \begin{proof}
 First take $h-1$ all-top flowers. The count is $h$, and \autoref{lem:pigments} gives the full pairing.
 
-For the size bound, write $h/q=[a_1;\ldots,a_k]$ in lowest terms and let $S$ exchange the two coordinates. Then $h$ is the top-left entry of $\prod_j U^{a_j}S$. Since $SUS=D$, this is an alternating word in powers of $U,D$, evaluated against $e_1$ if $k$ is even and $e_2$ if $k$ is odd. We may suppose the end digits are at least two: replace $h/q$ by $h/(h-q)$ if the first digit is one, and absorb a final one into the preceding digit. When $k\ge2$, take $e_1^{\mathsf T}U^2=(1,2)$ as the initial row and $D^2e_1=(1,2)^{\mathsf T}$ or $U^2e_2=(2,1)^{\mathsf T}$ as the final column in \eqref{eq:transfer}. This uses $\sum_j a_j-1$ flowers. If $k=1$, the all-top chain already has that length.
+For the size bound, write $h/s=[a_1;\ldots,a_k]$ in lowest terms and let $S$ exchange the two coordinates. Write $e_1,e_2$ for the standard basis columns. Then $h$ is the top-left entry of $\prod_j U^{a_j}S$. Since $SUS=D$, this is an alternating word in powers of $U,D$, evaluated against $e_1$ if $k$ is even and $e_2$ if $k$ is odd. We may suppose the end digits are at least two: replace $h/s$ by $h/(h-s)$ if the first digit is one, and absorb a final one into the preceding digit. When $k\ge2$, take $e_1^{\mathsf T}U^2=(1,2)$ as the initial row and $D^2e_1=(1,2)^{\mathsf T}$ or $U^2e_2=(2,1)^{\mathsf T}$ as the final column in \eqref{eq:transfer}. This uses $\sum_j a_j-1$ flowers. If $k=1$, the all-top chain already has that length.
 
 Aistleitner, Borda and Hauke find reduced fractions of denominator $h$ with digit sum $O(\log h\log\log h)$ \cite[corollary to Theorem~1]{ABH24}. Take reciprocals. For a density-one set of primes the partial quotients may be bounded uniformly \cite[Appendix~A, Corollary~A.3]{Wil17}. Fibonacci growth of the continuant then gives digit sum $O(\log p)$. The two end adjustments preserve these bounds.
 
-For an all-positive boundary, graft a fork to each negative end of $W_n$ and $R_n$ as in \autoref{fig:fork-arc}. Each arc of $R_n$ becomes a tripod, giving $3n+3$ consecutive tripods on $9n+9$ legs. Each fork adds a leg and a digon to the mixed and reduced self-closures. Their normalized brackets gain a factor $q[2]=1+q^2$, so the degree-zero ranks stay one. The extended foams have the same scalar. Graft the reflected forks back. Integral digon removal gives two shifted copies of each old negative strand. Between corresponding summands the extended foam restricts to the original generator, so it is primitive.
+For an all-positive boundary, graft a fork to each negative end of $W_n$ and $R_n$ as in \autoref{fig:fork-arc}. Each arc of $R_n$ becomes a tripod, giving $3n+3$ consecutive tripods on $9n+9$ legs. Each fork adds a leg and a digon to the mixed and reduced self-closures. Their normalized brackets gain a factor $v[2]=1+v^2$, so the degree-zero ranks stay one. The extended foams have the same scalar. Graft the reflected forks back. Integral digon removal gives two shifted copies of each old negative strand. Between corresponding summands the extended foam restricts to the original generator, so it is primitive.
 \end{proof}
 
 \begin{figure}[!htb]\centering
@@ -1040,22 +1130,24 @@ For an all-positive boundary, graft a fork to each negative end of $W_n$ and $R_
 \end{figure}
 
 \begin{example}
-The continued fraction $[2;1^{42},2]$ gives $F_{47}=2\,971\,215\,073$ on $45$ flowers.
+The continued fraction $[2;1^{42},2]$, with $42$ consecutive ones, gives $F_{47}=2\,971\,215\,073$ on $45$ flowers.
 \end{example}
+
+Write $v_p(h)$ for the exponent of $p$ in a nonzero integer $h$.
 
 \begin{lemma}\label{cor:log-prime}
 For $h\ge2$, an ordinary chain of $O(\log h)$ flowers has full pairing $(\pm\lambda)$ with $v_p(\lambda)=v_p(h)$ at every $p\mid h$. This also holds with all legs positive.
 \end{lemma}
 
 \begin{proof}
-Put $L=h\prod_{p\mid h}p\le h^2$. Every element of $\SL_2(\Z/L\Z)$ is represented by a positive word in $U,D$ of length $O(\log h)$. For prime modulus this positive-word argument appears
+Put $L=h\prod_{p\mid h}p\le h^2$. Every element of $\SL_2(\Z/L\Z)$ is represented by a positive word in $U,D$ (with no inverse letters) of length $O(\log h)$. For prime modulus this positive-word argument appears
 in \cite{BT26}. Indeed, Selberg expansion for $U^{\pm1},D^{\pm1}$ gives growth for the positive and negative balls separately, since $|gA\setminus A|=|g^{-1}A\setminus A|$ by \cite[Corollary~2.13]{Lub12}. The positive ball from the identity and the negative ball from the target each exceed half the group in $O(\log h)$ steps, so they meet.
 
 Take top and bottom end marks, giving $\lambda=(U^2MD^2)_{11}$ in \eqref{eq:transfer}. Choose $M$ to represent $U^{-2}\mat{h}{-1}{1}{0}D^{-2}$ modulo $L$. Then $\lambda\equiv h\pmod{p^{v_p(h)+1}}$ for each $p\mid h$. Apply \autoref{lem:pigments} and graft forks as above.
 \end{proof}
 
 \begin{lemma}\label{prop:size}
-The largest scalar of an $n$-flower chain is $F_{n+2}$, where $F_1=F_2=1$. In a connected non-elliptic planar web with $b$ legs, each odd prime divisor of an exact red-graph scalar is $\leq 2^{b-2}$.
+The largest scalar of an $n$-flower chain is $F_{n+2}$, where $F_1=F_2=1$. In a connected non-elliptic planar web with $b$ legs, each odd prime divisor of an exact red graph scalar is $\leq 2^{b-2}$.
 \end{lemma}
 
 \begin{proof}
@@ -1074,7 +1166,7 @@ In particular a prime $p$ occurs to valuation one already on a chain of logarith
 
 \subsection{A hexagon on one rail}\label{sub:binary}
 
-A bottom-marked interior rung sends $(h,1)$ to $(h+1,1)$. The extra hexagon in \autoref{fig:rail-choices}
+Recall that the two entries of a transfer row count partial orientations with the top rail pointing left and right, respectively. A bottom-marked interior rung sends $(h,1)$ to $(h+1,1)$. The extra hexagon in \autoref{fig:rail-choices}
 lets the same chain double a number.
 
 \begin{figure}[!htb]\centering
@@ -1185,8 +1277,7 @@ it is zero and $AD$ if it is one. After reading a prefix of value $h$
 the row is $(h,1)$. The right cap pairs $(h,1)$ with $(1,2)^{\mathsf T}$. This adds two, giving the desired pairing
 by \autoref{lem:polygon-closure}.
 
-Every fitting orientation of the all-bottom chain is strongly connected
-by reflection of the all-top argument in \autoref{prop:scalars}. Each
+Reflect the strongly connected fitting orientation of the all-top chain from \autoref{prop:scalars}. Each
 inserted hexagon retains a route in the old rail direction. The other
 route either runs parallel to it or completes a directed cycle, so all
 new vertices belong to the same strongly connected component. Every
@@ -1196,7 +1287,7 @@ proper nonempty vertex subset therefore has an outgoing edge. As in
 If $n-2$ has $\ell$ bits, the construction uses $\ell-2$ letters $A$ and
 at most $\ell-1$ letters $D$. The initial three flowers have $24$ legs,
 and $A,D$ add ten and six legs, respectively. Thus $b\le16\ell-2$,
-and the number of faces is also $O(\ell)$. This proves \autoref{thm:integer-pairings}.
+and the number of faces is also $O(\ell)$. Denote the resulting signed web and matching by $W(n)$ and $R(n)$, including the ring and theta constructions for $n=2,3$. The argument $n$ specifies the pairing count, while the subscript in $W_n,R_n$ counts flowers. This proves \autoref{thm:integer-pairings}.
 \end{proof}
 
 Conversely, the spanning-tree bound in the proof of \autoref{prop:size}
@@ -1207,7 +1298,7 @@ endomorphism ring follows in \autoref{cor:binary-order}.
 \begin{lemma}\label{cor:binary-order}
 For the signed binary web $W(n)$,
 \[
- \End^{<0}(W(n))=0,\qquad \End^0(W(n))\cong\Z[x]/(x^2-nx).
+ \End^{<0}(W(n))=0,\qquad \End^0(W(n))\cong\Z[z]/(z^2-nz).
 \]
 Over a field, $W(n)$ is indecomposable if the characteristic divides
 $n$. Otherwise it has two indecomposable summands, the matching $R(n)$
@@ -1220,7 +1311,7 @@ leading coefficient two (see \autoref{app:four-rails}). Thus
 \autoref{lem:mixed-hom} gives degree-zero rank two and vanishing in
 negative degree. Normalize $pi=n\,\id_{R(n)}$. The pigment calculation
 of \autoref{lem:pigments} and the order argument of
-\autoref{thm:chain-order} now apply to $x=ip$.
+\autoref{thm:chain-order} now apply to $z=ip$.
 \end{proof}
 
 \section{From flowers to Schubert torsion}\label{sec:flags}
@@ -1231,7 +1322,9 @@ We prepare now the proof of \autoref{thm:flags}.
 
 Start at the red mark in \autoref{fig:two-flags}. Writing $1$ for a
 positive leg and $2$ for a negative leg gives $221122112211$ around
-the flower. The first six weights sum to ten, so both flags lie in a
+the flower. The cut divides the boundary into two halves, one
+for each flag, as described in \autoref{sub:two-flags}. The first six
+weights sum to ten, so both flags lie in a
 space of dimension $3\cdot6-10=8$. This puts the two permutations in $S_8$.
 
 \begin{figure}[!htb]\centering
@@ -1268,21 +1361,24 @@ one-by-one local form $(2)$ \cite[\S6.2.1]{HW18}.
 \begin{figure}[!htb]\centering
 \input{figures/flag-tableaux-braden}
 \caption{From the matching $R$ and the flower $W$ to Braden's pair.
-The middle tableaux determine the dots by inverse Robinson--Schensted.
+The middle tableaux determine the dots by inverse RSK.
 Read each dot's height from below, going left to right.}\label{fig:braden}
 \end{figure}
 
-\subsection{Two flags from a signed web}
+\subsection{Two flags from a signed web}\label{sub:two-flags}
 
 Suppose that the $2r$ legs come in adjacent pairs of opposite signs
-around the disk. Number them clockwise from the cut. Their weights
-$\nu_i\in\{1,2\}$ sum to $3r$.
-The skew Howe highest weight is $\Lambda=(3^r)$, padded with zeros.
+around the disk. Number them clockwise from the cut.
+Put $B=2r$ and write $[B]=\{1,\ldots,B\}$. The boundary weight is
+$\nu=(\nu_1,\ldots,\nu_B)$, with $\nu_i=1$ on positive legs and
+$\nu_i=2$ on negative legs. Its entries sum to $3r$.
+The skew Howe highest weight is $\Lambda=(3^r,0^r)$.
 Orient the type $A_{2r-1}$ quiver towards vertex $r$ and put
 \[
  \beta_i=\sum_{j\le i}(\Lambda_j-\nu_j),\qquad
- B=2r,\qquad D=\beta_r=3r-\sum_{j\le r}\nu_j .
+ D=\beta_r=3r-\sum_{j\le r}\nu_j .
 \]
+The dimension vector is $\beta=(\beta_1,\ldots,\beta_{2r-1})$.
 Put a space $V_i$ of dimension $\beta_i$ at vertex $i$. On the open
 set $U$ where every arrow is injective, the two arms give partial flags
 in the $D$-dimensional space $V_r$. Conversely, choosing frames for
@@ -1291,13 +1387,16 @@ This frame bundle identifies the equivariant sheaf categories, cf.
 \cite[\S4.1]{Wil14}.
 
 Fix the left flag. Number permutation positions by successive
-increments of the right flag. For a rectangular semistandard crystal
-label $T$ of shape $(d^r)$, content $\nu$ and alphabet $[B]$, let
-$w_T$ be the longest element of its two-flag double coset in $S_D$,
-now with $D=dr-\sum_{j\le r}\nu_j$.
+increments of the right flag. For the tableau rule, allow any
+rectangle $(d^r)$ and content $\nu$ of total size $dr$ on $[B]$.
+In the construction above take $\Lambda=(d^r,0^r)$ and
+$D=dr-\sum_{j\le r}\nu_j$. For a rectangular semistandard crystal
+label $T$ of this shape and content, let $w_T$ be the longest element
+of its two-flag double coset in $S_D$.
 
 \begin{lemma}\label{lem:rectangle-two-rsk}
-For each column $C$ of $T$, from right to left, form the increasing rows
+Write $[r]=\{1,\ldots,r\}$. For each column $C$ of $T$, from
+right to left, form the increasing rows
 \[
  [r]\setminus C,\qquad \{B+1-j\mid j\in C,\ j>r\}.
 \]
@@ -1313,8 +1412,9 @@ the barred entries of $[r]$ missing from each column
 bars on the left and reverse the alphabet on the right. This gives
 the displayed rows. Reverse column insertion becomes row insertion
 with weak bumping \cite[(3.1)--(3.3)]{Kwo18}. The multiplicity
-$c_{ij}$ of the interval $[i,j-1]$ contributes $i$, in decreasing
-order of $j$ and then of $i$. Indeed, the right flag meets the
+$c_{ij}$ counts copies of the quiver interval supported on vertices
+$i,\ldots,j-1$. Each copy contributes $i$, in decreasing order of
+$j$ and then of $i$. Indeed, the right flag meets the
 intervals in decreasing order of right endpoint.
 
 The longest representative uses the available values of each block
@@ -1325,12 +1425,18 @@ side since each position block is decreasing. There is at most one
 row per column of $T$.
 \end{proof}
 
+For the matching $R$ in \autoref{fig:braden}, the rightmost signed
+column is $(3,5,7,9,11,12)$. With $r=6$ and $B=12$, this gives the
+first row $(1,2,4,6)$ in both arrays. Numbering all eight boxes in
+each array changes this row to $(1,2,5,8)$, as drawn.
+
 \subsection{Why the labels survive}
 
 Let $R(\beta)$ be the KLR algebra
-and $R^\Lambda(\beta)$ its cyclotomic quotient. The extra $r$
-zero slots on the right in the $3r$-slot action of \cite{MPT14}
-give a zero tail in $\Lambda-\nu$. Thus both algebras use the quiver above.
+for the dimension vector $\beta$ and $R^\Lambda(\beta)$ its
+cyclotomic quotient. For the $3r$-slot action of \cite{MPT14}, pad both
+$\nu$ and $\Lambda$ with $r$ trailing zeros. The resulting zero tail in
+$\Lambda-\nu$ leaves the quiver in \autoref{sub:two-flags}.
 
 \begin{lemma}\label{lem:integral}
 The integral signed web algebra at $\nu$ and $R^\Lambda_{\Z}(\beta)$
@@ -1341,25 +1447,37 @@ splitting.
 
 \begin{proof}
 Let $T_\nu$ be the sum of lowering words from the empty web, with
-the shifts of the foam action. Set the positive-degree sphere
-parameters to zero. The signed elementary foams give a map
+the shifts of the foam action. The empty web represents the
+highest-weight generator $1_\Lambda$. Set the positive-degree sphere
+parameters to zero.
+Use the dots and crossings of \cite[Proposition~3.8]{LQR15}
+and the cup and cap signs in its Table~1. Facets of thickness $0$ or $3$
+are erased, and each generator is zero or an integral foam with sign.
+Our $F_i$ is their $E_i$, moving one unit from $i$ to $i+1$.
+Reversing a quiver edge changes the sign of one ordered crossing.
+The relations are equalities of integral diagrams, with the fake
+bubbles defined recursively by signed sums \cite[\S2.1.4]{LQR15}.
+The rational equalities thus hold over $\Z$ by freeness of the foam Hom groups.
+From the empty web the only possible first lowering is at $r$,
+where $(3,0)$ becomes $(2,1)$. The first dot acts on a thickness-one
+facet and its cube vanishes at this specialization. This gives the
+cyclotomic relation for $\Lambda=3\omega_r$ and hence the map
 \[
  R^\Lambda_{\Z}(\beta)\longrightarrow\End^\bullet(T_\nu)
- \qquad\text{(left projectives)}
 \]
-as nicely explained in \cite[Proposition~3.8 and Table~1]{LQR15}. Our $F_i$ is their
-$E_i$, moving one unit from $i$ to $i+1$. Reversing a quiver edge
-changes the sign of one ordered crossing. The rational relations
-hold integrally since the foam Hom groups are free.
+with projectives taken on the left, using diagram reflection to
+identify the algebra with its opposite.
 
-The circle, digon and square splittings hold integrally, so the
+The circle, digon and square splittings hold integrally, as do the
+divided-power splittings given by the nilHecke idempotents. Thus the
 strong action specializes over every field, including characteristics
 two and three \cite[\S2.1, Lemma~3.7 and Proposition~3.8]{LQR15}.
 The slot thicknesses lie between zero and three, so the action is
 integrable. The raising operators kill the empty web, whose
 endomorphism ring is the ground field in degree zero. Brundan identifies the Khovanov--Lauda and Rouquier presentations
-\cite{Bru16}, so Rouquier's highest-weight functor applies. It makes the
-displayed map an isomorphism over each field \cite[\S4.3.4, Theorems~4.24--4.25]{Rou12}. Both integral
+\cite{Bru16}, so Rouquier's fully faithful highest-weight functor
+applies. It makes the displayed map an isomorphism over each field
+\cite[\S4.3.4, Theorems~4.24--4.25]{Rou12}. Both integral
 sides are finite free, the cyclotomic side by specialization of the
 universal finite projective algebra \cite[\S4.4.3]{Rou12}. The map
 is thus an isomorphism over $\Z$.
@@ -1399,9 +1517,11 @@ Kato's descending flag reads Williamson's increasing flag in reverse
 quotient order. Applying $F_{i_1}$ first gives
 $F_{i_k}\cdots F_{i_1}1_\Lambda$.
 
-Over a splitting modular system the lift has rank one on its dense
-orbit. In the generic fiber the summand with that label occurs once,
-and the other summands have smaller support. Hence the projective
+Order the orbits by closure. Over a splitting modular system
+normalize the projective so that its parity sheaf restricts on the
+dense orbit $C$ to the constant sheaf shifted by $\dim C$.
+In the generic fiber the summand with that label occurs once and
+unshifted, and the other summands have smaller support. Hence the projective
 decomposition matrix is unitriangular \cite[Theorems~3.2--3.4 and (3.1)]{Wil14}.
 By Brauer reciprocity each generic simple reduces with its own
 label among its factors \cite[Lemma~2.1]{Wil14}. A cyclotomic simple
@@ -1416,24 +1536,28 @@ ones. Both sets have size $\dim V(\Lambda)_\nu$
 Write $[\cw_x]$ for the coordinate at $x$ in the ordinary
 Kazhdan--Lusztig basis. Suppose the matching $R$ consists of $r$
 adjacent arcs, both mixed Hom groups for $R,W$ vanish in negative
-degree and their full degree-zero pairing is $(a)$, with $a\ne0$.
+degree and their full degree-zero pairing is $(\lambda)$, where
+$\lambda>0$ after choosing the sign of one generator.
 
 \begin{lemma}\label{prop:fixed-parabolic-correction}
-Cut between two matched pairs (an \emph{aligned cut}). Write
+Cut between two matched pairs (an aligned cut). Write
 $D=3k+e$, $0\le e<3$, and let $x$ reverse each of the first $k$
 triples and the final block of size $e$.
-For every prime $p\mid a$ there is a $4321$-avoiding $w>x$ in
+For every prime $p\mid\lambda$ there is a $4321$-avoiding $w>x$ in
 $S_D$ with $[\cw_x]\,{}^p\cw_w=1$.
 \end{lemma}
 
 \begin{proof}
-Graft a fork at every negative end. The matching becomes a product
-of consecutive tripods. Row $i$ of its signed tableau is
+To read the matching tableau, graft a fork at every negative end.
+The flag dimension still comes from the original signed boundary.
+The forked matching is a product of consecutive tripods. Row $i$ of
+the signed tableau is
 $(2i-1,2i,2i)$ or $(2i-1,2i-1,2i)$ according to the signs of the pair
 \cite[Definition~4.1 and Lemma~4.3]{MPT14}. In
-\autoref{lem:rectangle-two-rsk} the small pairs give full insertion
-columns and the large pairs give full recording columns. A middle
-pair contributes the remaining $e$ boxes. Both tableaux fill their
+\autoref{lem:rectangle-two-rsk} pairs whose entries are both at most
+$r$ give full insertion columns, and those whose entries are both greater
+than $r$ give full recording columns. A pair straddling the midpoint
+contributes the remaining $e$ boxes. Both tableaux fill their
 columns consecutively downwards, hence give $x$.
 
 Over characteristic zero the pairing splits off $R$ once. Modulo
@@ -1471,7 +1595,7 @@ The coefficient survives in the full flag. The upper label $w$
 avoids $4321$ by \autoref{lem:rectangle-two-rsk}.
 \end{proof}
 
-The preceding lemma finds an upper label for each $p\mid a$. For a chain
+The preceding lemma finds an upper label for each $p\mid\lambda$. For a chain
 or binary web, the two generic summands identify the same upper label $w$
 at a fixed cut for every prime. Write $T(W)$ and
 $T(R)$ for the canonical-flow tableaux of the web and its matching
@@ -1481,7 +1605,7 @@ $T(R)$ for the canonical-flow tableaux of the web and its matching
 For any cut of an original chain or binary web with count $\lambda$,
 the labels $x=w_{T(R)}$ and $w=w_{T(W)}$ avoid $4321$ and satisfy
 \[
-                    [\cw_x]\,{}^p\cw_w=\mathbf1_{p\mid\lambda}.
+                    [\cw_x]\,{}^p\cw_w=\mathbf{1}_{p\mid\lambda}.
 \]
 \end{lemma}
 
@@ -1491,18 +1615,24 @@ The generic summands are $R$ and a single unshifted complement by
 canonical-flow rule gives the complement label $T(W)$
 \cite[Proposition~5.27 and Theorem~5.31]{MPT14}. If $p\mid\lambda$,
 the modular $W$ is indecomposable with label $T(W)$, since the
-projective with label $T(R)$ lifts to $R$ alone. If $p\nmid\lambda$,
+projective with label $T(R)$ lifts to $R$ alone and the label
+of $W$ must appear in its own generic decomposition. If $p\nmid\lambda$,
 the normalized projector splits off $R$ over the valuation ring.
 The complement is indecomposable over both fields, with no generic
-copy of $R$. Transfer as in \autoref{prop:fixed-parabolic-correction} gives the claimed
-coordinate for each cut.
+copy of $R$. For any cut, the signed weight satisfies the same
+hypotheses in \autoref{lem:rectangle-two-rsk} and \autoref{lem:dynkin}.
+Only the explicit block formula for $x$ in the proof of
+\autoref{prop:fixed-parabolic-correction} uses alignment. The
+restriction, descent and flag refinement there give the coefficient
+at every cut.
 \end{proof}
 
 \begin{proof}[Proof of \autoref{thm:flags}]
 Use an aligned cut of the $2r$-leg web $W(n)$ in
-\autoref{thm:integer-pairings}. If a pair straddles positions $r$
-and $r+1$, reverse all orientations if necessary so that $\nu_r=2$.
-Each complete pair contributes three, so $D=\lfloor3r/2\rfloor=O(\log n)$. The two preceding lemmas give the permutations and
+\autoref{thm:integer-pairings}. If $r$ is odd, the midpoint lies inside a pair. In that case,
+reverse all orientations if necessary so that $\nu_r=2$. Each complete
+pair contributes three to the first-half weight sum, so
+$D=3r-\sum_{j\le r}\nu_j=\lfloor3r/2\rfloor=O(\log n)$. The two preceding lemmas give the permutations and
 the coefficient. For $p\mid n$ the integral parity extension at $w$
 has decomposable rationalization. If the integral intersection
 complex had $p$-torsion-free stalks and costalks, rational parity
@@ -1528,14 +1658,14 @@ The product maps to zero and contains $ {}^p\cw_w$ once by length
 additivity. Positivity gives the assertion in both cases.
 \end{remark}
 
-\subsection{Two more local forms}
+\subsection{Two more local forms}\label{sub:nilhecke-forms}
 
 A reduced word allows us to see the same integers by nil Hecke
 calculus. Write $[i,j]$ for the consecutive simple reflections from
-$s_i$ to $s_j$, in that order. Label each step in a subexpression
+$s_i$ to $s_j$, in decreasing index order if $i>j$. Label each step in a subexpression
 by $U$ or $D$ according as the reflection would increase or decrease
 length, and by $1$ or $0$ according as it is taken or skipped.
-The resulting string of zeros and ones is the \emph{mask}. Its defect
+The resulting string of zeros and ones is the mask. Its defect
 is $\#U0-\#D0$.
 
 \begin{example}[Two flowers]
@@ -1548,9 +1678,10 @@ boundary word reads $221122112211221211$. In $S_{13}$ the pair is
 \end{aligned}
 \]
 Their lengths are $12,30$ and the upper shape is $(6,6,1)$.
-The orientation count $3$ gives $[\cw_x]\,{}^p\cw_w=\mathbf1_{p=3}$.
-Moving the cut past one leg gives the two-flower entry in the table in
-\autoref{sec:introduction}.
+The orientation count $3$ gives $[\cw_x]\,{}^p\cw_w=\mathbf{1}_{p=3}$.
+Moving the cut one leg clockwise to $b$ gives the boundary word
+$211221122112212112$. This cut gives the two-flower entry in the table
+in \autoref{sec:introduction}.
 
 \begin{figure}[!htb]\centering
 \input{figures/flag-two-cuts}
@@ -1570,15 +1701,17 @@ permutations and opposite defects. Exactly one defect-zero mask ends at $x$. It 
 and its $U0$ positions are $3,6,9,13,14,18,21,25,28$. Insert
 $\alpha_i=X_i-X_{i+1}$ at each $U0$ and the divided difference
 $D_i=(1-s_i)/\alpha_i$ elsewhere \cite[Theorem~5.1]{HW18}.
-The $D_i$ belong to the parabolic $S_3^4$, whose longest element is
-$x$. Thus only $D_x$ contributes to the localized coefficient of
-$\delta_x$. At $X_i=i$ that coefficient is $-3/16$ for the mask
-and $1/16$ for $D_x$. The ratio has degree zero. The entire middle
-form is therefore $(-3)$.
+Write $D_x$ for the divided-difference product along a reduced word
+for $x$ and $\delta_x$ for the group-basis element of the localized nil
+Hecke algebra. The $D_i$ belong to the parabolic $S_3^4$, whose longest
+element is $x$. Thus only $D_x$ contributes to the coefficient of
+$\delta_x$. In the divided-difference basis the coefficient of $D_x$ is a polynomial over $\Z$. With $\deg X_i=1$, the mask operator and $D_x$ both have degree $-12$, so this polynomial is an integer. At $X_i=i$ the $\delta_x$ coefficient is $-3/16$ for the mask
+and $1/16$ for $D_x$. The entire middle form is therefore $(-3)$.
 \end{example}
 
-\begin{example}[Three flowers]
-Mark both joins below. Here $x$ reverses six consecutive triples and
+\begin{example}[Three flowers]\label{ex:three-flower-form}
+Mark both joins below. Take the aligned cut with clockwise boundary
+word $122121211221122112211221$. Here $x$ reverses six consecutive triples and
 \[
        w=(6,9,2,12,3,4,5,14,1,18,7,8,15,16,10,17,11,13).
 \]
@@ -1590,8 +1723,7 @@ Use the reduced word
  &\qquad{}\cdot[7,10]\,[5,1]\,[6,3]\,[2,3]\,[7,5]\,[4,8].
 \end{aligned}
 \]
-Again there is one defect-zero mask at $x$, with no $D1$. Its
-operator sends $\prod_{j=0}^5 X_{3j+1}^2X_{3j+2}$ to $4$, and
+Again there is one defect-zero mask at $x$, with no $D1$. Its divided differences are indexed by simple reflections in $S_3^6$, whose longest element is $x$. The mask operator has degree $-18$, so the polynomial coefficient of $D_y$ has degree $\ell(y)-18$. Thus all terms with $y<x$ vanish and the operator is an integer multiple of $D_x$. It sends $\prod_{j=0}^5 X_{3j+1}^2X_{3j+2}$ to $4$, and
 $D_x$ sends it to $1$. Hence the entire middle form is $(4)$.
 The mask and the evaluation are checked over $\Z$ in
 \texttt{pruned\_flag\_masks.py}.
@@ -1612,21 +1744,23 @@ claim.
 
 \subsection{What the integral local form remembers}\label{sub:local-form}
 
-Fix a prime $p\mid a$ and the aligned labels $x,w$ of
+Fix a prime $p\mid\lambda$, where $(\lambda)$ is the full
+pairing of $W$ and $R$, and the aligned labels $x,w$ of
 \autoref{prop:fixed-parabolic-correction}. Work over $\mathcal O=\Z_p$
 with fraction field $K=\mathbb Q_p$. Write $C_x$ for the Schubert cell
-in its closure $X_x$. In $Y=\mathrm{Fl}_D\setminus(X_x\setminus C_x)$
-the inclusion $i:C_x\hookrightarrow Y$ is closed. Let
-$E=\mathcal E_w(\mathcal O)|_Y$ be the restricted indecomposable
-parity extension and put $d=\ell(x)$. Evaluate cohomology sheaves
-at a point of $C_x$.
+in its closure $X_x$. Write $\mathrm{Fl}_D$ for the full flag variety.
+In $Y=\mathrm{Fl}_D\setminus(X_x\setminus C_x)$ the inclusion
+$i:C_x\hookrightarrow Y$ is closed. Let $\mathcal E_u(\mathcal O)$
+be the indecomposable parity extension for $C_u$. Put
+$E=\mathcal E_w(\mathcal O)|_Y$ and let $d=\ell(x)$ be the length of $x$.
+Evaluate cohomology sheaves at a point of $C_x$.
 
 \begin{lemma}\label{prop:local-primary-form}
 The costalk-to-stalk map
 \[
               H^{-d}(i^!E)\longrightarrow H^{-d}(i^*E)
 \]
-has one nonzero Smith invariant, generating $a\mathcal O$.
+has one nonzero Smith invariant, generating $\lambda\mathcal O$.
 For every $k\ge1$, the invariant $p^k$ occurs in flag size
 $O(k\log p)$ with both labels avoiding $4321$.
 \end{lemma}
@@ -1639,7 +1773,7 @@ from the web to the cell.
 \smallskip\noindent\textit{The web.}
 The lifted modular decomposition of $W$ has a unique summand $M$
 containing a generic copy of $R$. All other composites vanish over
-$K$, hence over $\mathcal O$. Thus $I(R,M)=I(R,W)=a\mathcal O$.
+$K$, hence over $\mathcal O$. Thus $I(R,M)=I(R,W)=\lambda\mathcal O$.
 
 \smallskip\noindent\textit{The two partial flags.}
 Write $P_x,P_w$ for the corresponding integral Dynkin projectives.
@@ -1649,35 +1783,49 @@ cover of the same surviving simple, by adjunction and the
 surjection on idempotent endomorphism rings. Projective lifts are
 unique \cite[\S2.3]{Wil14}. The two shifts agree because the web
 copy of $R$ is unshifted and the generic Dynkin multiplicity
-polynomial is $1$. Maps between $R$ and $M$ lift in both directions:
-lift a matrix entrywise and take the corresponding idempotent corner.
+polynomial is $1$. In either direction, lift the homogeneous
+matrix entries of a map between $R$ and $M$ in their required degrees,
+then multiply by the two degree-zero idempotents.
 
 The contravariant Dynkin equivalence \cite[(3.1)]{Wil14},
 restriction to $U$ and frame-bundle descent give two-flag objects
-$A,B$ from $P_x,P_w$. The cyclotomic quotient on the left and
-restriction and descent under this anti-equivalence on the right give
-\[
-\begin{aligned}
- \Hom^0(R,M)&\twoheadleftarrow\Hom^0(P_x,P_w)\twoheadrightarrow\Hom^0(B,A),\\
- \Hom^0(M,R)&\twoheadleftarrow\Hom^0(P_w,P_x)\twoheadrightarrow\Hom^0(A,B).
-\end{aligned}
-\]
-For surjectivity on the right, the
-unshifted generic copy at $x$ puts the objects in the same parity.
+$A,B$ from $P_x,P_w$. Write $Q$ for the cyclotomic
+quotient with the common grading shift removed, so $Q(P_x)=R$ and
+$Q(P_w)=M$. Write $F$ for the contravariant functor to the two flags,
+using descent inverse to $q^*[h]$ for the frame bundle $q$ of relative
+dimension $h$. Thus $F(P_x)=A$ and $F(P_w)=B$ in the dense-orbit
+normalization.
+Work equivariantly over $\mathcal O$ with the constant pariversity.
+The unshifted generic copy at $x$ shows that the two Dynkin parity
+complexes are both even or both odd.
 For the complementary closed inclusion $t$, the obstruction group
 $\Hom(t^*E_1,t^!E_2[1])$ vanishes \cite[Corollary~2.8 and
 Proposition~2.11]{JMW14}. The support of $A$ pulls back to the
 smooth orbit closure for the parabolic longest element $x$ in the
 double full flag. Smoothness descends along the flag bundle, so $A$
 is the shifted constant sheaf on its support. In particular
-$\End^0(A)=\mathcal O$ and $\End^{<0}(A)=0$. The multiplicity-one top summand of $P_x\otimes K$ corresponds to
-the intersection complex of the closure of the Dynkin orbit labeled by $x$.
+$\End^0(A)=\mathcal O$ and $\End^{<0}(A)=0$. Let $S$
+be the multiplicity-one top summand of $P_x\otimes K$, corresponding
+to the intersection complex of the Dynkin orbit closure labeled by $x$.
 It maps to $R_K$ under the quotient by \autoref{lem:dynkin}, and to
 $A_K$ under restriction and descent. Since $R_K$ and $A_K$ are
-indecomposable, the other summands map to zero on each side. Thus for $u:P_x\to P_w$ and $v:P_w\to P_x$, both images of $vu$ act
-by the scalar of its component on this summand. The two surjections in each row let us lift any pair of maps.
-Thus the same scalars in $\mathcal O$ generate both ideals,
-giving $I(A,B)=I(R,M)=a\mathcal O$.
+indecomposable, the other summands map to zero on each side.
+For $u:P_x\to P_w$ and $v:P_w\to P_x$ of degree zero,
+the middle vertical arrow takes the $S,S$ matrix entry over $K$.
+It is $c\,\id_S$ since $\End^0(S)=K$. The outer vertical arrows
+extend scalars.
+\[
+\begin{array}{c@{\;}c@{\;}c@{\;}c@{\;}c}
+ \Hom^0(R,M)&\twoheadleftarrow&\Hom^0(P_x,P_w)&\twoheadrightarrow&\Hom^0(B,A)\\
+ \Hom^0(M,R)&\twoheadleftarrow&\Hom^0(P_w,P_x)&\twoheadrightarrow&\Hom^0(A,B)\\[3pt]
+ Q(v)Q(u)&\longleftarrow&vu&\longrightarrow&F(u)F(v)\\
+ \big\downarrow &&\big\downarrow &&\big\downarrow\\
+ c\,\id_{R_K}&\longleftarrow&c\,\id_S&\longrightarrow&c\,\id_{A_K}.
+\end{array}
+\]
+Both integral composites therefore have the same scalar in
+$\mathcal O\subset K$. Lifting a pair of maps from either side gives
+both inclusions, so $I(A,B)=I(R,M)=\lambda\mathcal O$.
 
 \smallskip\noindent\textit{The full flag.}
 For either refinement $f$, the flag-bundle formula and adjunction
@@ -1687,7 +1835,8 @@ $c_h$ have positive degree. A degree-zero map has
 $\deg u_h=-\deg c_h$. In a composite any term with
 $\deg c_h+\deg c_j>0$ vanishes by $\End^{<0}(A)=0$. Both
 refinements therefore preserve the ideal. Fixing the first full
-flag gives $I(\mathcal E_x,\mathcal E_w)=a\mathcal O$. Restriction
+flag gives $I(\mathcal E_x(\mathcal O),\mathcal E_w(\mathcal O))
+=\lambda\mathcal O$. Restriction
 to $Y$ surjects on mixed maps by the same parity argument. The
 lower object there is $i_*\mathcal O[d]$, still with scalar
 degree-zero endomorphisms.
@@ -1700,10 +1849,12 @@ composite through shifts $\mathcal O[d+t]$ in $i^!E$ and
 $\mathcal O[d+s]$ in $i^*E$ requires $t\ge0$, $s-t\ge0$ and
 $-s\ge0$, since stabilizer cohomology has nonnegative degrees.
 Thus $s=t=0$. The matrix in the lemma has entry ideal
-$a\mathcal O$ and has rank one over $K$: only the unique unshifted
-generic copy of $\mathrm{IC}_x$ splits off on the closed cell.
+$\lambda\mathcal O$. Over $K$ the unshifted intersection complex
+of $X_x$ contributes an identity block of rank one. Any other nonzero middle block would split
+off another copy on $Y$ by adjunction, contrary to the generic
+decomposition.
 Parity makes both modules free, so the entry ideal gives its
-sole nonzero Smith invariant. Taking $a=p^k$ in
+sole nonzero Smith invariant. Taking $\lambda=p^k$ in
 \autoref{thm:integer-pairings} and using the aligned labels
 gives the size and row bounds.
 \end{proof}
@@ -1716,7 +1867,8 @@ summand $\Z/n\Z$ in its cokernel for every reduced expression of $w$.
 
 \begin{proof}
 For $p\mid n$ the shifted Bott--Samelson pushforward over $\Z_p$
-is parity. Its open-cell restriction gives exactly one unshifted
+is parity. The resolution is an isomorphism over $C_w$, so its
+restriction there is $\Z_p[\ell(w)]$. This gives exactly one unshifted
 copy of $\mathcal E_w(\Z_p)$ \cite[Theorem~4.6 and
 Proposition~4.11]{JMW14}. The local form respects the splitting,
 so its cokernel has a summand of order $p^{v_p(n)}$ by
@@ -1728,13 +1880,15 @@ in the primary parts of the integral cokernel together give $\Z/n\Z$.
 
 \begin{remark}
 For $j:Y\setminus C_x\hookrightarrow Y$, the same invariant gives
-the torsion subgroup $\mathcal O/a\mathcal O$ of
+the torsion subgroup $\mathcal O/\lambda\mathcal O$ of
 $H^{-d}(i^*Rj_*j^*E)$. This follows from the triangle with
 $i^!E$ and $i^*E$, since $H^{-d+1}(i^!E)=0$. Here the
 coefficient complex on the punctured neighborhood is the parity
-extension. For the ordinary integral intersection complex,
-\autoref{thm:flags} detects the torsion primes. Its torsion
-exponents remain open.
+extension. The cyclic summand $\Z/n\Z$ in
+\autoref{cor:integral-local-intersection} belongs to the Bott--Samelson
+cokernel. For the ordinary integral intersection complex on $X_w$,
+\autoref{thm:flags} detects $p$-torsion in a stalk or costalk for each
+$p\mid n$. Its torsion exponents remain open.
 \end{remark}
 
 \subsection{One Schubert variety for many primes}\label{sub:layered}
@@ -1742,11 +1896,12 @@ exponents remain open.
 In $S_{3k}$, let $b_k$ list the increasing triples
 $(3k-2,3k-1,3k),\ldots,(1,2,3)$ in decreasing block order. Put
 $Y_k=X_{b_k}$. The first panel in \autoref{fig:layered} shows
-$b_5$. Keeping its first six entries leaves room for the one-flower
-stratum in $S_9$. Keeping its first two leaves room for the
-two-flower stratum in $S_{13}$. Their multiplicities in the
-reduction of the same integral intersection complex detect $2$
-and $3$, respectively.
+$b_5$. The construction below fits both examples in $Y_5$
+using aligned cuts. Keeping its first six entries leaves room for
+the one-flower stratum in $S_9$. Keeping its first two leaves room for
+the two-flower stratum in $S_{13}$, using cut $b$ in
+\autoref{fig:flag-two-cuts}. Their multiplicities in the reduction of
+the same integral intersection complex detect $2$ and $3$, respectively.
 
 \begin{figure}[!htb]\centering
 \input{figures/layered-strata}
@@ -1765,15 +1920,16 @@ For $k\ge8$ and $2\le n\le 2^{\lfloor k/4\rfloor}+1$ there is
 an explicit $z_{n,k}<b_k$ such that, for every prime $p$,
 \[
  [\F_p\otimes_{\Z}^{L}\mathrm{IC}_{\Z}(b_k):
-                \mathrm{IC}_{\F_p}(z_{n,k})]=\mathbf1_{p\mid n}.
+                \mathrm{IC}_{\F_p}(z_{n,k})]=\mathbf{1}_{p\mid n}.
 \]
 \end{lemma}
 
 \begin{proof}
-Write $d(t)=t^{-1}w_0$ within the symmetric group containing $t$.
-Achar and Riche's decomposition formula gives
+Write $d(t)=t^{-1}w_0$, where $w_0$ is the longest permutation
+in the symmetric group containing $t$. Evaluation at $1$ forgets
+the grading shifts. Achar and Riche's decomposition formula gives
 \[
- [\F_p\otimes^L_{\Z}\mathrm{IC}_{\Z}(d(u)):
+ [\F_p\otimes_{\Z}^{L}\mathrm{IC}_{\Z}(d(u)):
              \mathrm{IC}_{\F_p}(d(v))]
        = \bigl([\cw_u]\,{}^p\cw_v\bigr)(1).
 \]
@@ -1784,23 +1940,27 @@ matrix is the transpose of the intersection-complex matrix
 $\mathrm{GL}_D$ and flat extension to $\Z_p$ commutes with middle
 extension.
 
-Take the aligned binary pair $x<w$ in $S_D$ with
-$D=\lfloor3r/2\rfloor$. The formula and
+Take the aligned binary pair $x<w$ in $S_D$ from
+\autoref{thm:flags}, with $D=\lfloor3r/2\rfloor$. The formula and
 \autoref{cor:chain-flag-coefficient} give the required multiplicity
 in $X_{d(x)}$. For $n\ge4$, if $\ell$ is the bit length of $n-2$,
 then $2r\le16\ell-2$ and $\ell\le\lfloor k/4\rfloor$. Hence
-$D\le12\ell-2\le3k$. For $n=2,3$ use $D=9,13$.
+$D\le12\ell-2\le3k$. For $n=2,3$ the aligned cuts give $D=9,13$,
+respectively, so these two examples fit already at $k=5$.
 
 It remains to fit this pair in $Y_k$. The last $D$ entries of
-$b_k$ have relative order $d(x)=xw_0$: an increasing block of
-size $D\bmod3$ followed by increasing triples in descending block
-order. Keep the first $3k-D$ entries of $b_k$ and put its remaining
+$b_k$ have relative order $d(x)=xw_0$, since the aligned lower label $x$ is an involution.
+This relative order consists of an increasing block of size $D\bmod3$
+followed by increasing triples in descending block order. Keep the first $3k-D$ entries of $b_k$ and put its remaining
 values in relative order $d(w)$. This is $z_{n,k}$.
 
 Project to the partial flag of the first $3k-D$ steps. The common
-prefix determines a cell $C$ open in the image of $Y_k$. Over $C$,
-unipotent echelon representatives and the unused coordinate indices
-identify $Y_k$ with the stratified product $C\times X_{d(x)}$.
+prefix determines a cell $C$ open in the image of $Y_k$.
+Unipotent echelon representatives transport the fiber over the
+coordinate flag to each point of $C$. At that flag the unused coordinate
+indices identify the dense fiber cell with $C_{d(x)}$. Taking its
+closure in the fiber gives the stratified product $C\times X_{d(x)}$
+over $C$.
 The cell of $z_{n,k}$ corresponds to $C\times C_{d(w)}$.
 Thus the restriction of $\mathrm{IC}_{\Z}(b_k)$ is the pullback
 from $X_{d(x)}$, shifted by $\dim C$. Exact restriction preserves
@@ -1823,8 +1983,8 @@ $t\le L=\lfloor M/p\rfloor$ squarefree and prime to $p$.
 Discard multiples of $p$ and of prime squares $q^2$ for $q\ne p$.
 There remain at least
 \[
- L\left(1-\frac1p-\sum_{q\ne p}q^{-2}\right)
- \ \ge\ L\left(\frac34-\sum_{j=2}^{\infty}j^{-2}\right)>L/10
+ L\big(1-\frac1p-\sum_{q\ne p}q^{-2}\big)
+ \ \ge\ L\big(\frac34-\sum_{j=2}^{\infty}j^{-2}\big)>L/10
 \]
 choices, since $(p-1)/p^2\le1/4$. Their prime divisor sets are
 distinct. For $p=2$, the corresponding conormal closures occur
@@ -1840,7 +2000,7 @@ if $U$ has no increasing subsequence of length three,
 $x=w_0U^{-1}$ avoids $321$. By \autoref{rem:three-row-threshold}
 and the decomposition formula,
 \[
- [\F_p\otimes^L\mathrm{IC}_{\Z}(U):\mathrm{IC}_{\F_p}(V)]
+ [\F_p\otimes_{\Z}^{L}\mathrm{IC}_{\Z}(U):\mathrm{IC}_{\F_p}(V)]
        =\delta_{U,V}.
 \]
 In particular reversing the order of increasing pairs gives
@@ -1857,16 +2017,17 @@ word of length $n+1$ in $U,D$. For $n=1,2$ take the upper-right
 entry of $U^2,U^3$, respectively. Williamson realizes these
 entries up to sign as rank-one Bott--Samelson forms in flag size
 $3n+8$ \cite[\S6.2]{Wil17}. Together with congruence expansion
-this gives a Bott--Samelson cokernel with a summand $\Z/h$ in
+this gives a Bott--Samelson cokernel with a summand $\Z/h\Z$ in
 flag size $O(\log h)$ for every $h\ge2$. Indeed, the scalar $\lambda$
 in \autoref{cor:log-prime} satisfies $v_p(\lambda)=v_p(h)$ at each
-$p\mid h$, so $\Z/h$ splits off $\Z/\lambda$. For $h=p$ prime, 
+$p\mid h$, so $\Z/h\Z$ splits off $\Z/\lambda\Z$. For $h=p$ prime, 
 \cite{BT26} gives $p$-torsion in flag size $O(\log p)$.
 
 \begin{example}
 For the prime $F_{47}=2\,971\,215\,073$, the $45$ flowers give
-flag size $207$. Williamson's size is $143$ and the equioriented
-comparison at the all-positive boundary gives $57\,132$
+flag size $207$. Williamson's size is $143$. For the equioriented
+comparison, forking gives $414$ positive legs. The dimension-vector
+entries $3\min(i,138)-i$ for $1\le i<414$ sum to flag size $57\,132$
 \cite{LM98}. Two smaller aligned cuts illustrate the binary
 construction:
 \[
@@ -1877,9 +2038,16 @@ construction:
  13&42&42&172&(18,14,10)&13
  \end{array}
 \]
-The first row uses the first doubled rail. The second uses the
-$56$ legs of \autoref{fig:binary}. Both cuts are specified in
-\texttt{binary\_flags.py}.
+For $6$, the doubled rail in \autoref{fig:intro-six} changes
+$(2,1)$ to $(4,1)$ and closing gives $4+2=6$. From the marked cut the
+first two legs have weights $1,2$. The depths go $0,1,0$ in the
+matching and $0,1,2$ in the web. The rule of
+\autoref{ex:flag-braden} puts $1$ in column one of both tableaux
+and $2$ in columns two and three for the matching, one and two for
+the web. Reading the remaining legs the same way and applying
+\autoref{lem:rectangle-two-rsk} gives the two permutations in
+\autoref{ex:intro-six}. The second row uses the $56$ legs of
+\autoref{fig:binary}. Both cuts are specified in \texttt{binary\_flags.py}.
 \end{example}
 
 \begin{proof}[Proof of \autoref{cor:james}]
@@ -1891,8 +2059,10 @@ failure of Lusztig's conjectured bound for $p>D$
  \sigma=(p-1)\rho_D,\qquad \eta_t=(\sigma+t w_0\rho_D)'
  \quad(t=x,w),
 \]
-where prime denotes conjugation of partitions. In the $p$-restricted
-convention, Ringel duality and the Schur functor identify the
+where prime denotes conjugation of partitions.
+Write $h_{x,w}(v)$ and \({}^ph_{x,w}(v)\) for the coefficients of the
+standard basis element $H_x$ in $\cw_w$ and \({}^p\cw_w\), respectively.
+In the $p$-restricted convention, Ringel duality and the Schur functor identify the
 decomposition numbers for the Schur images of the costandard
 $\eta_x$ and the simple $\eta_w$ with the standard Hecke coordinates
 $h_{x,w}(1)$ and $ {}^ph_{x,w}(1)$ \cite[\S8]{Wil17}.
@@ -1919,7 +2089,128 @@ shape is $(45,26,10)$. The program \texttt{james\_partitions.py}
 prints the two partitions as distinct parts with multiplicities.
 \end{example}
 
-\section{Packing flowers in a honeycomb}\label{sec:honeycomb}
+\begin{example}
+Speyer's characteristic-$7$ counterexample to James's conjecture
+for the Hecke algebra of $S_{24}$ at a primitive fourth root of unity
+comes from a Specht-module Gram matrix
+\cite[Theorem~1.1 and \S3]{Spe26}.
+
+After deleting its six zero rows and columns, Speyer's Gram matrix is
+integrally congruent to the negative Cartan matrix of type $A_{13}$.
+Take the fourteen fitting orientations of the all-top chain of thirteen
+flowers as an orthonormal basis. Their sum has squared norm $14$, the
+absolute value of the foam pairing, and its orthogonal complement is
+the $A_{13}$ root lattice. See \autoref{fig:speyer-flower-lattice}.
+\end{example}
+
+\begin{figure}[!htb]
+\centering
+\input{figures/speyer-flower-lattice}
+\caption{The contracted red graph of the all-top chain of thirteen flowers.
+The downward route $i$ determines a directed cycle, shown in blue for $i=6$.
+Leaving the arrows as drawn or reversing one cycle gives the fourteen
+fitting orientations.}
+\label{fig:speyer-flower-lattice}
+\end{figure}
+
+\subsection{Optimal torsion explosion and some proliferation via flowers}\label{sec:better}
+
+So far we have grown flowers along a chain. We can also branch, or
+add whole layers of hexagons and fill a patch of the plane.
+\autoref{fig:where-flowers-grow} shows what this buys us. A strip can be
+made entirely of hexagons and have no complete flowers. A honeycomb
+disk of radius $L$ has $1+3L(L+1)$ bounded faces and $6(L+1)$ boundary
+legs. Spacing the centers a fixed distance apart gives
+$\Theta(L^2)$ disjoint flowers.
+
+\figureweb[!htb]{.62}{torsion-proliferation-packing}
+{Where the flowers grow}
+{Each cell depicts a bounded face. The strip has no complete flower.
+The patch has three disjoint flowers, outlined in red.}
+{fig:where-flowers-grow}
+
+The same geometry occurs more generally. For a connected non-elliptic
+web with $b$ legs, Euler's formula and trivalence give
+\[
+ d_\infty+\sum_{f\text{ bounded}}(d(f)-6)=4b-6,
+\]
+as in \autoref{prop:size}. Here $d(f)$ is the number of sides of $f$
+and $d_\infty$ is the length of the outer face walk. Each nonhexagon
+has at least eight sides, so their total perimeter and $d_\infty$
+are both $O(b)$. Thus only $O(b)$ faces are nonhexagons or touch a
+nonhexagon or the boundary. With $\Theta(b^2)$ bounded faces, the
+remaining faces contain $\Theta(b^2)$ disjoint flowers.
+
+The first gain is in the size of the pairing for a given boundary.
+In \autoref{fig:torsion-explosion-optimization}, both arrangements have
+seven cells and give webs with $48$ legs. The chain reaches $34$ and
+the branched patch gives $41$ by \autoref{lem:polygon-closure}.
+
+\figureweb[!htb]{.87}{branched-flower-optimization}
+{Seven cells in a chain and in a branched patch}
+{Two marked dissections with the same boundary cost. On the right,
+the two states of the shaded middle cell give $25$ and $16$ fitting
+orientations.}
+{fig:torsion-explosion-optimization}
+
+How far can the boundary savings go? Williamson attains primes
+exponential in the flag size \cite[\S6.2 and Appendix~A]{Wil17}.
+An odd prime dividing an exact red graph scalar is at most $2^{b-2}$
+by \autoref{prop:size}. This leaves room to improve the constant
+within the scalar construction. The disk suggests a different scale:
+its disjoint flowers already give a foam composite of size
+$2^{\Theta(L^2)}$, entirely from factors of two.
+Could overlapping reductions through the same lower label give a
+nonzero Smith invariant of the full integral pairing with a prime
+divisor $p\ge\exp(cL^2)$ for some $c>0$ and arbitrarily large $L$?
+If such a rank drop transferred to flags of size $O(L)$, it would give
+flag size $O(\sqrt{\log p})$ along those primes, improving the order
+attained by Williamson's examples. Such examples would give, along the same primes, counterexamples to
+Lusztig's bound for $\SL_D$ with $D=O(\sqrt{\log p})$ and to James's
+conjecture in $S_{k}$ on $k=O(p\log p)$ letters, by the argument
+in \autoref{sub:lusztig-james}.
+
+\begin{lemma}\label{L:Optimal}
+The square-root-log scale would be optimal in order for almost all primes.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+One reduced word per permutation in $S_d$ gives at most $(d!)^2$
+graded local forms. Their ranks in all shifts detect the torsion
+primes \cite[\S3, Lemma~3.4]{JW17}. Their dimensions are at most
+$2^{d(d-1)/2}$. At $X_i=i$, all roots have absolute value
+between $1$ and $d-1$. Each localized generator acts on at most three
+strands, so its matrix has row sums of absolute values bounded by
+$d^{O(1)}$. A light leaf uses $O(d^2)$ steps, for each of which we may
+choose $O(d^4)$ braid moves by \cite{AD10}. For two leaves of opposite
+degrees, multiplying the row norms bounds the integral entry on the top
+subexpression by $d^{O(d^6)}$.
+Every rank-dropping prime divides a
+chosen nonzero minor of maximal rank. Hadamard's inequality and
+summing over $d\le D$ give at most $2^{D(D-1)/2+O(D\log D)}$
+torsion primes through flag size $D$. For $D=\lfloor c\sqrt{\log X}\rfloor$ with $c>0$ small,
+this is $o(X/\log X)$. Hence for a density-one set of primes $p$,
+Schubert $p$-torsion requires flag size at least $c\sqrt{\log p}$.
+\end{proof}
+
+In another direction, for a fixed prime $p$, \cite{BT26} show that the proportion of Schubert
+varieties carrying $p$-torsion tends to one. That paper starts
+with a torsion example in flag size $m=O(\log p)$. In type $A$, the
+block argument therein bounds the exceptional proportion in $S_D$ by
+$(1-1/m!)^{\lfloor D/m\rfloor}$.
+A smaller planar example would improve that estimate. So would finding
+$s$ distinct upper labels carrying $p$-torsion at the same size $m$,
+since each block would then have $s$ chances to match and $1/m!$ would
+become $s/m!$.
+
+Packing a disk suggests looking within one Schubert variety as well.
+Can these flowers give $2^{cL^2}$ cyclic $2$-primary summands in one
+degree of an integral intersection cohomology stalk or costalk at flag
+size $O(L)$? The next step is to see which contributions survive in
+the full integral pairings and then in intersection cohomology. We
+leave the planar questions open.
+
+\section{From flowers to large change-of-basis coefficients}\label{sec:honeycomb}
 
 Next up, the honeycomb.
 
@@ -1932,11 +2223,13 @@ Attach a leg at each bivalent perimeter vertex and orient the web bipartitely. C
 \figureweb[!htb]{.53}{honeycomb_packing}{Seven disjoint flowers in a honeycomb}{Seven disjoint flowers. Reducing the seven dashed rings gives scalar $\pm 2^7$. Keeping the individual rings gives $2^7$ orthogonal projectors.}{fig:packing}
 
 Each new layer adds six legs, so $H_L$ has $b=6(L+1)$ legs and $O(L^2)$ vertices.
-Take the flowers centered in $4\Z^2$ at distance at most $L-2$.
+Take the flowers centered in $4\Z^2$ with $\max(|u|,|v|,|u+v|)\le L-2$.
 Their disks are disjoint and their number is $k=\Theta(L^2)$.
 
-In disk $j$, let $E_j=i_jp_j/(\pm2)$ be the projector onto the six arcs of
-\autoref{fig:flower}. Extend it by the identity outside the disk.
+In disk $j$, write $p_j$ for the reduction foam to the six arcs and
+$i_j$ for its reflection, as in \autoref{fig:flower}. Then
+$E_j=i_jp_j/(\pm2)$ projects onto the matching. Extend it by the identity
+outside the disk.
 The disks are disjoint, so the $E_j$ commute. For $I\subseteq\{1,\ldots,k\}$ put
 \[
  Q_I=\prod_{j\in I}E_j\prod_{j\notin I}(1-E_j).
@@ -1948,7 +2241,8 @@ Every $Q_I$ is nonzero over $\C$.
 \end{lemma}
 
 \begin{proof}
-Deform the dot relation to $X^3=c$ over $\C[c]$, with $\deg c=6$.
+Deform the dot relation to $X^3=c$ over $\C[c]$, with $\deg c=6$
+and $X$ denoting the dot operator.
 Circle, digon and square decompositions give finite graded-free Hom spaces
 \cite[Lemma~2.9]{MV07}. For six disjoint arcs, the circle decomposition
 puts the identity in degree zero and all other basis elements in positive
@@ -1963,7 +2257,7 @@ Give the full honeycomb its periodic three-coloring of faces, with adjacent
 faces colored differently.
 Give each edge the missing color, including the edges cut by the outer
 boundary. Fix this coloring outside the flower disks.
-Its projector commutes with the $E_j$ because their foams are vertical there.
+The projector onto colorings with this exterior commutes with the $E_j$ because their foams are vertical there.
 
 Write $d_j$ for the number of extensions across disk $j$.
 The switch in \autoref{fig:colorings} gives $d_j\ge2$
@@ -1971,19 +2265,32 @@ The switch in \autoref{fig:colorings} gives $d_j\ge2$
 
 \figureweb[!htb]{.78}{flower_colorings}{A color switch inside a flower}{The two colors around the central hexagon can be interchanged with the exterior fixed. Each arc in the reduction joins two ends of the same color.}{fig:colorings}
 
-The reduction has just one. Up to permuting colors, every disk has the
-pictured boundary. On its $21$-dimensional coloring space the matching
-projector $E_j$ has rank one and $1-E_j$ has rank $20$.
-Consequently the web reduced at $I$ has $\prod_{j\notin I}d_j$ colorings
-with the chosen exterior. Under retraction its endomorphism algebra
-identifies with the corner of $\prod_{j\in I}E_j$ on that exterior
-\cite[\S3]{MV07}. Thus the rank of this product is $\prod_{j\notin I}d_j$.
+On every disk, up to cyclic rotation and permuting the colors, the twelve ends read
+$(\alpha,\alpha,\beta,\beta)^3$. The matching joins successive pairs,
+so its six arcs have the unique coloring $(\alpha,\beta)^3$.
+For a subset $J$ of the disks, let $V_J$ be the complex vector space
+on colorings of the web reduced at $J$ with our fixed exterior.
+Each unreduced disk $j$ still has $d_j$ independent choices, so
+$\dim V_J=\prod_{j\notin J}d_j$. The reduction $p_J$ and its normalized
+reflection $i_J$ preserve the exterior colors. On these spaces they give
+\[
+ V_\varnothing \xrightarrow{\ p_J\ } V_J
+ \xrightarrow{\ i_J\ } V_\varnothing,\qquad
+ p_Ji_J=\id_{V_J},\qquad i_Jp_J=\prod_{j\in J}E_j .
+\]
+The first identity follows by cancelling the signed factor of two at each
+reduced disk. Thus the rank of the product is $\dim V_J$
+(cf.\ \cite[\S3]{MV07}).
 Inclusion-exclusion gives
 \[
- \operatorname{rank}(Q_I)=\prod_{j\notin I}(d_j-1)>0
+ \operatorname{rank}(Q_I)=\prod_{j\notin I}(d_j-1)=20^{k-|I|}>0
 \]
 on the same exterior. If $Q_I$ vanished at $c=0$, idempotence would put it
 in $c^r\End(H_L)$ for every $r$. Graded freeness rules this out.
+In the ordinary fiber the normalized foams lie in the finite
+free degree-zero endomorphism algebra over $\Z[1/2]$. This algebra
+embeds into its scalar extension to every characteristic-zero field, so
+nonvanishing over $\C$ gives nonvanishing over each such field.
 \end{proof}
 
 \begin{proof}[Proof of \autoref{thm:honeycomb}]
@@ -1991,7 +2298,7 @@ The $2^k$ nonzero projectors give at least $2^k$ indecomposable summands,
 counted with multiplicity. How many different shifted types can occur?
 Up to shift, the indecomposables are indexed by dual canonical vectors
 \cite[Theorem~5.31]{MPT14}, with at most $3^b$ labels.
-The normalized object $P_{H_L}\{-b\}$ is self-dual
+The web projective shifted down by the leg count, $P_{H_L}\{-b\}$, is self-dual
 \cite[Lemma~5.30]{MPT14}. Taking self-dual representatives of the
 indecomposables, a summand at shift $s$ also occurs at shift $-s$.
 These copies give an endomorphism of degree $2|s|$.
@@ -2000,7 +2307,7 @@ square reduction. Hence only $O(L^2)$ shifts can occur.
 
 Some shifted indecomposable has multiplicity at least
 $2^k/(O(L^2)3^b)=2^{\Omega(L^2)}$. Its multiplicity is the coefficient of
-the corresponding power of $q$ in the web-to-dual-canonical expansion.
+the corresponding power of $v$ in the web-to-dual-canonical expansion.
 Forking each negative leg changes $b$ to $9(L+1)$ and adds $O(L)$ vertices.
 The exterior coloring extends over the forks and all the local projectors
 still commute, so the same count proves the all-positive case of \autoref{thm:honeycomb}.
@@ -2008,7 +2315,7 @@ still commute, so the same count proves the all-positive case of \autoref{thm:ho
 
 \subsection{The sharp exponent}
 
-Let $M(b)$ be the largest coefficient of a single power of $q$ in the
+Let $M(b)$ be the largest coefficient of a single power of $v$ in the
 dual canonical expansion of a non-elliptic planar web with at most $b$ legs.
 
 \begin{lemma}\label{cor:optimal-web}
@@ -2020,7 +2327,7 @@ boundaries. All the $Q_I$ remain nonzero in odd characteristic.
 For the lower bound take the largest honeycomb within the leg budget.
 For the upper bound draw the dual diskoid as in \autoref{fig:honeycomb-dual}.
 Each trivalent web vertex gives a triangle. Each internal face gives a
-vertex of degree at least six by non-ellipticity \cite[\S3.2]{FKK13}.
+vertex of degree at least six by non-ellipticity \cite[\S3.3 of the preprint]{FKK13}.
 
 \begin{figure}[!htb]\centering
 \input{figures/honeycomb-dual}
@@ -2032,11 +2339,12 @@ twelve legs meets one boundary edge.}\label{fig:honeycomb-dual}
 
 Split the diskoid at boundary cut vertices and
 discard edges in no triangle. The disk pieces have total perimeter at
-most $b$. A piece of perimeter $l$ has $O(l^2)$ triangles
-\cite[Theorem~2]{ABH16}. Even counting circles from boundary arcs, the
+most $b$. For a piece of perimeter $l$, the number $V$ of
+vertices is at most $\lfloor(l+3)^2/12\rfloor$ by \cite[Theorem~2]{ABH16}.
+Euler's formula gives $2V-l-2=O(l^2)$ triangles. Even counting circles from boundary arcs, the
 double therefore has $O(b^2)$ edges.
 
-At $q=1$ there are at most three color choices per edge and the local tensor
+At $v=1$ there are at most three color choices per edge and the local tensor
 entries have absolute value at most one. By \autoref{lem:mixed-hom},
 the total endomorphism dimension is at most $3^{O(b^2)}$.
 Multiplicity $d$ at one shift contributes $d^2$ matrix units in degree zero.
@@ -2047,18 +2355,30 @@ prime $p$, idempotence would put it in every $p^r\End(H_L)$, contradicting
 freeness and \autoref{lem:packing-projectors}.
 \end{proof}
 
-\section{Two finite Kazhdan--Lusztig calculations}\label{sec:finite}
+\section{From flowers to large mu-coefficients}\label{sec:finite}
 
-Next, the finite $\mu$-coefficients.
+Next, the finite $\mu$-coefficients. In this section $v$ is the web
+grading variable, and $q$ is the variable in the ordinary KL polynomials.
 
 \subsection{A strip with a flower at its end}
 
 Start with the flower of \cite[\S9B]{G26b}. Fork the negative legs and
 insert the repeated block at the three-strand cut, keeping the flower
 as in \autoref{fig:strip}.
-\figureweb[!htb]{.83}{native_kazhdan_lusztig_webs}{The first two finite strips}{The strips for $k=0,1$. The pink hexagons are the flower centers. One middle block adds a flower and a connector (ochre). The small $1$ marks the first leg.}{fig:strip}
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0pt] (strip) at (0,0)
+    {\includegraphics[width=.83\linewidth]{figures/native_kazhdan_lusztig_webs}};
+  \begin{scope}[x={(strip.south east)},y={(strip.north west)}]
+    \foreach \start/\turn/\finish in {.058/.074/.111,.705/.721/.758}
+      \draw[red,-{Stealth[length=3pt]},line width=.65pt]
+        (\start,.124) .. controls (\turn,.085) .. (\finish,.045);
+  \end{scope}
+\end{tikzpicture}
+\caption[The first two finite strips]{The strips for $k=0,1$. The pink hexagons are the flower centers. One middle block adds a flower and a connector (ochre). The small $1$ marks the first leg. Read the boundary word counterclockwise from this leg.}\label{fig:strip}
+\end{figure}
 
-The resulting word is
+The strip has leading tensor word
 $c_k=SM^kE$, where
 \[
  S=\codeword{AABABBAACACC},\qquad M=\codeword{BBBAACACC},\qquad
@@ -2076,22 +2396,25 @@ The six-cycles and their attachments can be read from
 Recall that for $x<y$ of odd length gap $d=\ell(y)-\ell(x)$, we write
 $\mu(x,y)=[q^{(d-1)/2}]P_{x,y}(q)$. Set $\mu(x,y)=0$ in all other cases.
 
-A word is \emph{balanced} if the three letters occur equally often and
-\emph{dominant} if each prefix has $\#\word A\ge\#\word B\ge\#\word C$.
+A word is balanced if the three letters occur equally often and
+dominant if each prefix has $\#\word A\ge\#\word B\ge\#\word C$.
 A dominant word of content $(N,N,N)$ records the rows of a standard tableau.
 For any word of this content, $\pi$ lists the positions of the $\word C$'s,
 then the $\word B$'s, then the $\word A$'s, increasingly within each block.
-These permutations are the minimal right coset representatives for
-$S_N\times S_N\times S_N$. Put $y_k=\pi(c_k)$ and $\omega=(\word{ABC})^4$.
+These permutations are the minimum-length representatives of the cosets
+$x(S_N\times S_N\times S_N)$ in $S_{3N}$. Put $y_k=\pi(c_k)$ and $\omega=(\word{ABC})^4$.
 We compare two lower words, which differ only at the last six letters. Namely,
 \[
  a_k=\omega(\word{ABC})^{3k}\word{ABCABC},\qquad
  a'_k=\omega(\word{ABC})^{3k}\word{AABBCC}.
 \]
 
-\subsection{Reading the two coefficients}
+\subsection{Reading the two coefficients}\label{sub:strip-transfer}
 
-Once the web has been corrected to a dual canonical vector, only two states enter the calculation in degree one. Cf. \autoref{fig:strip-states}.
+At the three-strand cut, the transfer uses the $27$ tensor words of
+length three and one scalar state, denoted by $*$. For the readout in
+\autoref{fig:strip-states}, the degree-one calculation uses just
+$(\word{ABC},*)$ in that order.
 
 \begin{figure}[!htb]\centering
 \input{figures/strip-two-states}
@@ -2102,8 +2425,9 @@ the terminal word carrying this coefficient in degree one.}\label{fig:strip-stat
 
 \begin{proof}[Proof of \autoref{thm:strip}]
 We first correct the raw web to the dual canonical vector $b_{c_k}$.
-Only the prefix changes from \cite[\S\S6--8]{G26b}. Keep the middle
-transfer $T$, tail $\rho$ and change of basis $G$ of that paper.
+We keep the middle-block transfer matrix $T$, the tail column $\rho$ and
+the change of cut basis $G$ from \cite[\S\S6--8]{G26b}. In the new basis,
+the product is $(pG^{-1})(GTG^{-1})^k(G\rho)$, with $p$ the prefix row.
 Let $\tau$ be the tripod and $\eta$ its merge, with $\tau^4$ denoting
 four side-by-side tripods. The new prefix is
 $p=(P,-\tau^4)$, where $P$ is the web in \autoref{fig:finite-prefix-web}.
@@ -2111,7 +2435,7 @@ Its string of operators is
 \[
  Y_1Y_2H_2H_1Y_0Y_4H_3Y_2Y_4H_3H_2Y_1Y_3H_2H_1Y_0 .
 \]
-Here $Y$ is a split and $H$ is the elementary H-web. Read right to left,
+Here $Y$ is a split and $H$ is the elementary H-web of \cite[\S3C]{G26b}. Read right to left,
 numbering positions from zero.
 
 \begin{figure}[!htb]\centering
@@ -2131,23 +2455,26 @@ degrees. The sole term below degree $-1$ is $v^{-2}\omega$ in the
 $\word{ABC}$ column. The subtraction cancels it. The diagonal map
 $\Delta^{-1}$ multiplies these three columns by $v$ and fixes the others,
 so the prefix has polynomial entries. At input $\word{AAA}$ its only constant output is $S$, with
-coefficient one (see \autoref{app:prefix}). The leading middle and tail
-terms from \cite{G26b} now give $c_k$ in degree zero, with every other
-coordinate in $v\Z[v]$. The corrected product $pT^k\rho$ is bar-invariant,
-so it is $b_{c_k}$.
+coefficient one (see \autoref{app:prefix}). The corrected middle and tail have polynomial entries, and their
+constant terms extend the leading prefix $S$ to $SM^kE$
+\cite[\S\S6--8]{G26b}. Thus the product has $c_k$ with coefficient one
+modulo $v$ and every other coordinate in $v\Z[v]$. The product is
+bar-invariant, so it is $b_{c_k}$.
 
 We now keep the exterior word $\omega$ at the prefix. On the six
 permutations of $\word{ABC}$ in lexicographic order, the row of $P$ is
 \[
  (v^{-2}+5+3v^2,\ v^{-1}+4v+v^3,\ v^{-1}+4v+v^3,\ 1+v^2,\ 1+v^2,\ v).
 \]
-After correction the only constant entry is $1$ in the scalar component,
-denoted $*$. A middle block read as $(\word{ABC})^3$ uses just the two
+After correction the only constant entry is $1$ in the scalar state
+$*$. A middle block read as $(\word{ABC})^3$ uses just the two
 states $(\word{ABC},*)$, with constant transfer
 $K=\mat{0}{1}{2}{0}$. Both terminal words have zero constant column.
 Their linear columns are $(1,0)^{\mathsf T}$ for $\word{ABCABC}$ and
 $(0,1)^{\mathsf T}$ for $\word{AABBCC}$. For the second, apply the
-$Y$-tables to $\word{ABC}$ in the tail $v^2\tau^2+vW_{\word{AABBCC}}$.
+$Y$-tables to $\word{ABC}$ in the tail $v^2\tau^2+vW_{\word{AABBCC}}$,
+where $W_{\word{AABBCC}}$ is the tail web with leading tensor word
+$\word{AABBCC}$ \cite[\S\S6--8]{G26b}.
 Thus the two linear coefficients are the entries of $(0,1)K^k$,
 as in \autoref{fig:strip-states}. Since $K^2=2I$, this gives the two cases.
 
@@ -2157,9 +2484,14 @@ $(N,N,N)$ we have $\ell(\pi(a))=3N^2-\inv(a)$, counting inversions
 in the order $\word A<\word B<\word C$. Here
 $\inv(c_k)=21+46k+27\binom{k}{2}$ and $\inv(a_k)=3\binom{6+3k}{2}$.
 Changing the tail removes three inversions.
-For minimal representatives the tensor coordinate is the parabolic KL
-coordinate \cite[Theorem~1.3(2), equation~(1.6)]{FKK98}. For an odd gap $d=\ell(y)-\ell(x)$, the other terms in the alternating
-formula have the form $\pm P_{xu,y}$, with $u\ne e$ in the parabolic.
+Write $x=\pi(a)$, $y=\pi(c_k)$ and $d=\ell(y)-\ell(x)$.
+With FKK's quantum parameter $z=-v^{-1}$, the coefficient of the
+tensor word $a$ in $b_{c_k}$ is $v^dP^{J,+}_{x,y}(v^{-2})$, where $P^{J,+}$ is the
+alternating parabolic KL polynomial for $W_J=S_N^3$
+\cite[Theorem~$2.5'$]{FKK98}, \cite[(4A.3)]{G26b}.
+For an odd gap $d$, the other terms in Deodhar's alternating
+formula \cite[Theorem~1.3(2), equation~(1.6)]{FKK98} have the form
+$\pm P_{xu,y}$, with $u\ne e$ in the parabolic.
 Minimality gives $\ell(xu)=\ell(x)+\ell(u)$, and $xu\ne y$ since the
 cosets differ. Thus any such term has degree strictly below $(d-1)/2$.
 Only $P_{x,y}$ contributes to the top allowed degree. For an even gap the linear term vanishes
@@ -2183,13 +2515,13 @@ linear coefficient one after correction.
 
 \subsection{Varying the boundary word}
 
-Let $\mathcal A_k$ consist of $\omega$ followed by $k$ dominant balanced
-words of length nine and one of length six.
+Let $\mathcal A_k$ consist of $\omega=(\word{ABC})^4$ followed by $k$
+words of length nine and one of length six, each dominant and balanced.
 \begin{lemma}\label{prop:strip-sum}
 Every nonzero $\mu(\pi(a),y_k)$ for $a\in\mathcal A_k$ is a power of two.
-Let $[t^j]F_k(t)$ count the words with coefficient $2^j$. Then
+Let $[t^j]\Phi_k(t)$ count the words with coefficient $2^j$. Then
 \[
- F_0=1,\qquad F_1=2+t,\qquad F_{k+2}=3F_{k+1}+(2+t)F_k.
+ \Phi_0(t)=1,\qquad \Phi_1(t)=2+t,\qquad \Phi_{k+2}(t)=3\Phi_{k+1}(t)+(2+t)\Phi_k(t).
 \]
 In particular, the sum of these mu-coefficients is $4^k$.
 \end{lemma}
@@ -2213,10 +2545,10 @@ and its terminal word specifies the final state. Thus its nonzero entry
 is $2^j$, where $j$ counts uses of the weight-two arrow. Mark that arrow
 by $t$ and sum over all words. This gives
 \[
- F_k(t)=(0,1)\begin{pmatrix}3&1\\2+t&0\end{pmatrix}^{k}\binom11 .
+ \Phi_k(t)=(0,1)\begin{pmatrix}3&1\\2+t&0\end{pmatrix}^{k}\binom11 .
 \]
 The characteristic polynomial gives the recurrence. At $t=2$ both row
-sums are four, giving $F_k(2)=4^k$.
+sums are four, giving $\Phi_k(2)=4^k$.
 
 Varying the blocks reduces the all-$\word{ABC}$ length gap by at most
 $9k+3$, so all words considered have length below $\ell(y_k)$.
@@ -2228,23 +2560,24 @@ whereas $y_1$ has nine. Hence the pair is incomparable.
 \end{proof}
 
 \begin{example}
-$F_3(t)=28+16t+t^2$. There are $28$ words with $\mu=1$, sixteen with
+$\Phi_3(t)=28+16t+t^2$. There are $28$ words with $\mu=1$, sixteen with
 $\mu=2$ and one with $\mu=4$.
 \end{example}
 
-\subsection{The all-top chain}
+\subsection{The all-top chain}\label{sub:all-top}
 
 Fork the negative legs of the all-top chain in \autoref{sec:chains},
 obtaining $W_n^+,R_n^+$ on $3k$ positive ends, where $k=3n+3$.
 Before forking, take the leftmost leg (the lower one in a tie) to be
-positive. Start just before that leg and read clockwise. Let $c_n$ be the leading
-word of $W_n^+$ and put $y_n=\pi(c_n)$ and $J=S_k\times S_k\times S_k$.
+positive. Start just before that leg and read clockwise. Let $c_n^+$ be the leading tensor word of $W_n^+$ and put
+$y_n^+=\pi(c_n^+)$. For $J=S_k\times S_k\times S_k$, write $(S_{3k})^J$
+for the minimum-length representatives of the cosets $xJ$.
 
 \begin{lemma}\label{prop:square-mass}
-For $x\in(S_{3k})^J$, every $\mu(x,y_n)$ is zero or one. The number of
+For $x\in(S_{3k})^J$, every $\mu(x,y_n^+)$ is zero or one. The number of
 ones is
 \[
- \sum_{x\in(S_{3k})^J}\mu(x,y_n)^2=
+ \sum_{x\in(S_{3k})^J}\mu(x,y_n^+)^2=
  \begin{cases}
  66,& n=1,\\
  169\cdot3^{n-2}+9n-2,& n\ge2.
@@ -2257,32 +2590,33 @@ By \autoref{thm:chain-order}, $W_n-R_n$ is the class of one self-dual
 indecomposable in characteristic zero. Each fork multiplies its normalized
 double by $1+v^2$, by digon removal. The forked complement still has scalar
 degree-zero endomorphisms and none in negative degrees. Hence
-$B_n^+=W_n^+-R_n^+$ is the dual canonical vector with leading word $c_n$.
+$B_n^+=W_n^+-R_n^+$ is the dual canonical vector with leading word $c_n^+$.
 
 Write $u_a$ for the standard tensor coordinate of $B_n^+$ at $a$.
 We compare two counts. First, the dot product of the standard coordinates
 of webs $f,g$ on $b$ output legs is $v^b\br{\overline f g}$, extended
-bilinearly. Indeed, transposing a split gives $v$ times the reflected
+bilinearly, with the bracket in $v$ as in \autoref{lem:mixed-hom}. Indeed, transposing a split gives $v$ times the reflected
 merge \cite[\S3C]{G26b}. For a cup the factor is $v^2$ since the cup and cap
 entries on $\word{AC},\word{BB},\word{CA}$ are $(1,v,v^2)$ and
 $(v^{-2},v^{-1},1)$. Reversing a generator inverts the factor, so the
 total power of $v$ is the increase in boundary size.
 
-Now $u_{c_n}=1$ and all other $u_a$ lie in $v\Z[v]$.
+Now $u_{c_n^+}=1$ and all other $u_a$ lie in $v\Z[v]$.
 Thus the coefficient of $v^2$ in the normalized double is
-$\sum_{a\ne c_n}([v]u_a)^2$. For each balanced word $a\ne c_n$,
-$[v]u_a=\mu(\pi(a),y_n)$ by the parabolic calculation above.
-\autoref{app:double} evaluates this sum of squares.
-Independently, \autoref{app:row-count} sums the linear terms of
-the open web and obtains the same integer. Each $[v]u_a$ is a
+$\sum_{a\ne c_n^+}([v]u_a)^2$. For each balanced word $a\ne c_n^+$,
+$[v]u_a=\mu(\pi(a),y_n^+)$ by the parabolic calculation in \autoref{sub:strip-transfer}.
+\autoref{app:second-coefficient} evaluates this sum of squares, and
+\autoref{app:row-count} sums the linear terms by adding one cell at a
+time. Both give $169\cdot3^{n-2}+9n-2$ for $n\ge2$ and $66$ for $n=1$.
+Each $[v]u_a$ is a
 nonnegative integer, so equality forces every one to be zero or one.
 \end{proof}
 
-\section{The affine near-Steinberg hexagons}\label{sec:annular}
+\section{From flowers to large group cohomology}\label{sec:annular}
 
 Finally, let us put everything on an annulus. The web gives us an affine permutation, and counting tableaux bounds its coefficients.
 
-\subsection{Reading the annular webs}
+\subsection{Reading the annular webs}\label{sub:annular-reading}
 
 \autoref{fig:annular} shows the annular symmetric webs for three near-Steinberg
 examples \cite{SX10,Lue20,G26a}. Start at the bottom with a single strand of
@@ -2290,7 +2624,18 @@ thickness $N=2m+1$. Reading upwards, thickness splits at a fork and adds at
 a merge. A strand leaving at one dashed edge continues at the same height
 on the other. \autoref{fig:annular-first-sweep} follows the first sweep for $m=4$.
 
-\figureweb[htb]{.95}{near_steinberg_strips}{Three cut-open near-Steinberg webs}{The near-Steinberg webs for $m=4,5,6$. They have $21$, $36$ and $59$ interior hexagons, respectively.}{fig:annular}
+\begin{figure}[htb]\centering
+\begin{tikzpicture}
+ \node[anchor=south west,inner sep=0pt] (strips) at (0,0)
+   {\includegraphics[width=.95\linewidth]{figures/near_steinberg_strips}};
+ \begin{scope}[x={(strips.south east)},y={(strips.north west)}]
+  \foreach \x/\y/\sides in {.2585/.701/5,.5814/.650/5,.6194/.725/7,.9670/.749/5}
+    \node[red,font=\scriptsize,inner sep=0pt] at (\x,\y) {$\sides$};
+ \end{scope}
+\end{tikzpicture}
+\caption[Three cut-open near-Steinberg webs]{The near-Steinberg webs for $m=4,5,6$. They have $21$, $36$ and $59$ interior hexagons, respectively.
+The numbers inside the faces mark the pentagons and heptagon between consecutive backward sweeps (\autoref{app:faces}).}\label{fig:annular}
+\end{figure}
 
 \begin{figure}[!htb]\centering
 \input{figures/annular-first-sweep}
@@ -2300,16 +2645,20 @@ left, where $4+4=8$.}\label{fig:annular-first-sweep}
 \end{figure}
 
 For $m\ge2$ let $\rf=S_N$ with longest element $w_0$. Put
-$\rho=(m,m-1,\ldots,-m)$, $\theta=e_1-e_N$ and $\lambda=\rho-\theta$.
+$\rho=(m,m-1,\ldots,-m)$, $\theta=e_1-e_N$ and $\lambda=\rho-\theta$,
+where the $e_i$ are the standard coordinate vectors. We write the
+affine window of $w$ as $[w(1),\ldots,w(N)]$, with $w(i+N)=w(i)+N$,
+and use the translation convention $t_\nu(i)=i+N\nu_i$ for $1\le i\le N$.
 The web determines an affine permutation $C_m=u_mw_0$ as follows. Take
 \[
  z=(m-1,\,-m+1,-m+2,\ldots,m-1,\,-m+1),
 \]
 interchanging the last two entries when $m$ is odd. We read these
-windings from the three sweeps in \autoref{app:faces}.
+windings from the three sweeps in \autoref{app:faces}, with $z_i$
+indexed by residue $i$ before sorting the window.
 The numbers $i-Nz_i$, $1\le i\le N$, give the window of $u_m$ in
 increasing order and that of $C_m$ in decreasing order. In particular,
-$C_m$ is longest in its right coset.
+$C_m$ is longest in $C_m\rf$.
 
 To locate $C_m$ in a double coset, start with the translation $t_\rho$.
 Its descending window has entries $i+N(m+1-i)$. Left multiplication by $s_0$
@@ -2318,7 +2667,7 @@ by one and raises the lowest by one, giving the windings of $\lambda$.
 For odd $m$ also multiply on the left by $s_{N-1}$.
 The resulting window is that of $C_m$, so $C_m\in\rf t_\lambda\rf$.
 
-For $C\in\rf t_\lambda\rf$ longest in its right coset $C\rf$, set
+For $C\in\rf t_\lambda\rf$ longest in $C\rf$, set
 \[
  h_C(v)=v^{\ell(C)-\ell(w_0)}P_{w_0,C}(v^{-2}),\qquad
  a=\binom N2,\qquad d_*=m(m-1)+(m-2)^2.
@@ -2330,8 +2679,9 @@ We bound these coefficients by counting tableaux.
 \begin{lemma}\label{cor:affine}
 Fix $m\ge2$. For all sufficiently large primes $p$, the group
 $G=\PSL_{2m+1}(\F_p)$ has a faithful absolutely irreducible
-$\F_pG$-module $V_{m,p}$ for which all three bounds of \autoref{thm:affine}
-hold with $\dim_{\F_p} H^d(G,V_{m,p})$ in place of $[v^d]h_C(v)$.
+$\F_pG$-module $V_{m,p}$ that satisfies each of the three bounds in
+\autoref{thm:affine} for $C=C_m$, with $\dim_{\F_p} H^d(G,V_{m,p})$
+in place of $[v^d]h_{C_m}(v)$ and the same degree ranges.
 In each bound the degree can be chosen before $p$.
 \end{lemma}
 
@@ -2363,7 +2713,8 @@ $n_\lambda$. All terms are positive at $1$. Thus the coefficient $c(v)$ of
 $\cw_{n_\lambda}$ in the KL basis is nonzero. It is bar-invariant with
 nonnegative coefficients \cite{EW14}.
 
-Project $\cw_C$ onto the standard basis elements indexed by $\rf$.
+The coefficient of the standard basis element $H_{w_0}$ in $\cw_C$
+is $h_C(v)$. Project $\cw_C$ onto the standard basis elements indexed by $\rf$.
 Its finite right descents force this projection to be $h_C\cw_{w_0}$.
 Left multiplication by $\cw_{w_0}$ preserves the span of each coset $\rf y$.
 Comparing the standard $w_0$-coordinates gives
@@ -2371,7 +2722,7 @@ Comparing the standard $w_0$-coordinates gives
  p_f(v)h_C(v)\ \ge_{\rm coeff}\ c(v)h_{n_\lambda}(v),
 \]
 where $\ge_{\rm coeff}$ means coefficientwise and $p_f$ is the symmetric
-Poincar\'e polynomial of $\rf$.
+Poincar\'e polynomial of $\rf$, with $\cw_{w_0}^2=p_f(v)\cw_{w_0}$.
 Choose an exponent $b\le0$ in $c(v)$. In degree $2j+b$ the right-hand side
 is at least $A$. As $p_f(1)=N!$ and its support lies in $[-a,a]$, some
 coefficient of $h_C$ in degree at most $2j+a$ is at least $A/N!$.
@@ -2380,11 +2731,15 @@ Finally $w_0<C$, so $h_C\in v\Z[v]$.
 
 \subsection{Counting low-charge tableaux}\label{sec:charge}
 
-Shift $\lambda$ by $(m-1)^N$, that is, add $m-1$ to each coordinate.
+Put $c=m-1$ and shift $\lambda$ by $(c^N)=(c,\ldots,c)$.
 Then $K_{\lambda,0}(t)$ counts semistandard tableaux of this shape with
 $m-1$ copies of each letter, weighted by charge \cite[Theorem~4.12]{NR03}.
 We construct some of them by choosing the shapes of the subtableaux on
-$1,\ldots,i$. These shapes are the rows of a Gelfand--Tsetlin pattern. Cf. \autoref{fig:charge-roundings}.
+$1,\ldots,i$. These shapes are the rows of a Gelfand--Tsetlin pattern.
+Entry $(i,j)$ counts the boxes in tableau row $j$ with entries at most
+$i$. In the charge scan, a wrap from $i$ to $i+1$ means restarting at the
+right end of the reading word to find the next $i+1$. It contributes
+$N-i$ to the charge. See \autoref{fig:charge-roundings}.
 
 \begin{figure}[htb]
 \centering\input{figures/charge-roundings}
@@ -2516,14 +2871,15 @@ where $p(u)$ counts the partitions of $u$.
 \end{lemma}
 
 \begin{proof}
-Let $M_d$ be the multiplicity of $V(\lambda)$ in
+Write $V(\nu)$ for the irreducible $\GL_N$-module of highest weight
+$\nu$. Let $M_d$ be the multiplicity of $V(\lambda)$ in
 $\operatorname{Sym}^d(\mathfrak{gl}_N)$. By Kostant's harmonic decomposition
-\cite[Proposition~2.1(1) and (4)]{LL20},
+\cite[Proposition~2.1(1), equation~(4)]{LL20},
 \[
  \sum_{d\ge0}M_dt^d=K_{\lambda,0}(t)\prod_{i=1}^N(1-t^i)^{-1}.
 \]
-By Cauchy's formula, $M_d$ sums the multiplicities in $\End(V_\mu)$ for
-$\mu\vdash d$ of length at most $N$. Twisting by the $(m-1)$st power
+By Cauchy's formula, $M_d$ sums the multiplicities in $\End(V(\mu))$ for
+partitions $\mu$ of $d$ of length $\ell(\mu)\le N$. Twisting by the $(m-1)$st power
 of the determinant identifies the summand with the Littlewood--Richardson
 coefficient $c_{\lambda+(c^N),\mu}^{\mu+(c^N)}$, where $c=m-1$.
 This forces $\gamma\subseteq\mu$, so $g_j=0$ for $j<k$.
@@ -2531,7 +2887,8 @@ This forces $\gamma\subseteq\mu$, so $g_j=0$ for $j<k$.
 If $\ell(\mu)\le m+1$, the skew shape
 $(\mu+(c^N))/(\lambda+(c^N))$ consists of $\mu/\gamma$ to the right of
 column $c$ and a rotated $\gamma$ below and to the left. The components
-share no rows or columns. Hence the multiplicity in $\End(V_\mu)$ is
+share no rows or columns. Hence the multiplicity in $\End(V(\mu))$ is
+the coefficient of $s_\mu$ in their Schur product,
 \[
  [s_\mu]\bigl(s_{\mu/\gamma}s_\gamma\bigr)
  =\sum_\tau(c_{\gamma,\tau}^{\mu})^2.
@@ -2541,7 +2898,7 @@ $m$ addable boxes contributes one. In degree $k+2$ two distinct addable
 boxes contribute two, a horizontal domino in the first row contributes
 one, and a vertical domino in the equal first two rows contributes one.
 The remaining shape $(\gamma,1,1)$ contributes zero because the first $m$
-coordinates of its highest weight $\mu-w_0\mu$ in $\End(V_\mu)$ sum to
+coordinates of its highest weight $\mu-w_0\mu$ in $\End(V(\mu))$ sum to
 $k-1$, while those of $\lambda$ sum to $k$. Thus
 $(M_k,M_{k+1},M_{k+2})=(1,m,2\binom m2+2)$.
 Dividing by the invariant series, which starts $1+t+2t^2$, gives
@@ -2634,30 +2991,54 @@ and the third from \autoref{prop:mean-charge}.
 
 \begin{proof}[Proof of \autoref{cor:affine}]
 Choose $C=C_m$ and let $d$ be any of the degrees supplied by
-\autoref{thm:affine}. We choose $p$ after $d$. Order the residues
-$i_j$ by decreasing $z_{i_j}$, breaking ties by increasing residue.
+\autoref{thm:affine}. We choose $p$ after $d$. We will obtain $V_{m,p}$
+from the simple module of highest weight $u_m^{-1}\cdot_p0$. Our shifted
+action at $p$ is
+$(t_\nu\sigma)\cdot_p\eta=\sigma(\eta+\rho)+p\nu-\rho$.
+Order the residues $i_j$ by decreasing $z_{i_j}$, breaking ties by
+increasing residue, using the windings from \autoref{sub:annular-reading}.
 For even and odd $m$ this gives, respectively,
 \[
  (1,N-1,N-2,\ldots,2,N),\qquad
  (1,N,N-2,N-3,\ldots,2,N-1).
 \]
-The coordinates of $u_m^{-1}\mathbin{\cdot_p}0$ are $pz_{i_j}+j-i_j$.
+For $\sigma(j)=i_j$, the window gives $u_m=t_{-z}\sigma$.
+The shifted action then gives the coordinates $pz_{i_j}+j-i_j$ of
+$u_m^{-1}\cdot_p0$.
 For $p>N$ the successive differences lie in $[0,p-1]$, so the weight is
 $p$-restricted. It is regular and nonzero, and its coordinates sum to zero.
 
-Inverting the KL indices gives $h_{C_m}=m_{e,u_m^{-1}}$ in the convention
-of \cite[\S6B]{G26a}. Take $p$ large enough for the eventual character
-formula and $p>(4d+1)(N-1)$ for every chosen $d$.
+In the convention of \cite[\S6B]{G26a}, the spherical formula and
+KL inversion give the following formula for the parabolic KL
+coefficient $m_{e,u_m^{-1}}(v)$:
+\[
+ m_{e,u_m^{-1}}(v)=v^{\ell(u_m)}P_{w_0,w_0u_m^{-1}}(v^{-2})
+                =h_{C_m}(v).
+\]
+Here $\ell(C_m)=\ell(u_m)+\ell(w_0)$.
+Take $p$ large enough for the eventual character formula and
+$p>(4d+1)(N-1)$ for every chosen $d$.
 By \cite[Theorem~4.5]{Lue20}, $[v^d]h_{C_m}$ is the degree-$d$ cohomology
 dimension for the algebraic group with this simple highest-weight module.
 The finite group $\SL_N(\F_p)$ has the same cohomology with the restricted
-module by \cite[Theorem~7.5]{BNP01} applied to the orbit of zero. The module has an absolutely irreducible
+module by \cite[Theorem~7.5]{BNP01} with $s=d$, $r=1$ and
+$\nu=0$. The module has an absolutely irreducible
 $\F_p$-form \cite[Proposition~5.3(a),(b)]{Lue20}.
 Its root-lattice highest weight makes the center act trivially.
 Quotienting by the center preserves cohomology since its order is prime to
 $p$. The resulting nontrivial module for the simple group $\PSL_N(\F_p)$
 is faithful.
 \end{proof}
+
+For $m=4$ the weight $u_4^{-1}\cdot_9 0$ is
+$(6,7,7,7,7,7,7,6)$ in fundamental weight coordinates. Scott and
+Sprowl use this weight at affine parameter $9$ and label it by $b$ with
+$b\cdot_9(-2\rho)=u_4^{-1}\cdot_9 0$ \cite[\S2]{SS16}.
+Since $-2\rho=w_0\cdot_9 0$ and $0$ is regular, $bw_0=u_4^{-1}$.
+Conjugating by $w_0$ changes their negative affine wall to our positive
+one and fixes the lower index $w_0$. Inverting the indices then gives
+$(w_0bw_0)^{-1}=u_4w_0=C_4$. Scott and Sprowl compute the coefficient
+modulo $2^{64}$, and \cite[Theorem~4.7]{Lue20} gives the exact value.
 
 \subsection{How good are the bounds?}
 
@@ -2671,57 +3052,91 @@ can grow with $m$. How fast the near-Steinberg degree-one
 coefficient grows, or equivalently how fast $\dim H^1$ grows for this
 family in large characteristic \cite{And86,BNP01,Lue20}, remains open.
 However, the third bound in \autoref{thm:affine} has the best possible leading
-exponent uniformly over the double coset. At its longest element the
-coefficients sum to $\dim V(\rho-\theta)_0$ by the spherical formula
+exponent uniformly over the double coset. At its longest element $n_\lambda$ the
+coefficients sum to $\dim V(\lambda)_0$ by the spherical formula
 \cite[Theorem~3.17(d)]{NR03}, and Weyl's dimension formula bounds this
 by $2^{N(N-1)/2}$, with a factor of at most two per positive root.
 
-\section{Methods, AI assistance and AI declaration}\label{sec:methods}
+\section{Computations, human contribution and AI declaration}\label{sec:methods}
+
+See \cite{Gcode} for our code repository.
 
 \subsection{Computations}
-The source archive includes the programs and exact tables. Run
-\texttt{python3 -B code/verify.py} to reproduce the checks below.
+The source archive includes the programs and exact tables.
+From the archive root, run \texttt{python3 -B code/verify.py}
+to reproduce the checks below.
 The binary double and strip use local tables to prove statements
 for arbitrary lengths. The nil Hecke, charge and annular face checks
 are for individual examples.
 
 \begin{enumerate}
-\item \emph{Flowers.} Two counts give the binary scalar, one by multiplying
+\item \textit{Flowers.} Two counts give the binary scalar, one by multiplying
 the transfer matrices and one by orienting the red edges. For $n=13$ we
 also reduce the mixed closure by squares and digons before cutting off any
 prisms. The double uses six states for ordinary chains and $23$ for binary webs.
 The full state, cap and matrix tables for binary webs are in
 \texttt{code/binary-double-tables.json}. The program
 \texttt{code/binary\_matrix\_audit.py} recomputes them independently.
-\item \emph{Flags.} Tropical braid moves and standardization of the
+\item \textit{Flags.} Tropical braid moves and standardization of the
 boundary-depth tableaux give the Schubert labels. In $S_8$ and
 $S_{13}$ the nil Hecke calculation gives the local forms directly.
-In $S_{18}$ we use Bruhat order to discard masks that cannot reach $x$.
-\item \emph{Finite coefficients.} Direct contraction gives $66$, $185$ and $532$
+In $S_{18}$ we use Bruhat order to discard masks that cannot reach
+the lower label $x$ in \autoref{ex:three-flower-form}.
+\item \textit{Finite coefficients.} Direct contraction gives $66$, $185$ and $532$
 degree-one coordinates for the open all-top chains of one, two and three
 flowers, respectively.
 For the strip, \texttt{code/check\_strip.py} verifies all $27$ prefix
 columns, $42$ middle readouts and five terminal readouts.
-A separate check traces each face using the cyclic order of its edges.
-\item \emph{Annular coefficients.} The charge checks run through $m=7$
+The script \texttt{code/check\_strip\_faces.py} checks the strip's
+six-cycles and their attachments.
+\item \textit{Annular coefficients.} The charge checks run through $m=7$
 and the face counts through $m=30$. The optional SageMath checks
 compare the first three Kostka--Foulkes coefficients with the staircase
 calculation and the mean charge with root-weight multiplicities.
 \end{enumerate}
 
-\subsection{AI assistance and declaration}
+\subsection{Human contribution}
 
-ChatGPT and Codex assisted in exploring the constructions, developing
-mathematical arguments, implementing and running the checks, drawing figures,
-and drafting and revising the manuscript.
+This paper has a slightly convoluted, but very human, history.
+In another world, it could have been part of the third author's PhD
+thesis. Modulo memory flaws, here is how it went. 
+
+While working on
+\cite{MPT14}, Mackaay, Pan and the third author talked about studying
+the modular behavior of foams. The verdict at the time was
+``no one cares'' (blissful ignorance) so the paper stayed over $\mathbb{C}$.
+The connections were already there, albeit not in a fully fledged form. 
+Ben Webster had suggested using
+skew Howe duality to relate the web algebra to cyclotomic KLR algebras
+\cite[Proposition~5.18]{MPT14}, and Mackaay and the fourth 
+author had related the
+diagrammatic Soergel category to foams \cite{MV10}. The flower was also already there and
+one of the examples that mattered. The authors of \cite{MPT14} missed
+it in the first arXiv version, and Mikhail Khovanov pointed it out to
+them.
+
+Anyway, that is how life goes, and it took about fifteen years 
+and the work on \cite{G26b,G26a}
+for us to come back to the modular question. From there it went much
+as in those papers, and was short and sweet. The other directions are natural continuations of \cite{G26b,G26a}.
+
+\subsection{AI declaration}
+
+We knew what should work, and ChatGPT and Codex
+helped with the missing pieces, from exploring constructions and
+developing mathematical arguments to implementing and running the
+checks, drawing figures, and drafting and revising the manuscript.
 
 \appendix
+\hypersetup{next-anchor=appendix.prefix}
 \section{The finite prefix calculation}\label{app:prefix}
 
 The proof of \autoref{thm:strip} uses only the negative part of the
 prefix and two constant-term calculations. Start with one input word $s$
-in degree zero. Read the operator string for $P$ in the proof of \autoref{thm:strip}
-from right to left, building the web in \autoref{fig:finite-prefix-web} from the bottom up. At each $Y$ replace one letter, and at each $H$
+of length three on $\word A,\word B,\word C$ in degree zero.
+Read the operator string for $P$ in \autoref{sub:strip-transfer}
+from right to left, building the web in \autoref{fig:finite-prefix-web}
+from the bottom up. At each $Y$ replace one letter, and at each $H$
 replace two, using the tensor rules of \cite[\S3C]{G26b}. Add degrees
 and collect equal words.
 
@@ -2746,23 +3161,29 @@ coefficient one. Here $\mathcal E$ is a set of fourteen words.
 The remaining eight words in $\mathcal E$ come from replacing one
 $\word{ABC}$ in $\omega$ by $\word{ACB}$ or $\word{BAC}$.
 
-Subtracting $v\tau^4\eta$ cancels $v^{-2}\omega$ in the
-$\word{ABC}$ column. Multiplication by $\Delta^{-1}$ raises the degree
-in the three listed columns by one, leaving only polynomial entries.
+Recall from \autoref{sub:strip-transfer} that $\tau$ and $\eta$ are
+the tripod and its merge. Subtracting $v\tau^4\eta$ cancels $v^{-2}\omega$
+in the $\word{ABC}$ column. Multiplication by $\Delta^{-1}$ raises the
+degree in the three listed columns by one, leaving only polynomial entries.
 In the corrected prefix the $\word{AAA}$ column has a single constant
 term, $\codeword{AABABBAACACC}$ with coefficient one. In the $\omega$
 row every three-strand column has constant term zero, and the scalar
-column has constant term one. The script \texttt{check\_strip.py} carries
+column $*$ has constant term one. The script \texttt{check\_strip.py} carries
 out the same expansion.
 
+\hypersetup{next-anchor=appendix.faces}
 \section{Face counts in the annular webs}\label{app:faces}
 
 Read the web from the inner boundary out. The $L=2m-1$ positions are
-numbered cyclically from zero. Initially position zero carries thickness
+numbered cyclically from zero. The indices in the moves are taken
+modulo $L$, with the seam between positions $L-1$ and $0$.
+Initially position zero carries thickness
 $N=2m+1$, and every other position is empty. A move of thickness $a$
 splits the source strand if any thickness stays behind. It merges two
 strands if the target is occupied. See \autoref{fig:annular-first-sweep}.
 
+The index $t$ counts complete sweeps in each direction, starting at
+zero. Within a sweep, visit the positions $i$ in the listed order.
 The first row below gives \autoref{fig:annular-first-sweep} at $m=4$, $t=0$.
 Use all three rows in order to draw the webs in \autoref{fig:annular}.
 Here $\varepsilon=m\bmod 2$.
@@ -2778,8 +3199,11 @@ To read the leading term, label each unit of thickness by the period of its
 input column in the periodic Schur matrix. All labels start at zero.
 A forward move takes the smallest labels in the source row, and a backward
 move takes the largest \cite[Algorithm~3.2 and Lemma~3.3]{LaiLuo17}.
-The Demazure product is monotone in Bruhat order, so we can follow the
-largest term through successive moves.
+These choices give the largest term at each move. The bidiagonal
+multiplication formulas have coefficients in $\mathbb N[v,v^{-1}]$
+\cite[Lemma~3.1]{LaiLuo17}, so this term survives. The Demazure product
+is monotone in Bruhat order, so we can follow the largest term through
+successive moves.
 Periodicity subtracts one from each label crossing the seam forwards
 and adds one on a backward crossing.
 
@@ -2795,19 +3219,24 @@ In the longest representative the inverse window decreases within each
 output block, so the larger input period comes first. Position zero now
 gives $(m-1,1-m)$. Each position $j=1,\ldots,L-1$ contributes $j+1-m$,
 with the extra $1-m$ in the last position for even $m$ and the penultimate
-position for odd $m$. This gives exactly the vector $z$ in the window formula.
+position for odd $m$. This gives exactly the winding vector $z$ of
+\autoref{sub:annular-reading}. For $m=4$ it is
+$(3,-3,-2,-1,0,1,2,3,-3)$.
 
 For $m\ge4$ the face count has three parts.
 \begin{enumerate}
-\item \emph{Forward bands.} The two arcs between successive bridges
+\item \textit{Forward bands.} The two arcs between successive bridges
 have lengths $2$ and $2$, or $1$ and $3$ across the cut. Together with
 the two bridges they bound a hexagon. There are $(m-2)(m+1)/2$ such faces.
-\item \emph{Reversal bands.} Their face lengths are $(5,6,\ldots,6,7)$
+\item \textit{Reversal bands.} Their face lengths are $(5,6,\ldots,6,7)$
 and $(7,6,\ldots,6,5)$, with $m$ faces in each band.
-\item \emph{Backward bands.} There are $(m-2)(3m+1)/2-\varepsilon$ faces.
-The exceptions to length six occur where the descending sweep meets the
-duplicated row of the last forward sweep. There is a pentagon before that
-row and, for odd $m$, a heptagon in the next band.
+\item \textit{Backward bands.} There are $(m-2)(3m+1)/2-\varepsilon$ faces.
+Number the band between backward sweeps $t$ and $t+1$ by $t$,
+and put $j=L-1-\varepsilon$, the position where the partial sweep stops.
+The pentagon lies between positions $j-1$ and $j$ in band
+$t=j-m-1=m-3-\varepsilon$. For odd $m$ the next band, $t=m-3$,
+also has a heptagon from $j$ to $0$ across the seam. All other faces
+in the backward bands are hexagons.
 \end{enumerate}
 In total there are three pentagons, $2+\varepsilon$ heptagons and
 \[
@@ -2817,11 +3246,13 @@ In total there are three pentagons, $2+\varepsilon$ heptagons and
 hexagons. The script \texttt{check\_annular\_faces.py} traces the faces
 from the cyclic edge orders and discards those meeting either boundary.
 
+\hypersetup{next-anchor=appendix.double}
 \section{The double of a flower chain}\label{app:double}
 \subsection{Six states at a join}
 
-Cut an ordinary chain just before the first gray leg at a join. The cut
-meets three strands. Doubling the web gives six ends, and reduction at
+Let $W_n$ be the marked chain of $n$ flowers and $R_n$ its matching
+as in \autoref{sec:chains}. Cut the chain just before the first gray
+leg at a join. The cut meets three strands. Doubling the web gives six ends, and reduction at
 these ends gives the six webs below. Number the three strands from the
 bottom and read products from left to right.
 \begin{center}
@@ -2835,11 +3266,12 @@ degree $6n+6$ and leading coefficient two.
 
 \begin{proof}
 For $n\ge2$ the left cap gives a row $L$. An interior flower with its
-preceding join gives a matrix $M_\epsilon$, and the right cap with its
-join gives a column $R_\epsilon$. Write $\epsilon=T,B$ for a top or
-bottom mark. The bracket is
+preceding join gives a matrix $M_\sigma$, and the right cap
+with its join gives a column $R_\sigma$. Write
+$\sigma_j\in\{T,B\}$ for the top or bottom mark at the $j$th join
+from the left. The bracket is
 \[
- L M_{\epsilon_1}\cdots M_{\epsilon_{n-2}}R_{\epsilon_{n-1}}.
+ L M_{\sigma_1}\cdots M_{\sigma_{n-2}}R_{\sigma_{n-1}}.
 \]
 Set $s_i=\deg L_i$. In the order of the six webs above, $s=(5,4,4,6,3,3)$.
 The following entries record the degree lost on passing from state $i$
@@ -2877,15 +3309,18 @@ leading coefficient one. For $n=1$ use direct
 reduction or the two unshifted summands of \cite[Theorem~4]{KK99}.
 \end{proof}
 
-\subsection{The second coefficient}
+\hypersetup{next-anchor=appendix.second-coefficient}
+\subsection{The second coefficient}\label{app:second-coefficient}
 
-For the rest of this calculation put every mark on top. We need the
-coefficient two degrees below the leading term of the double. Set
-$t=q^{-2}$ and remove the top powers allowed above by putting
+In this subsection and the next, put every mark on top.
+We need the coefficient two degrees below the leading term of the double.
+The bracket is invariant under $v\mapsto v^{-1}$, so this is the
+coefficient of $v^2$ in the normalized double of \autoref{sub:all-top}.
+Set $t=v^{-2}$ and remove the top powers allowed above by putting
 \[
- \widetilde L_i=q^{-s_i}L_i,\qquad
- \widetilde M_{ij}=q^{s_i-s_j-6}(M_T)_{ij},\qquad
- \widetilde R_i=q^{s_i-18}(R_T)_i.
+ \widetilde L_i=v^{-s_i}L_i,\qquad
+ \widetilde M_{ij}=v^{s_i-s_j-6}(M_T)_{ij},\qquad
+ \widetilde R_i=v^{s_i-18}(R_T)_i.
 \]
 These entries are polynomials in $t$. Write $l_j,r_j$ for the coefficients
 of $t^j$ in the row and column, and $C,D$ for the constant and linear
@@ -2904,8 +3339,8 @@ $A_0=209$. Since $Cr_0=r_0$, subtracting two consecutive products gives
 $A_{k+1}-A_k=l_0C^kg=338\cdot3^k+19$. With $k=n-2$ this gives the first
 row of the table below. The next two rows follow from the prism formula
 of \autoref{lem:chain-closure} and $\br{\overline R_nR_n}=[3]^{3n+3}$.
-Each entry is the coefficient of $t=q^{-2}$ after the leading power of
-$q$ has been removed.
+Each entry is the coefficient of $t$ after division by $v^{6n+6}$
+in the corresponding bracket.
 \[
 \begin{array}{l|c|l}
  &n=1&n\ge2\\\hline
@@ -2915,7 +3350,8 @@ $q$ has been removed.
  \overline B_nB_n &60&169\cdot3^{n-2}+6n-5
 \end{array}
 \]
-The last row uses $B_n=W_n-R_n$ in the web space. Each of the $3n+3$
+The last row uses $B_n=W_n-R_n$ in the web space.
+The two mixed terms agree by symmetry. Each of the $3n+3$
 forks adds a digon and a boundary point, multiplying the normalized
 double by $1+v^2$. The constant term of the normalized double of $B_n$
 is one, so the forks add $3n+3$ to its second coefficient. Thus the square sum of \autoref{prop:square-mass} is $66$ for $n=1$ and
@@ -2926,8 +3362,9 @@ webs is in \texttt{tensor\_mass.py}.
 \hypersetup{next-anchor=appendix.row-count}
 \subsection{Counting the degree-one coordinates}\label{app:row-count}
 
-Cut the all-top chain on either side of an interior flower. The two cuts
-in \autoref{fig:open-chain-cell} record the colors shared by successive cells.
+Cut the all-top chain on either side of an interior flower.
+The three horizontal stubs on each side of \autoref{fig:open-chain-cell}
+mark a cut. Their colors are shared by successive cells.
 
 \begin{figure}[!htb]\centering
 \begin{minipage}{.26\linewidth}\centering
@@ -2945,7 +3382,8 @@ $a^+,b^+,c^+$. The three east outputs are negative.}
 \end{figure}
 
 Write $F(f)$ for the sum of all standard tensor coordinates of $f$.
-For each fixed input a fork has two terms of weights $1,v$,
+Recall that $B_n^+=W_n^+-R_n^+$ is the difference of the forked
+web and its forked matching. For each fixed input a fork has two terms of weights $1,v$,
 and a cup has weights $1,v,v^2$. With $k=3n+3$, we get
 \[
  F(B_n^+)=(1+v)^k\big(F(W_n)-(1+v+v^2)^k\big).
@@ -2958,7 +3396,7 @@ $[v]F(B_n^+)=[v]F(W_n)$.
 For a coloring of \autoref{fig:open-chain-cell}, require distinct
 colors at every vertex. An exposed edge of color $a$ has label $a$
 if positive and $2-a$ if negative, with $\word A,\word B,\word C=0,1,2$.
-Start at the lower left leg of the chain and take it positive.
+Use the boundary orientation of \autoref{sub:all-top}.
 From the western cut the clockwise output signs of the cell are
 $(+,-,-,+)$ across the top, $(-,-,-)$ down the eastern cut, and
 $(+,-)$ across the bottom. For labels $i,j$ on the two parallel
@@ -2970,7 +3408,7 @@ sides of a split or merge use the weights
 Bending the west inputs adds three cups
 $\word{AC}+v\word{BB}+v^2\word{CA}$. Divide out $v^{a+b+c}$,
 their weight for the west triple in the picture. Sum over colorings with
-both cut triples fixed to get a $27$-by-$27$ matrix $M$. The same rules
+both triples of colors on the cuts fixed to get a $27$-by-$27$ matrix $M$. The same rules
 give a row $l$ for the left cap and a column $r$ for the right cap,
 bending only the latter's inputs. Thus $F(W_n)=lM^{n-2}r$ for $n\ge2$.
 
@@ -2980,8 +3418,17 @@ For cut triples $000,001,\ldots,222$ in lexicographic order put
 \]
 Multiply $l_i,M_{ij},r_i$ by $v^{-s_i},v^{s_i-s_j},v^{s_i}$,
 respectively. These changes cancel at each cut and leave polynomial
-entries. Write $C,D$ for the constant and linear matrices and
-$l_j,r_j$ for the degree-$j$ parts of the new caps. The coloring rules
+entries. Write $\widetilde l,\widetilde M,\widetilde r$ for the
+resulting row, matrix and column. Write $C,D$ for the constant and linear
+coefficients of $\widetilde M$ and $l_j,r_j$ for the coefficients of
+$v^j$ in $\widetilde l,\widetilde r$.
+For example, with cut triples $111$ and $122$, the free legs
+have color words $211020$ and $011220$, read clockwise from the
+upper left. The split, merge and net cup exponents give
+$8-7+2=3$ and $6-6+2=2$. Thus $M_{111,122}=v^3+v^2$.
+The shift $s_{111}-s_{122}=-2$ gives $\widetilde M_{111,122}=1+v$, so
+$C_{111,122}=D_{111,122}=1$.
+The coloring rules
 give $l_0r_0=2$, $Cr_0=r_0$, $l_1r_0+l_0r_1=185$. Put
 \[
  g=(C-I)r_1+Dr_0,\qquad h=Cg-g.
@@ -2996,7 +3443,8 @@ the same rules in \texttt{color\_transfer.py}, are
 \end{array}
 \qquad Ch=3h,\quad l_0g=347,\quad l_0h=676.
 \]
-Let $A_j=[v]lM^jr$. Taking the linear term when one more cell is
+Let $A_j=[v]\bigl(\widetilde l\widetilde M^j\widetilde r\bigr)$.
+Taking the linear term when one more cell is
 inserted gives
 \[
  A_{j+1}-A_j=l_0C^jg=347+676\frac{3^j-1}{2}=338\cdot3^j+9.
@@ -3010,19 +3458,28 @@ and three flowers, respectively.
 \hypersetup{next-anchor=appendix.four-rails}
 \subsection{Four strands for the binary web}\label{app:four-rails}
 
-Cut inside a polygon cell of $W(n)$. From bottom to top the dashed line
+Cut inside a polygon cell of the signed binary web $W(n)$ of
+\autoref{sub:binary}. From bottom to top the dashed line
 meets the lower rim, the lower and upper sides of the cell cycle, and
-the upper rim. The reflected web adds four ends in reverse order. The
-four webs on the right are the states that survive in top degree. Each
+the upper rim. Writing $i'$ for the reflection of port $i$, the boundary
+darts $0,\ldots,7$ in the tables correspond in order to
+$1,2,3,4,4',3',2',1'$. The
+four webs on the right are the only states that can occur on a
+top-degree path. Each
 state has the four original ends on its left and their reflections on its right.
 \begin{center}
-\raisebox{-.5\height}{\resizebox{.58\linewidth}{!}{\input{figures/binary-cut}}}\hspace{.05\linewidth}
+\raisebox{-.5\height}{\resizebox{.58\linewidth}{!}{%
+ \tikzset{every picture/.append style={execute at end picture={%
+   \foreach \x/\y in {5.180/-1.219,5.473/-.378}
+     \filldraw[draw=red,fill=red,line width=.7pt] (\x,\y) circle[radius=.065];}}}%
+ \input{figures/binary-cut}}}\hspace{.05\linewidth}
 \raisebox{-.5\height}{\resizebox{.30\linewidth}{!}{\input{figures/binary-four-state-grid}}}
 \end{center}
 
 The following convention puts consecutive cuts in the same positions
-even when several hexagons lie on one rail. From left to right the
-vertices belong to the following pieces.
+even when several hexagons lie on one rail. The letter $A$ adds the
+top-rail hexagon with corners $X,Y$, and $D$ adds a bottom-marked rung.
+From left to right the vertices belong to the following pieces.
 \[
 \begin{array}{c|l}
  \text{piece} & \text{vertices assigned to it}\\\hline
@@ -3034,7 +3491,8 @@ vertices belong to the following pieces.
 \]
 Assign both cycle vertices over a polygon edge to the later of its two
 endpoint pieces. The two legs at each marked corner stay with that corner. In particular,
-the lower two strands pass straight through an $A$.
+the two filled ports pass straight through an $A$, from $1$
+to $1$ and from $2$ to $2$, and likewise on the reflected sheet.
 
 \begin{lemma}\label{lem:binary-top-degree}
 The bracket of the double of $W(n)$ has degree equal to its number of
@@ -3044,8 +3502,9 @@ legs and leading coefficient two.
 \begin{proof}
 For $n\ge4$, reduce the doubled left cap and close the resulting set of
 states under adjoining $A$ and $D$. This gives $23$ reduced webs on eight
-ends. Let $L_i,R_i$ be the cap coefficients and $m^X_{ij}$ the degree
-of the transition $i\to j$ on a letter $X$, with $\deg0=-\infty$.
+ends. Let $L_i,R_i$ be the left and right cap coefficients at state
+$i$, and $m^X_{ij}$ the degree of the coefficient of the transition
+$i\to j$ on a letter $X$, with $\deg0=-\infty$.
 Write $|A|=10$, $|D|=6$ for their leg counts.
 
 We bound the degree coming from each side of a cut. For a cut in state
@@ -3071,12 +3530,20 @@ pieces gives
 The first two inequalities propagate the left bound one letter at a time,
 and the last two propagate the right bound. The full Laurent entries are
 in the same data file, generated by \texttt{binary\_double\_transfer.py}
-from the two local pieces of $AD$.
+from the two local pieces for $A$ and $D$.
+
+For example, append $D$ to $P$ (state $0$).
+The four reduction branches ending at $T$ (state $17$)
+remove $8,6,6,4$ digons and no circles. The entry is
+$[2]^8+2[2]^6+[2]^4$, with leading term $v^8$.
+Both bounds are equalities, $s_0+8=|D|+s_{17}=12$ and
+$8+t_{17}=|D|+t_0=26$. The transition to state $14$ also has degree
+$8$, but $8+t_{14}=24<26$.
 
 The table gives $s_i+t_i\le24$. Equality holds only at the four pictured
 states $P,I,H,T$, with indices $0,3,8,17$. Thus a path can attain the
-leg count $24+10\#A+6\#D$ only if it visits these states at every cut
-and attains both bounds there. The left cap attains its bound at $H,T$,
+leg count $24+10\#A+6\#D$ of $W(n)$ only if it visits these states
+at every cut and attains both bounds there. The left cap attains its bound at $H,T$,
 the right cap at all four. For each letter $X$ and source state $i$, the table gives the unique
 target attaining both bounds.
 \[
@@ -3120,15 +3587,30 @@ O. Angel, I. Benjamini and N. Horesh.
 \newblock \href{https://arxiv.org/abs/1604.05863}{\path{arXiv:1604.05863}}, \href{https://doi.org/10.1007/s00454-017-9942-3}{\path{doi:10.1007/s00454-017-9942-3}}.
 \newblock The theorem numbering here is that of the preprint.
 
+\bibitem[AD10]{AD10}
+M. Autord and P. Dehornoy.
+\newblock On the distance between the expressions of a permutation.
+\newblock \textit{European J. Combin.}, 31:1829--1846, 2010.
+\newblock \href{https://arxiv.org/abs/0902.3074}{\path{arXiv:0902.3074}}, \href{https://doi.org/10.1016/j.ejc.2010.03.003}{\path{doi:10.1016/j.ejc.2010.03.003}}.
+
 \bibitem[BT26]{BT26}
 J. Baine and D. Tubbenhauer.
 \newblock Torsion proliferation.
+\newblock 2026.
 \newblock \href{https://arxiv.org/abs/2609.31781}{\path{arXiv:2609.31781}}.
+
+\bibitem[BN05]{BN05}
+D. Bar-Natan.
+\newblock Khovanov's homology for tangles and cobordisms.
+\newblock \textit{Geom. Topol.}, 9:1443--1499, 2005.
+\newblock \href{https://arxiv.org/abs/math/0410495}{\path{arXiv:math/0410495}},
+\href{https://doi.org/10.2140/gt.2005.9.1443}{\path{doi:10.2140/gt.2005.9.1443}}.
 
 \bibitem[B+26]{B26}
 C. Bowman, D. de la Fuente, N. Libedinsky and D. Plaza.
 \newblock The cohomology of finite simple groups is unbounded.
-\newblock \href{https://arxiv.org/abs/2611.11677}{\path{arXiv:2611.11677}} (2026).
+\newblock 2026.
+\newblock \href{https://arxiv.org/abs/2611.11677}{\path{arXiv:2611.11677}}.
 
 \bibitem[B+15]{BNPPSS15}
 C.~P. Bendel, D.~K. Nakano, B.~J. Parshall, C. Pillen,
@@ -3171,11 +3653,20 @@ I. B. Frenkel, M. G. Khovanov and A. A. Kirillov Jr.
 \bibitem[G+26a]{G26a}
 T. Goertzen, A. Lacabanne, D. Tubbenhauer and P. Vaz.
 \newblock Annular webs and Guralnick's conjecture.
+\newblock 2026.
 \newblock \href{https://arxiv.org/abs/2611.09114}{\path{arXiv:2611.09114}} (2026).
 
-\bibitem[G+26b]{G26b}
+\bibitem[G+26b]{Gcode}
+T.~Goertzen, A.~Lacabanne, D.~Tubbenhauer and P.~Vaz.
+\newblock {C}ode and more for the paper {H}exagonal webs, {S}chubert torsion and {K}azhdan--{L}usztig 
+coefficients.
+\newblock 2026. Accessed 5.Nov.2026.
+\newblock \url{https://github.com/dtubbenhauer/muthree}.
+
+\bibitem[G+26c]{G26b}
 T. Goertzen, A. Lacabanne, D. Tubbenhauer and P. Vaz.
 \newblock Webs and exponentially large mu-coefficients.
+\newblock 2026.
 \newblock \href{https://arxiv.org/abs/2610.34982}{\path{arXiv:2610.34982}} (2026).
 
 \bibitem[GL99]{GL99}
@@ -3254,6 +3745,13 @@ D. Kazhdan and G. Lusztig.
 \newblock \textit{Invent. Math.}, 53(2):165--184, 1979.
 \newblock \href{https://doi.org/10.1007/BF01390031}{\path{doi:10.1007/BF01390031}}.
 
+\bibitem[Kho00]{Kho00}
+M. Khovanov.
+\newblock A categorification of the Jones polynomial.
+\newblock \textit{Duke Math. J.}, 101(3):359--426, 2000.
+\newblock \href{https://arxiv.org/abs/math/9908171}{\path{arXiv:math/9908171}},
+\href{https://doi.org/10.1215/S0012-7094-00-10131-7}{\path{doi:10.1215/S0012-7094-00-10131-7}}.
+
 \bibitem[Kho04]{Kho04}
 M. Khovanov.
 \newblock $\mathfrak{sl}(3)$ link homology.
@@ -3293,8 +3791,8 @@ V. Lakshmibai and P. Magyar.
 \bibitem[L+15]{LQR15}
 A. D. Lauda, H. Queffelec and D. E. V. Rose.
 \newblock Khovanov homology is a skew Howe $2$-representation of categorified quantum $\mathfrak{sl}_m$.
-\newblock \textit{Algebr. Geom. Topol.}, 15:2517--2608, 2015.
-\newblock \href{https://arxiv.org/abs/1212.6076}{\path{arXiv:1212.6076}}, \href{https://doi.org/10.2140/agt.2015.15.2517}{\path{doi:10.2140/agt.2015.15.2517}}.
+\newblock \textit{Algebr. Geom. Topol.}, 15:2515--2606, 2015.
+\newblock \href{https://arxiv.org/abs/1212.6076}{\path{arXiv:1212.6076}}, \href{https://doi.org/10.2140/agt.2015.15.2515}{\path{doi:10.2140/agt.2015.15.2515}}.
 
 \bibitem[LL20]{LL20}
 C. Lecouvey and C. Lenart.
@@ -3329,11 +3827,38 @@ M. Mackaay, W. Pan and D. Tubbenhauer.
 \newblock \href{https://doi.org/10.1007/s00209-013-1262-6}{\path{doi:10.1007/s00209-013-1262-6}}.
 \newblock The numbering used here is that of \href{https://arxiv.org/abs/1206.2118}{\path{arXiv:1206.2118}}.
 
+\bibitem[MV10]{MV10}
+M. Mackaay and P. Vaz.
+\newblock The diagrammatic Soergel category and
+$\mathfrak{sl}(N)$-foams, for $N\geq 4$.
+\newblock \textit{Int. J. Math. Math. Sci.}, 2010,
+Article ID 468968, 20 pp.
+\newblock \href{https://arxiv.org/abs/0911.2485}{\path{arXiv:0911.2485}},
+\href{https://doi.org/10.1155/2010/468968}{\path{doi:10.1155/2010/468968}}.
+
 \bibitem[MV07]{MV07}
 M. Mackaay and P. Vaz.
 \newblock The universal $\mathfrak{sl}_3$-link homology.
 \newblock \textit{Algebr. Geom. Topol.}, 7:1135--1169, 2007.
 \newblock \href{https://arxiv.org/abs/math/0603307}{\path{arXiv:math/0603307}}, \href{https://doi.org/10.2140/agt.2007.7.1135}{\path{doi:10.2140/agt.2007.7.1135}}.
+
+\bibitem[Mat26]{Mat26}
+A. Mathas.
+\newblock Research report: Character Theory and Categorification.
+\newblock Unpublished workshop report, Mathematisches Forschungsinstitut
+Oberwolfach, 25--30 October 2026.
+
+\bibitem[Matxx]{Matxx}
+A. Mathas.
+\newblock On the many counterexamples to the James conjecture.
+\newblock In preparation.
+
+\bibitem[MN08]{MN08}
+K. Morrison and A. Nieh.
+\newblock On Khovanov's cobordism theory for $\mathfrak{su}_3$ knot homology.
+\newblock \textit{J. Knot Theory Ramifications}, 17(9):1121--1173, 2008.
+\newblock \href{https://arxiv.org/abs/math/0612754}{\path{arXiv:math/0612754}},
+\href{https://doi.org/10.1142/S0218216508006555}{\path{doi:10.1142/S0218216508006555}}.
 
 \bibitem[NR03]{NR03}
 K. Nelsen and A. Ram.
@@ -3367,11 +3892,31 @@ H. M. Russell.
 \newblock \textit{J. Algebraic Combin.}, 38:851--862, 2013.
 \newblock \href{https://arxiv.org/abs/1204.1037}{\path{arXiv:1204.1037}}, \href{https://doi.org/10.1007/s10801-013-0428-y}{\path{doi:10.1007/s10801-013-0428-y}}.
 
+\bibitem[SS16]{SS16}
+L. L. Scott and T. Sprowl.
+\newblock Computing individual Kazhdan--Lusztig basis elements.
+\newblock \textit{J. Symbolic Comput.}, 73:244--249, 2016.
+\newblock \href{https://arxiv.org/abs/1309.7265}{\path{arXiv:1309.7265}},
+\href{https://doi.org/10.1016/j.jsc.2015.05.003}{\path{doi:10.1016/j.jsc.2015.05.003}}.
+
 \bibitem[SX10]{SX10}
 L. L. Scott and N. Xi.
 \newblock Some non-trivial Kazhdan--Lusztig coefficients of an affine Weyl group of type $\widetilde A_n$.
 \newblock \textit{Sci. China Math.}, 53:1919--1930, 2010.
 \newblock \href{https://arxiv.org/abs/0909.3394}{\path{arXiv:0909.3394}}, \href{https://doi.org/10.1007/s11425-010-4041-4}{\path{doi:10.1007/s11425-010-4041-4}}.
+
+\bibitem[Spe26]{Spe26}
+L. Speyer.
+\newblock The minimal counterexample to James's conjecture.
+\newblock 2026.
+\newblock \href{https://arxiv.org/abs/2601.08218}{\path{arXiv:2601.08218}}.
+
+\bibitem[Str05]{Str05}
+C. Stroppel.
+\newblock Categorification of the Temperley--Lieb category, tangles,
+and cobordisms via projective functors.
+\newblock \textit{Duke Math. J.}, 126(3):547--596, 2005.
+\newblock \href{https://doi.org/10.1215/S0012-7094-04-12634-X}{\path{doi:10.1215/S0012-7094-04-12634-X}}.
 
 \bibitem[VW13]{VW13}
 K. Vilonen and G. Williamson.
@@ -3389,7 +3934,7 @@ D.~Tubbenhauer.
 
 \bibitem[Tub14]{TubbenhauerCrystal}
 D.~Tubbenhauer.
-\newblock {$\mathfrak{sl}_3$}-Web bases, intermediate crystal bases and categorification.
+\newblock {$\mathfrak{sl}_3$}-web bases, intermediate crystal bases and categorification.
 \newblock {\em J. Algebraic Combin.}, 40(4):1001--1076, 2014.
 \newblock \url{https://arxiv.org/abs/1310.2779}, \href
 {https://doi.org/10.1007/s10801-014-0518-5}

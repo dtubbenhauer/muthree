@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: Please cite the paper for the mathematical results and this repository for the software.
+type: software
+title: Code for Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients
+repository-code: https://github.com/dtubbenhauer/muthree
+url: https://github.com/dtubbenhauer/muthree
+authors:
+- family-names: Goertzen
+  given-names: Tom
+  orcid: https://orcid.org/0009-0003-3399-3416
+- family-names: Lacabanne
+  given-names: Abel
+  orcid: https://orcid.org/0000-0001-8691-3270
+- family-names: Tubbenhauer
+  given-names: Daniel
+  orcid: https://orcid.org/0000-0001-7265-5047
+- family-names: Vaz
+  given-names: Pedro
+  orcid: https://orcid.org/0000-0001-9422-4707
+license: Unlicense
+preferred-citation:
+  type: unpublished
+  authors:
+  - family-names: Goertzen
+    given-names: Tom
+    orcid: https://orcid.org/0009-0003-3399-3416
+  - family-names: Lacabanne
+    given-names: Abel
+    orcid: https://orcid.org/0000-0001-8691-3270
+  - family-names: Tubbenhauer
+    given-names: Daniel
+    orcid: https://orcid.org/0000-0001-7265-5047
+  - family-names: Vaz
+    given-names: Pedro
+    orcid: https://orcid.org/0000-0001-9422-4707
+  title: Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients
+  year: 2026
+  url: https://github.com/dtubbenhauer/muthree/blob/main/Hexagonal_webs.pdf

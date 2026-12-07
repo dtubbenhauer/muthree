@@ -19,13 +19,13 @@
 \node at (1,-.95) {\scriptsize round trip $\ \pm(x-y)$};
 \end{scope}
 \begin{scope}[xshift=4.65cm]
-\draw[pigmentC] (-1.1,-.17)--(-.62,-.17) node[midway,below] {\scriptsize $z$};
-\draw[pigmentC] (.62,-.17)--(1.1,-.17) node[midway,below] {\scriptsize $z$};
-\draw[pigmentA] (-.62,-.17) .. controls(-.32,.54) and (.32,.54) .. (.62,-.17)
- node[pos=.5,above] {\scriptsize $x$};
-\draw[pigmentB] (-.62,-.17) .. controls(-.32,-.51) and (.32,-.51) .. (.62,-.17)
- node[pos=.5,below] {\scriptsize $y$};
-\fill[pigmentC] (-.62,-.17) circle[radius=.75pt] (.62,-.17) circle[radius=.75pt];
+\draw[pigmentC] (-1.1,0)--(-.62,0) node[midway,below] {\scriptsize $z$};
+\draw[pigmentC] (.62,0)--(1.1,0) node[midway,below] {\scriptsize $z$};
+\draw[pigmentA] (-.62,0) .. controls (-.32,.52) and (.32,.52) .. (.62,0)
+  node[pos=.5,above] {\scriptsize $x$};
+\draw[pigmentB] (-.62,0) .. controls (-.32,-.52) and (.32,-.52) .. (.62,0)
+  node[pos=.5,below] {\scriptsize $y$};
+\fill[pigmentC] (-.62,0) circle[radius=.75pt] (.62,0) circle[radius=.75pt];
 \node at (0,-.95) {\scriptsize the gray pair};
 \end{scope}
 \begin{scope}[xshift=7.45cm]

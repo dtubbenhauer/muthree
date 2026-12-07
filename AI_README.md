@@ -1,35 +1,23 @@
-# Reading guide
+# Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients
 
-This repository accompanies **Hexagonal webs, Schubert torsion and
-Kazhdan–Lusztig coefficients** by Tom Goertzen, Abel Lacabanne,
-Daniel Tubbenhauer and Pedro Vaz.
+Tom Goertzen, Abel Lacabanne, Daniel Tubbenhauer and Pedro Vaz
 
-[Complete paper in Markdown](ai/paper.md) · [Theorem index](ai/theorem-index.md) ·
-[Diagram descriptions](ai/diagrams.md) · [PDF](Hexagonal_webs.pdf) · [LaTeX](main.tex)
+[Complete paper in Markdown](ai/paper.md) · [Raw text on main](https://raw.githubusercontent.com/dtubbenhauer/muthree/main/ai/paper.md) · [Read by section](ai/sections/README.md) · [PDF](Hexagonal_webs.pdf) · [LaTeX](main.tex)
 
-## Follow the construction
+Start with the seven-hexagon flower. Its red ring can be oriented in two ways, giving a scalar of absolute value two. Arranging flowers in a binary web realizes every integer $n\ge2$ as the full integral pairing of two foams, using $O(\log n)$ faces and legs. A common boundary cut gives two $4321$-avoiding permutations whose indicated $p$-canonical coefficient is one exactly at the prime divisors of $n$. Disk, strip and annular arrangements give three further coefficient bounds. [Introduction](ai/sections/section-1.md) · [Proof map](ai/proof_map.md)
 
-| Question | Where to read |
+## Where to look
+
+| Question | Start here |
 | --- | --- |
-| Why does one flower give two? | Section 2 gives the two orientations and computes the integral pairing. |
-| How does the construction make an arbitrary integer? | Section 3 passes from chains to the operations $h\mapsto 2h$ and $h\mapsto h+1$ in Section 3G. |
-| How do the webs give Schubert labels? | Section 4 reads the two permutations from a cut and follows the pairing to local intersection forms. |
-| Where do the canonical-basis bounds come from? | Sections 5 and 6 use honeycomb projectors and a strip with a repeatable middle block. |
-| How do the annular webs give cohomology bounds? | Section 7 reads affine permutations from winding, counts tableaux, and applies the resulting coefficient bounds to group cohomology. |
-| Where are the finite calculations? | Section 8 and the appendices explain the tables and checks. [Computations](code/README.md) gives runnable commands. |
+| What are the precise theorem statements, quantifiers and proof locations? | [All six theorems and 34 lemmas](ai/theorem-index.md) |
+| How do I translate a picture into integers, shapes, or permutations? | [Diagram descriptions and sources](ai/diagrams.md) · [Worked example detecting 2 and 3](ai/paper.md#ex:intro-six) |
+| Where do the integral pairing and the Bott–Samelson form enter? | [Generator argument](ai/paper.md#lem:pigments) · [Integral scalar comparison](ai/paper.md#proof-prop:local-primary-form) · [Every reduced word](ai/paper.md#cor:integral-local-intersection) |
+| How do the disk and strip results differ? | [Disk and dual canonical multiplicities](ai/sections/section-5.md) · [Strip and ordinary finite KL coefficients](ai/sections/section-6.md) |
+| Which degree is fixed in the cohomology bound? | [Affine coefficient estimates](ai/paper.md#thm:affine) · [Group cohomology and the order of choices](ai/paper.md#cor:affine) |
+| What can I run? | [Example scripts](code/README.md) · [Verification guide](ai/verification.md) · [Formal hypotheses](code/Lean/ASSUMPTIONS.md) |
+| Where are the machine-readable labels and source identities? | [Statement, figure and bibliography index with SHA-256 hashes](ai/index.json) |
 
-## Notation to keep in view
+[Notation and conventions](ai/notation.md) · [Proof map](ai/proof_map.md) · [Verification and assumptions](ai/verification.md)
 
-- $W$ is the web and $R$ its matching. The degree-zero foams $p$ and $i$
-  give the composite $pi$ on $R$.
-- $x$ is the permutation read from $R$, and $w$ is the one read from $W$.
-  The boundary cut enters the definition of both.
-- $[\underline H_x]\,{}^p\underline H_w$ extracts an ordinary basis
-  coefficient from a $p$-canonical basis element.
-- In Section 7, $N=2m+1$, $C_m$ is the permutation read from the annular
-  web, and the coefficients of $h_C(v)$ encode ordinary affine KL coefficients.
-
-The integer in the integral local form, the prime divisors detected by
-ordinary integral intersection cohomology, and the reduction multiplicities
-for a fixed Schubert variety are three different statements. The
-[theorem index](ai/theorem-index.md) gives the corresponding precise claims.
+The [finite mu companion](https://github.com/dtubbenhauer/mu) and [annular mu companion](https://github.com/dtubbenhauer/mutwo) develop the preceding constructions. The present manuscript’s references are [indexed by bibliography key](ai/sections/references.md).

@@ -1,0 +1,19 @@
+# Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients
+
+> Companion to the paper by Tom Goertzen, Abel Lacabanne, Daniel Tubbenhauer and Pedro Vaz.
+
+## Read the paper
+
+- [Reading guide](https://github.com/dtubbenhauer/muthree/blob/main/AI_README.md)
+- [Full text in Markdown](https://raw.githubusercontent.com/dtubbenhauer/muthree/main/ai/paper.md)
+- [Theorem index](https://github.com/dtubbenhauer/muthree/blob/main/ai/theorem-index.md)
+- [Diagram descriptions](https://github.com/dtubbenhauer/muthree/blob/main/ai/diagrams.md)
+- [Matching LaTeX source](https://github.com/dtubbenhauer/muthree/blob/main/main.tex)
+- [Paper with the original figures](https://github.com/dtubbenhauer/muthree/blob/main/Hexagonal_webs.pdf)
+
+## Verify the results
+
+- [Lean replay](https://github.com/dtubbenhauer/muthree/blob/main/code/Lean/README.md)
+- [Statement-to-declaration index](https://github.com/dtubbenhauer/muthree/blob/main/code/Lean/FIDELITY.tsv)
+- [Mathematical assumptions](https://github.com/dtubbenhauer/muthree/blob/main/code/Lean/ASSUMPTIONS.md)
+- [Finite computations and exact tables](https://github.com/dtubbenhauer/muthree/blob/main/code/README.md)

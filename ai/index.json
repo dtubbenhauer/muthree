@@ -1,0 +1,1173 @@
+{
+  "manuscript": {
+    "tex": {
+      "path": "main.tex",
+      "sha256": "fbe32161f5314731ba9c7756e5ca2e6f1bede201a526f9fc599d412c1116501d"
+    },
+    "pdf": {
+      "path": "Hexagonal_webs.pdf",
+      "sha256": "eded29dfcebc3e33ba4ef527652ee72aab086ec677154c5bb97edd6a971de764"
+    }
+  },
+  "counts": {
+    "theorems": 6,
+    "lemmas": 34,
+    "formalized_theorems": 6,
+    "formalized_lemmas": 33,
+    "numbered_figures": 41,
+    "bibliography_entries": 63
+  },
+  "proofs": [
+    {
+      "number": "1B.1",
+      "type": "theorem",
+      "label": "thm:integer-pairings",
+      "pdf_page": 3,
+      "statement": "ai/paper.md#thm:integer-pairings",
+      "proof": "ai/paper.md#proof-thm:integer-pairings",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.UniversalBinary.integer_pairings"
+      ]
+    },
+    {
+      "number": "1C.1",
+      "type": "theorem",
+      "label": "thm:flags",
+      "pdf_page": 3,
+      "statement": "ai/paper.md#thm:flags",
+      "proof": "ai/paper.md#proof-thm:flags",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.ManuscriptFlags.flags",
+        "MuThree.Application.FlagDrawingInterpretation.upper_table"
+      ]
+    },
+    {
+      "number": "1D.1",
+      "type": "theorem",
+      "label": "cor:james",
+      "pdf_page": 5,
+      "statement": "ai/paper.md#cor:james",
+      "proof": "ai/paper.md#proof-cor:james",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.ManuscriptFlags.james",
+        "MuThree.Application.ManuscriptFlags.large_prime"
+      ]
+    },
+    {
+      "number": "1E.1",
+      "type": "theorem",
+      "label": "thm:honeycomb",
+      "pdf_page": 6,
+      "statement": "ai/paper.md#thm:honeycomb",
+      "proof": "ai/paper.md#proof-thm:honeycomb",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.HoneycombVerified.honeycomb",
+        "MuThree.Application.HoneycombVerified.Integral.inclusion_injective",
+        "MuThree.Application.HoneycombVerified.degree_zero",
+        "MuThree.Application.ReducedHoneycomb.fixed_card",
+        "MuThree.Application.HoneycombVerified.single_disk"
+      ]
+    },
+    {
+      "number": "1E.2",
+      "type": "theorem",
+      "label": "thm:strip",
+      "pdf_page": 6,
+      "statement": "ai/paper.md#thm:strip",
+      "proof": "ai/paper.md#proof-thm:strip",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Strip.ordinary_mu_pair"
+      ]
+    },
+    {
+      "number": "1E.3",
+      "type": "theorem",
+      "label": "thm:affine",
+      "pdf_page": 7,
+      "statement": "ai/paper.md#thm:affine",
+      "proof": "ai/paper.md#proof-thm:affine",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Affine.Windows.first_exponential_bound",
+        "MuThree.Affine.Mean.third_exponential_bound",
+        "MuThree.Application.real_second_bound",
+        "MuThree.Application.AffineOptimality.longest_sum",
+        "MuThree.Application.AffineOptimality.longest_witness"
+      ]
+    },
+    {
+      "number": "2A.1",
+      "type": "lemma",
+      "label": "thm:flower-pairing",
+      "pdf_page": 8,
+      "statement": "ai/paper.md#thm:flower-pairing",
+      "proof": "ai/paper.md#proof-thm:flower-pairing",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.SmallWebs.ring_and_theta",
+        "MuThree.Application.Flower.cokernel",
+        "MuThree.Application.Flower.residue_fields",
+        "MuThree.Application.Flower.flower_shifted_rank",
+        "MuThree.Application.Flower.field_objects",
+        "MuThree.Application.Flower.no_shifted_object"
+      ]
+    },
+    {
+      "number": "2B.1",
+      "type": "lemma",
+      "label": "lem:mixed-hom",
+      "pdf_page": 9,
+      "statement": "ai/paper.md#lem:mixed-hom",
+      "proof": "ai/paper.md#proof-lem:mixed-hom",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.BoundaryFoams.mixed_basis",
+        "MuThree.BoundaryFoams.degree_zero_and_below"
+      ]
+    },
+    {
+      "number": "2C.3",
+      "type": "lemma",
+      "label": "prop:red-count",
+      "pdf_page": 10,
+      "statement": "ai/paper.md#prop:red-count",
+      "proof": "ai/paper.md#proof-prop:red-count",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.RedGrading.paired_red_count"
+      ]
+    },
+    {
+      "number": "3B.3",
+      "type": "lemma",
+      "label": "prop:scalars",
+      "pdf_page": 12,
+      "statement": "ai/paper.md#prop:scalars",
+      "proof": "ai/paper.md#proof-prop:scalars",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.RedGrading.minimal_scalar_bound",
+        "MuThree.Application.UniversalBinary.integer_pairings"
+      ]
+    },
+    {
+      "number": "3C.1",
+      "type": "lemma",
+      "label": "lem:chain-closure",
+      "pdf_page": 13,
+      "statement": "ai/paper.md#lem:chain-closure",
+      "proof": "ai/paper.md#proof-lem:chain-closure",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.OrdinaryMixed.physical_cut",
+        "MuThree.OrdinaryMixed.physical_polynomial",
+        "MuThree.OrdinaryMixed.physical_top"
+      ]
+    },
+    {
+      "number": "3D.1",
+      "type": "lemma",
+      "label": "lem:pigments",
+      "pdf_page": 13,
+      "statement": "ai/paper.md#lem:pigments",
+      "proof": "ai/paper.md#proof-lem:pigments",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.FoamTrace.unit_coefficient",
+        "MuThree.FoamTrace.round_trip",
+        "MuThree.Application.RedGenerators.generators"
+      ]
+    },
+    {
+      "number": "3E.1",
+      "type": "lemma",
+      "label": "thm:chain-order",
+      "pdf_page": 14,
+      "statement": "ai/paper.md#thm:chain-order",
+      "proof": "ai/paper.md#proof-thm:chain-order",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.OrdinaryFoamOrder.full_pairing",
+        "MuThree.Application.OrdinaryFoamOrder.order",
+        "MuThree.Application.OrdinaryFoamOrder.field_objects"
+      ]
+    },
+    {
+      "number": "3F.1",
+      "type": "lemma",
+      "label": "thm:prime",
+      "pdf_page": 15,
+      "statement": "ai/paper.md#thm:prime",
+      "proof": "ai/paper.md#proof-thm:prime",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.OrdinaryRealization.all_entries",
+        "MuThree.Application.OrdinaryRealization.size_from_digits",
+        "MuThree.Application.PrimeChainDensity.density_one"
+      ]
+    },
+    {
+      "number": "3F.3",
+      "type": "lemma",
+      "label": "cor:log-prime",
+      "pdf_page": 16,
+      "statement": "ai/paper.md#cor:log-prime",
+      "proof": "ai/paper.md#proof-cor:log-prime",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.OrdinaryRealization.prescribed_valuations"
+      ]
+    },
+    {
+      "number": "3F.4",
+      "type": "lemma",
+      "label": "prop:size",
+      "pdf_page": 16,
+      "statement": "ai/paper.md#prop:size",
+      "proof": "ai/paper.md#proof-prop:size",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Ladder.Axial.degree_count",
+        "MuThree.Ladder.maximum_bound",
+        "MuThree.Ladder.maximum_attained",
+        "MuThree.OrdinaryPlanar.resolved_prime_bound"
+      ]
+    },
+    {
+      "number": "3G.2",
+      "type": "lemma",
+      "label": "lem:polygon-closure",
+      "pdf_page": 17,
+      "statement": "ai/paper.md#lem:polygon-closure",
+      "proof": "ai/paper.md#proof-lem:polygon-closure",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.Polygon.full_polygon"
+      ]
+    },
+    {
+      "number": "3G.3",
+      "type": "lemma",
+      "label": "cor:binary-order",
+      "pdf_page": 18,
+      "statement": "ai/paper.md#cor:binary-order",
+      "proof": "ai/paper.md#proof-cor:binary-order",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.PhysicalFoamOrder.flower",
+        "MuThree.Application.PhysicalFoamOrder.theta",
+        "MuThree.Application.PhysicalFoamOrder.binary",
+        "MuThree.Application.FoamOrderClassification.residue"
+      ]
+    },
+    {
+      "number": "4B.1",
+      "type": "lemma",
+      "label": "lem:rectangle-two-rsk",
+      "pdf_page": 19,
+      "statement": "ai/paper.md#lem:rectangle-two-rsk",
+      "proof": "ai/paper.md#proof-lem:rectangle-two-rsk",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.FlagOrbitConstruction.orbit",
+        "MuThree.Application.FlagOrbitConstruction.unique",
+        "MuThree.Application.FlagKwon.arrays"
+      ]
+    },
+    {
+      "number": "4C.1",
+      "type": "lemma",
+      "label": "lem:integral",
+      "pdf_page": 20,
+      "statement": "ai/paper.md#lem:integral",
+      "proof": "ai/paper.md#proof-lem:integral",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.SignedWebEquivalence.signed_equivalence",
+        "MuThree.Application.SignedWebEquivalence.scalar_square",
+        "MuThree.Application.SignedWebEquivalence.split_after_base_change"
+      ]
+    },
+    {
+      "number": "4C.2",
+      "type": "lemma",
+      "label": "lem:dynkin",
+      "pdf_page": 20,
+      "statement": "ai/paper.md#lem:dynkin",
+      "proof": "ai/paper.md#proof-lem:dynkin",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.Labels.rectangular_orbits"
+      ]
+    },
+    {
+      "number": "4D.1",
+      "type": "lemma",
+      "label": "prop:fixed-parabolic-correction",
+      "pdf_page": 21,
+      "statement": "ai/paper.md#prop:fixed-parabolic-correction",
+      "proof": "ai/paper.md#proof-prop:fixed-parabolic-correction",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.FlagHomogeneousLift.arbitrary",
+        "MuThree.Application.FlagHomogeneousLift.whole_generic",
+        "MuThree.Application.FlagHomogeneousLift.select",
+        "MuThree.Application.FlagMatchingScalars.ring",
+        "MuThree.Application.FlagMatchingTable.signed"
+      ]
+    },
+    {
+      "number": "4D.2",
+      "type": "lemma",
+      "label": "cor:chain-flag-coefficient",
+      "pdf_page": 21,
+      "statement": "ai/paper.md#cor:chain-flag-coefficient",
+      "proof": "ai/paper.md#proof-cor:chain-flag-coefficient",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.FlagEveryCut.flower_at_cut",
+        "MuThree.Application.FlagEveryCut.theta_at_cut",
+        "MuThree.Application.FlagEveryCut.ordinary_at_cut",
+        "MuThree.Application.FlagEveryCut.binary_at_cut",
+        "MuThree.Application.FlagEveryCut.word_census",
+        "MuThree.Application.FlagEveryCut.pocket_count",
+        "MuThree.Application.OrdinaryDiskDual.from_leg",
+        "MuThree.Application.FlagEveryCut.genericCut",
+        "MuThree.Application.FlagEveryCut.BaseChange.stable"
+      ]
+    },
+    {
+      "number": "4F.1",
+      "type": "lemma",
+      "label": "prop:local-primary-form",
+      "pdf_page": 23,
+      "statement": "ai/paper.md#prop:local-primary-form",
+      "proof": "ai/paper.md#proof-prop:local-primary-form",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.FlagGeneralMatrix.from_lattice",
+        "MuThree.Application.FlagUniformLocal.form",
+        "MuThree.Application.FlagUniformLocal.prime_power",
+        "MuThree.Application.FlagPrimitiveLift.Model.labelsOfUnshiftedCharacter",
+        "MuThree.Application.FlagIntegralGeometry.unique_smith"
+      ]
+    },
+    {
+      "number": "4F.2",
+      "type": "lemma",
+      "label": "cor:integral-local-intersection",
+      "pdf_page": 24,
+      "statement": "ai/paper.md#cor:integral-local-intersection",
+      "proof": "ai/paper.md#proof-cor:integral-local-intersection",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.FlagUniformLocal.all_words",
+        "MuThree.Application.FlagReducedWords.unique_top"
+      ]
+    },
+    {
+      "number": "4G.1",
+      "type": "lemma",
+      "label": "thm:layered",
+      "pdf_page": 25,
+      "statement": "ai/paper.md#thm:layered",
+      "proof": "ai/paper.md#proof-thm:layered",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.ManuscriptFlags.common"
+      ]
+    },
+    {
+      "number": "4G.2",
+      "type": "lemma",
+      "label": "cor:many-constituents",
+      "pdf_page": 25,
+      "statement": "ai/paper.md#cor:many-constituents",
+      "proof": "ai/paper.md#proof-cor:many-constituents",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.ManuscriptFlags.components"
+      ]
+    },
+    {
+      "number": "4I.1",
+      "type": "lemma",
+      "label": "L:Optimal",
+      "pdf_page": 28,
+      "statement": "ai/paper.md#L:Optimal",
+      "proof": "ai/paper.md#proof-L:Optimal",
+      "formal_scope": "proof-sketch-only",
+      "lean_declarations": []
+    },
+    {
+      "number": "5A.1",
+      "type": "lemma",
+      "label": "lem:packing-projectors",
+      "pdf_page": 29,
+      "statement": "ai/paper.md#lem:packing-projectors",
+      "proof": "ai/paper.md#proof-lem:packing-projectors",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.HoneycombVerified.every_ordinary_sector",
+        "MuThree.Application.HoneycombVerified.fixed_mask_rank",
+        "MuThree.Application.HoneycombVerified.single_disk",
+        "MuThree.Application.ReducedHoneycomb.six_arcs",
+        "MuThree.Application.ColorGluing.Charts.restrict_mul",
+        "MuThree.Application.PlanarFlower.fullMaps",
+        "MuThree.Application.PlanarFlower.insertion"
+      ]
+    },
+    {
+      "number": "5B.1",
+      "type": "lemma",
+      "label": "cor:optimal-web",
+      "pdf_page": 30,
+      "statement": "ai/paper.md#cor:optimal-web",
+      "proof": "ai/paper.md#proof-cor:optimal-web",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.HoneycombVerified.sharp",
+        "MuThree.Application.HoneycombVerified.all_odd_sectors",
+        "MuThree.Application.HoneycombDescent.residue_coordinates"
+      ]
+    },
+    {
+      "number": "6C.1",
+      "type": "lemma",
+      "label": "prop:strip-sum",
+      "pdf_page": 33,
+      "statement": "ai/paper.md#prop:strip-sum",
+      "proof": "ai/paper.md#proof-prop:strip-sum",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Strip.Variation.ordinary_mu",
+        "MuThree.Strip.Variation.phi_recurrence",
+        "MuThree.Strip.Variation.ordinary_mu_mass",
+        "MuThree.Strip.Examples.incomparable",
+        "MuThree.Strip.Examples.cubic"
+      ]
+    },
+    {
+      "number": "6D.1",
+      "type": "lemma",
+      "label": "prop:square-mass",
+      "pdf_page": 33,
+      "statement": "ai/paper.md#prop:square-mass",
+      "proof": "ai/paper.md#proof-prop:square-mass",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.StripMass.SingleKL.sixty_six",
+        "MuThree.StripMass.AllTopKL.ordinary_distribution",
+        "MuThree.Strip.Examples.pigments",
+        "MuThree.Strip.Examples.vectors"
+      ]
+    },
+    {
+      "number": "7A.1",
+      "type": "lemma",
+      "label": "cor:affine",
+      "pdf_page": 35,
+      "statement": "ai/paper.md#cor:affine",
+      "proof": "ai/paper.md#proof-cor:affine",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Annular.physical_column",
+        "MuThree.Application.real_cohomology_bounds",
+        "MuThree.Application.AnnularLength.cubic_gap"
+      ]
+    },
+    {
+      "number": "7B.1",
+      "type": "lemma",
+      "label": "lem:affine-averaging",
+      "pdf_page": 35,
+      "statement": "ai/paper.md#lem:affine-averaging",
+      "proof": "ai/paper.md#proof-lem:affine-averaging",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Affine.Windows.spherical_to_ordinary"
+      ]
+    },
+    {
+      "number": "7C.1",
+      "type": "lemma",
+      "label": null,
+      "pdf_page": 36,
+      "statement": "ai/paper.md#statement-7C.1",
+      "proof": "ai/paper.md#proof-statement-7C.1",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Affine.PairedChoices.charge_product",
+        "MuThree.Affine.PairedChoices.exact_top_lower"
+      ]
+    },
+    {
+      "number": "7C.4",
+      "type": "lemma",
+      "label": "prop:charge-walks",
+      "pdf_page": 36,
+      "statement": "ai/paper.md#prop:charge-walks",
+      "proof": "ai/paper.md#proof-prop:charge-walks",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Application.real_second_bound",
+        "MuThree.Application.PathSpectrum.fixed_height"
+      ]
+    },
+    {
+      "number": "7D.1",
+      "type": "lemma",
+      "label": "prop:first-charges",
+      "pdf_page": 37,
+      "statement": "ai/paper.md#prop:first-charges",
+      "proof": "ai/paper.md#proof-prop:first-charges",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Affine.Band.first_spherical_charges",
+        "MuThree.Application.BandRate.narrow_windows",
+        "MuThree.Application.BandRate.narrow_asymptotic",
+        "MuThree.Application.BandRate.spherical_asymptotic",
+        "MuThree.Application.BandRate.positive_spherical_rate",
+        "MuThree.Application.BandPartitions.log_cumulative_sqrt",
+        "MuThree.Application.BandPartitions.log_cumulative_isBigO"
+      ]
+    },
+    {
+      "number": "7E.1",
+      "type": "lemma",
+      "label": "prop:mean-charge",
+      "pdf_page": 38,
+      "statement": "ai/paper.md#prop:mean-charge",
+      "proof": "ai/paper.md#proof-prop:mean-charge",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.Affine.Kostant.charge_profile",
+        "MuThree.Affine.Mean.charge_mean_order",
+        "MuThree.Affine.Mean.third_exponential_bound"
+      ]
+    },
+    {
+      "number": "CA.1",
+      "type": "lemma",
+      "label": "lem:ordinary-chain-double",
+      "pdf_page": 41,
+      "statement": "ai/paper.md#lem:ordinary-chain-double",
+      "proof": "ai/paper.md#proof-lem:ordinary-chain-double",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.StripAxial.physical_cut",
+        "MuThree.StripAxial.ordinary_chain_double"
+      ]
+    },
+    {
+      "number": "CD.1",
+      "type": "lemma",
+      "label": "lem:binary-top-degree",
+      "pdf_page": 44,
+      "statement": "ai/paper.md#lem:binary-top-degree",
+      "proof": "ai/paper.md#proof-lem:binary-top-degree",
+      "formal_scope": "relative",
+      "lean_declarations": [
+        "MuThree.BinaryGeometry.DoubleCut.physical_cut",
+        "MuThree.BinaryGeometry.DoubleDegree.physical_top",
+        "MuThree.SmallWebs.Doubles.flower_and_theta"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "label": "fig:flower",
+      "pdf_page": 1,
+      "sources": [
+        "figures/flower-opening.tex",
+        "figures/flower-orientations.tex"
+      ]
+    },
+    {
+      "number": 2,
+      "label": "fig:opening-shape",
+      "pdf_page": 2,
+      "sources": [
+        "figures/opening-daffodil.png"
+      ]
+    },
+    {
+      "number": 3,
+      "label": "fig:first-counts",
+      "pdf_page": 3,
+      "sources": [
+        "figures/first-red-graphs.tex"
+      ]
+    },
+    {
+      "number": 4,
+      "label": "fig:intro-six",
+      "pdf_page": 4,
+      "sources": [
+        "figures/glimpse-six.tex",
+        "figures/glimpse-six-flags.tex"
+      ]
+    },
+    {
+      "number": 5,
+      "label": "fig:glimpse-flags",
+      "pdf_page": 5,
+      "sources": [
+        "figures/glimpse-flags.tex"
+      ]
+    },
+    {
+      "number": 6,
+      "label": "fig:intro-families",
+      "pdf_page": 6,
+      "sources": [
+        "figures/glimpse-disk-panel.tex",
+        "figures/glimpse-strip-panel.tex",
+        "figures/glimpse-annulus.tex"
+      ]
+    },
+    {
+      "number": 7,
+      "label": "fig:background-web",
+      "pdf_page": 8,
+      "sources": [
+        "figures/background-web.tex"
+      ]
+    },
+    {
+      "number": 8,
+      "label": "fig:background-foam",
+      "pdf_page": 9,
+      "sources": [
+        "figures/background-foam.tex"
+      ]
+    },
+    {
+      "number": 9,
+      "label": "fig:background-zip",
+      "pdf_page": 9,
+      "sources": [
+        "figures/background-zip.tex"
+      ]
+    },
+    {
+      "number": 10,
+      "label": "fig:matching-closures",
+      "pdf_page": 9,
+      "sources": [
+        "figures/matching-closures.tex"
+      ]
+    },
+    {
+      "number": 11,
+      "label": "fig:red-selection",
+      "pdf_page": 10,
+      "sources": [
+        "figures/red-face-selection.tex"
+      ]
+    },
+    {
+      "number": 12,
+      "label": "fig:background-reduction",
+      "pdf_page": 10,
+      "sources": [
+        "figures/background-reduction.tex"
+      ]
+    },
+    {
+      "number": 13,
+      "label": "fig:red-fit",
+      "pdf_page": 10,
+      "sources": [
+        "figures/red-orientation-test.tex"
+      ]
+    },
+    {
+      "number": 14,
+      "label": "fig:flower-prism",
+      "pdf_page": 11,
+      "sources": [
+        "figures/flower-prism.tex"
+      ]
+    },
+    {
+      "number": 15,
+      "label": "fig:theta",
+      "pdf_page": 11,
+      "sources": [
+        "figures/two-flower-theta.pdf",
+        "figures/red-theta-count.tex"
+      ]
+    },
+    {
+      "number": 16,
+      "label": "fig:chain",
+      "pdf_page": 12,
+      "sources": [
+        "figures/flower_chain.pdf"
+      ]
+    },
+    {
+      "number": 17,
+      "label": "fig:prism",
+      "pdf_page": 13,
+      "sources": [
+        "figures/prism-join.pdf"
+      ]
+    },
+    {
+      "number": 18,
+      "label": "fig:colored-three",
+      "pdf_page": 14,
+      "sources": [
+        "figures/three-flower-pigments.tex"
+      ]
+    },
+    {
+      "number": 19,
+      "label": "fig:local-colors",
+      "pdf_page": 14,
+      "sources": [
+        "figures/local-pigments.tex"
+      ]
+    },
+    {
+      "number": 20,
+      "label": "fig:fork-arc",
+      "pdf_page": 15,
+      "sources": [
+        "figures/fork-on-an-arc.tex"
+      ]
+    },
+    {
+      "number": 21,
+      "label": "fig:rail-choices",
+      "pdf_page": 16,
+      "sources": [
+        "figures/rail-orientations.tex"
+      ]
+    },
+    {
+      "number": 22,
+      "label": "fig:binary",
+      "pdf_page": 17,
+      "sources": [
+        "figures/binary13-red.tex",
+        "figures/binary13-web.tex"
+      ]
+    },
+    {
+      "number": 23,
+      "label": "fig:red-corner",
+      "pdf_page": 17,
+      "sources": [
+        "figures/red-corner-web.tex"
+      ]
+    },
+    {
+      "number": 24,
+      "label": "fig:two-flags",
+      "pdf_page": 19,
+      "sources": [
+        "figures/braden-cut-webs.tex",
+        "figures/two-flags.tex"
+      ]
+    },
+    {
+      "number": 25,
+      "label": "fig:braden",
+      "pdf_page": 19,
+      "sources": [
+        "figures/flag-tableaux-braden.tex"
+      ]
+    },
+    {
+      "number": 26,
+      "label": "fig:flag-two-cuts",
+      "pdf_page": 23,
+      "sources": [
+        "figures/flag-two-cuts.tex"
+      ]
+    },
+    {
+      "number": 27,
+      "label": "fig:layered",
+      "pdf_page": 25,
+      "sources": [
+        "figures/layered-strata.tex"
+      ]
+    },
+    {
+      "number": 28,
+      "label": "fig:speyer-flower-lattice",
+      "pdf_page": 27,
+      "sources": [
+        "figures/speyer-flower-lattice.tex"
+      ]
+    },
+    {
+      "number": 29,
+      "label": "fig:where-flowers-grow",
+      "pdf_page": 27,
+      "sources": [
+        "figures/torsion-proliferation-packing.pdf"
+      ]
+    },
+    {
+      "number": 30,
+      "label": "fig:torsion-explosion-optimization",
+      "pdf_page": 28,
+      "sources": [
+        "figures/branched-flower-optimization.pdf"
+      ]
+    },
+    {
+      "number": 31,
+      "label": "fig:packing",
+      "pdf_page": 29,
+      "sources": [
+        "figures/honeycomb_packing.pdf"
+      ]
+    },
+    {
+      "number": 32,
+      "label": "fig:colorings",
+      "pdf_page": 30,
+      "sources": [
+        "figures/flower_colorings.pdf"
+      ]
+    },
+    {
+      "number": 33,
+      "label": "fig:honeycomb-dual",
+      "pdf_page": 30,
+      "sources": [
+        "figures/honeycomb-dual.tex"
+      ]
+    },
+    {
+      "number": 34,
+      "label": "fig:strip",
+      "pdf_page": 31,
+      "sources": [
+        "figures/native_kazhdan_lusztig_webs.pdf"
+      ]
+    },
+    {
+      "number": 35,
+      "label": "fig:strip-states",
+      "pdf_page": 32,
+      "sources": [
+        "figures/strip-two-states.tex"
+      ]
+    },
+    {
+      "number": 36,
+      "label": "fig:finite-prefix-web",
+      "pdf_page": 32,
+      "sources": [
+        "figures/finite-prefix-web.tex"
+      ]
+    },
+    {
+      "number": 37,
+      "label": "fig:annular",
+      "pdf_page": 34,
+      "sources": [
+        "figures/near_steinberg_strips.pdf"
+      ]
+    },
+    {
+      "number": 38,
+      "label": "fig:annular-first-sweep",
+      "pdf_page": 35,
+      "sources": [
+        "figures/annular-first-sweep.tex"
+      ]
+    },
+    {
+      "number": 39,
+      "label": "fig:charge-roundings",
+      "pdf_page": 36,
+      "sources": [
+        "figures/charge-roundings.tex"
+      ]
+    },
+    {
+      "number": 40,
+      "label": "fig:affine-band",
+      "pdf_page": 37,
+      "sources": [
+        "figures/staircase-band.tex"
+      ]
+    },
+    {
+      "number": 41,
+      "label": "fig:open-chain-cell",
+      "pdf_page": 43,
+      "sources": [
+        "figures/single-cell.tex"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "AR16",
+      "entry": "ai/paper.md#ref-AR16"
+    },
+    {
+      "key": "ABH24",
+      "entry": "ai/paper.md#ref-ABH24"
+    },
+    {
+      "key": "And86",
+      "entry": "ai/paper.md#ref-And86"
+    },
+    {
+      "key": "ABH16",
+      "entry": "ai/paper.md#ref-ABH16"
+    },
+    {
+      "key": "AD10",
+      "entry": "ai/paper.md#ref-AD10"
+    },
+    {
+      "key": "BT26",
+      "entry": "ai/paper.md#ref-BT26"
+    },
+    {
+      "key": "BN05",
+      "entry": "ai/paper.md#ref-BN05"
+    },
+    {
+      "key": "B26",
+      "entry": "ai/paper.md#ref-B26"
+    },
+    {
+      "key": "BNPPSS15",
+      "entry": "ai/paper.md#ref-BNPPSS15"
+    },
+    {
+      "key": "BNP01",
+      "entry": "ai/paper.md#ref-BNP01"
+    },
+    {
+      "key": "Bru16",
+      "entry": "ai/paper.md#ref-Bru16"
+    },
+    {
+      "key": "EW14",
+      "entry": "ai/paper.md#ref-EW14"
+    },
+    {
+      "key": "FKK13",
+      "entry": "ai/paper.md#ref-FKK13"
+    },
+    {
+      "key": "FKK98",
+      "entry": "ai/paper.md#ref-FKK98"
+    },
+    {
+      "key": "G26a",
+      "entry": "ai/paper.md#ref-G26a"
+    },
+    {
+      "key": "Gcode",
+      "entry": "ai/paper.md#ref-Gcode"
+    },
+    {
+      "key": "G26b",
+      "entry": "ai/paper.md#ref-G26b"
+    },
+    {
+      "key": "GL99",
+      "entry": "ai/paper.md#ref-GL99"
+    },
+    {
+      "key": "GL01",
+      "entry": "ai/paper.md#ref-GL01"
+    },
+    {
+      "key": "Gur86",
+      "entry": "ai/paper.md#ref-Gur86"
+    },
+    {
+      "key": "GT11",
+      "entry": "ai/paper.md#ref-GT11"
+    },
+    {
+      "key": "HW18",
+      "entry": "ai/paper.md#ref-HW18"
+    },
+    {
+      "key": "HMMS22",
+      "entry": "ai/paper.md#ref-HMMS22"
+    },
+    {
+      "key": "Jam90",
+      "entry": "ai/paper.md#ref-Jam90"
+    },
+    {
+      "key": "JW17",
+      "entry": "ai/paper.md#ref-JW17"
+    },
+    {
+      "key": "JMW14",
+      "entry": "ai/paper.md#ref-JMW14"
+    },
+    {
+      "key": "KS97",
+      "entry": "ai/paper.md#ref-KS97"
+    },
+    {
+      "key": "Kat14",
+      "entry": "ai/paper.md#ref-Kat14"
+    },
+    {
+      "key": "KL79",
+      "entry": "ai/paper.md#ref-KL79"
+    },
+    {
+      "key": "Kho00",
+      "entry": "ai/paper.md#ref-Kho00"
+    },
+    {
+      "key": "Kho04",
+      "entry": "ai/paper.md#ref-Kho04"
+    },
+    {
+      "key": "KK99",
+      "entry": "ai/paper.md#ref-KK99"
+    },
+    {
+      "key": "Kup96",
+      "entry": "ai/paper.md#ref-Kup96"
+    },
+    {
+      "key": "Kwo18",
+      "entry": "ai/paper.md#ref-Kwo18"
+    },
+    {
+      "key": "LaiLuo17",
+      "entry": "ai/paper.md#ref-LaiLuo17"
+    },
+    {
+      "key": "LM98",
+      "entry": "ai/paper.md#ref-LM98"
+    },
+    {
+      "key": "LQR15",
+      "entry": "ai/paper.md#ref-LQR15"
+    },
+    {
+      "key": "LL20",
+      "entry": "ai/paper.md#ref-LL20"
+    },
+    {
+      "key": "Lue20",
+      "entry": "ai/paper.md#ref-Lue20"
+    },
+    {
+      "key": "Lub12",
+      "entry": "ai/paper.md#ref-Lub12"
+    },
+    {
+      "key": "Lus80",
+      "entry": "ai/paper.md#ref-Lus80"
+    },
+    {
+      "key": "MPT14",
+      "entry": "ai/paper.md#ref-MPT14"
+    },
+    {
+      "key": "MV10",
+      "entry": "ai/paper.md#ref-MV10"
+    },
+    {
+      "key": "MV07",
+      "entry": "ai/paper.md#ref-MV07"
+    },
+    {
+      "key": "Mat26",
+      "entry": "ai/paper.md#ref-Mat26"
+    },
+    {
+      "key": "Matxx",
+      "entry": "ai/paper.md#ref-Matxx"
+    },
+    {
+      "key": "MN08",
+      "entry": "ai/paper.md#ref-MN08"
+    },
+    {
+      "key": "NR03",
+      "entry": "ai/paper.md#ref-NR03"
+    },
+    {
+      "key": "ParSte14",
+      "entry": "ai/paper.md#ref-ParSte14"
+    },
+    {
+      "key": "Rob15",
+      "entry": "ai/paper.md#ref-Rob15"
+    },
+    {
+      "key": "Rou12",
+      "entry": "ai/paper.md#ref-Rou12"
+    },
+    {
+      "key": "Rus13",
+      "entry": "ai/paper.md#ref-Rus13"
+    },
+    {
+      "key": "SS16",
+      "entry": "ai/paper.md#ref-SS16"
+    },
+    {
+      "key": "SX10",
+      "entry": "ai/paper.md#ref-SX10"
+    },
+    {
+      "key": "Spe26",
+      "entry": "ai/paper.md#ref-Spe26"
+    },
+    {
+      "key": "Str05",
+      "entry": "ai/paper.md#ref-Str05"
+    },
+    {
+      "key": "VW13",
+      "entry": "ai/paper.md#ref-VW13"
+    },
+    {
+      "key": "TubbenhauerGln",
+      "entry": "ai/paper.md#ref-TubbenhauerGln"
+    },
+    {
+      "key": "TubbenhauerCrystal",
+      "entry": "ai/paper.md#ref-TubbenhauerCrystal"
+    },
+    {
+      "key": "Web15",
+      "entry": "ai/paper.md#ref-Web15"
+    },
+    {
+      "key": "WB12",
+      "entry": "ai/paper.md#ref-WB12"
+    },
+    {
+      "key": "Wil14",
+      "entry": "ai/paper.md#ref-Wil14"
+    },
+    {
+      "key": "Wil17",
+      "entry": "ai/paper.md#ref-Wil17"
+    }
+  ]
+}
