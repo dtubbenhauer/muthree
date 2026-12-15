@@ -2,7 +2,7 @@
 
 This repository accompanies **Hexagonal webs, Schubert torsion and Kazhdan–Lusztig coefficients** by Tom Goertzen, Abel Lacabanne, Daniel Tubbenhauer and Pedro Vaz.
 
-In a flower of seven hexagons, the six petals form a ring. Its two orientations give a foam pairing of absolute value two. By arranging these flowers, we construct the full integral pairing $\pm n$ for every $n\ge2$, with $O(\log n)$ legs. The same web gives two permutations of at most three rows in Robinson–Schensted shape. Their $p$-canonical coefficient is one precisely for the primes dividing $n$, and zero otherwise. Other arrangements give large dual canonical and Kazhdan–Lusztig coefficients, and lower bounds for finite group cohomology in growing degree.
+In a flower of seven hexagons, the six petals form a ring. Its two orientations give a foam pairing of absolute value two. By arranging these flowers, we construct the full integral pairing $\pm n$ for every $n\ge2$, with $O(\log n)$ legs. The same web gives two permutations of at most three rows in RSK shape. Their $p$-canonical coefficient is one precisely for the primes dividing $n$, and zero otherwise. Other arrangements give large dual canonical and Kazhdan–Lusztig coefficients, and lower bounds for finite group cohomology in growing degree.
 
 [Paper (PDF)](Hexagonal_webs.pdf) · [LaTeX source](paper/main.tex) · [Finite companion](https://github.com/dtubbenhauer/mu) · [Annular companion](https://github.com/dtubbenhauer/mutwo)
 
