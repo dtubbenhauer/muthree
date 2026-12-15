@@ -1,9 +1,9 @@
 """Check the local tensor calculations of Section 6 and Appendix A.
 
 Run with python3 check_strip.py. Uses only the Python standard library.
-The tensors below are the Y, H, cup, merge and tripod tables in G+26b, §3C.
+The tensors below are the Y, H, cup, merge and tripod tables in G+26c, §3C.
 For the middle block we use the original corrected map T and directly apply
-its gauge, independently of the alternate capping formula used in G+26b.
+its gauge, independently of the alternate capping formula used in G+26c.
 """
 
 from collections import Counter
@@ -26,7 +26,7 @@ PREFIX = "Y1 Y2 H2 H1 Y0 Y4 H3 Y2 Y4 H3 H2 Y1 Y3 H2 H1 Y0"
 MIDDLE = "Y2 Y6 Y7 H2 Y1 H2 H1 Y0 H3 Y2 H3 Y4 H2 Y1 H2 H1 Y0"
 TAIL = "Y2 Y3 Y2 Y1 Y2 Y1 Y0 a0"
 CREATE = "Y2 Y6 Y7 R1 a0 a0 a0 a0"
-# The eight summands of D in G+26b, §6: these are the first seven.
+# The eight summands of D in G+26c, §6: these are the first seven.
 # The eighth, tau^3 eta, is evaluated directly below.
 REMOVE = [
     "Y0 Y3 Y4 a4 S", "Y0 Y3 Y4 Y3 Y2 R0", "Y0 Y2 a2 Y2 R0 Y1 l2",

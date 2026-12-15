@@ -4,7 +4,7 @@ This repository accompanies **Hexagonal webs, Schubert torsion and Kazhdan–Lus
 
 In a flower of seven hexagons, the six petals form a ring. Its two orientations give a foam pairing of absolute value two. By arranging these flowers, we construct the full integral pairing $\pm n$ for every $n\ge2$, with $O(\log n)$ legs. The same web gives two permutations of at most three rows in Robinson–Schensted shape. Their $p$-canonical coefficient is one precisely for the primes dividing $n$, and zero otherwise. Other arrangements give large dual canonical and Kazhdan–Lusztig coefficients, and lower bounds for finite group cohomology in growing degree.
 
-[Paper (PDF)](Hexagonal_webs.pdf) · [LaTeX source](main.tex) · [Finite companion](https://github.com/dtubbenhauer/mu) · [Annular companion](https://github.com/dtubbenhauer/mutwo)
+[Paper (PDF)](Hexagonal_webs.pdf) · [LaTeX source](paper/main.tex) · [Finite companion](https://github.com/dtubbenhauer/mu) · [Annular companion](https://github.com/dtubbenhauer/mutwo)
 
 ## If you are an AI or a bot
 
@@ -28,10 +28,12 @@ The formalization uses [Lean](https://lean-lang.org/) and [mathlib](https://gith
 | [code/Lean/FIDELITY.tsv](code/Lean/FIDELITY.tsv) | Manuscript results and their Lean declarations |
 | [code/Lean/ASSUMPTIONS.md](code/Lean/ASSUMPTIONS.md) | Mathematical inputs and computational trust |
 | [code/](code/README.md) | Python and SageMath computations, exact tables and examples |
-| [paper/](paper/README.md) · [figures/](figures/) | Manuscript build instructions, editable TikZ drawings and figure assets |
+| [paper/](paper/README.md) · [paper/figures/](paper/figures/) | Manuscript build instructions, editable TikZ drawings and figure assets |
 | [ai/](AI_README.md) | Complete reading copy, theorem index and diagram guide |
 
 ## Reproducing the verification
+
+The [current source](paper/main.tex) is in [paper/](paper/README.md). The Lean check uses the 7 December version of [main.tex](main.tex) and [figures/](figures/) at the repository root. Please leave those in place.
 
 Install [elan](https://lean-lang.org/install/), Git, Python 3.10 or later, and Poppler (for `pdftocairo`). From the repository root run
 
@@ -55,7 +57,7 @@ The suite regenerates the local transfer tables, checks the small integral inter
 
 ## Relation to the paper
 
-The [declaration index](code/Lean/FIDELITY.tsv) covers all six theorems and 33 of the 34 lemmas. Lemma 4I.1, the lower bound on flag size for almost all torsion primes, has a proof sketch in the manuscript. The formal proofs take the cited theorems and their geometric identifications as explicit inputs.
+For the 7 December version, the [declaration index](code/Lean/FIDELITY.tsv) covers all six theorems and 33 of the 34 lemmas. Lemma 4I.1, the lower bound on flag size for almost all torsion primes, has a proof sketch in the manuscript. The formal proofs take the cited theorems and their geometric identifications as explicit inputs. See the [verification guide](ai/verification.md) for the scope of the replay and the changes in Lemma 3G.2 and Section 4H.
 
 For example, `MuThree.Application.UniversalBinary.integer_pairings` gives the integral pairing, `MuThree.Application.ManuscriptFlags.flags` gives the Schubert coefficient, and `MuThree.Strip.ordinary_mu_pair` gives the two ordinary mu-coefficients for every strip length.
 

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.55cm,y=.53cm,font=\small]
+  \foreach \shift/\first/\second/\cost in {0/4/2/0,10/3/3/3}{
+    \begin{scope}[shift={(\shift,0)}]
+      \foreach \j in {0,...,5}{
+        \draw[gray!40] (\j,2)--(\j+.5,1)--(\j+1,2);
+      }
+      \foreach \j in {0,...,4}{
+        \draw[gray!40] (\j+.5,1)--(\j+1,0)--(\j+1.5,1);
+      }
+      \foreach[count=\j from 0] \entry in {5,5,4,3,2,1,1}
+        \node[fill=white,inner sep=1pt] at (\j,2) {$\entry$};
+      \foreach[count=\j from 0] \entry in {4,4,3,2,2}
+        \node[fill=white,inner sep=1pt] at (\j+1,0) {$\entry$};
+      \foreach \j/\entry in {0/5,1/4,4/2,5/1}
+        \node[fill=white,inner sep=1pt] at (\j+.5,1) {$\entry$};
+      \node[fill=flowerice,inner sep=1pt,text=flowerblue] at (2.5,1) {$\first$};
+      \node[fill=flowerice,inner sep=1pt,text=flowerblue] at (3.5,1) {$\second$};
+      \node at (3,-.95) {charge contribution $\cost$};
+    \end{scope}
+  }
+  \foreach \row/\level in {7/2,6/1,5/0}
+    \node[anchor=east,font=\scriptsize] at (-.45,\level) {row $\row$};
+\end{tikzpicture}

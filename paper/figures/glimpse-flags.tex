@@ -1,0 +1,24 @@
+% The T/B word is the one used in code/check_arithmetic.py and code/james_partitions.py.
+\begin{tikzpicture}[x=.75cm,y=1cm,line cap=round,line join=round,
+ rung/.style={flowerred,line width=.75pt},
+ one/.style={circle,draw=flowerred,fill=white,inner sep=1.65pt},
+ two/.style={circle,draw=flowerred,fill=flowerred,inner sep=1.65pt}]
+ \draw[rung] (0,.30)--(15,.30) (0,-.30)--(15,-.30);
+ \draw[rung] (0,.30) .. controls (-.80,.30) and (-.80,-.30) .. (0,-.30);
+ \draw[rung] (15,.30) .. controls (15.80,.30) and (15.80,-.30) .. (15,-.30);
+ \foreach \side [count=\j from 0] in {T,B,T,B,T,B,T,T,B,T,T,B,T,B,T,B}{
+   \draw[rung] (\j,.30)--(\j,-.30);
+   \def\topside{T}
+   \ifx\side\topside
+     \node[two] at (\j,.30) {}; \node[one] at (\j,-.30) {};
+   \else
+     \node[one] at (\j,.30) {}; \node[two] at (\j,-.30) {};
+   \fi
+   \node[font=\scriptsize,inner sep=0pt] at (\j,.60) {\textsf{\side}};
+ }
+ \foreach \x/\a/\b in {.5/1/2,14.5/773/1263}{
+    \draw[flowerblue,dashed,line width=.5pt] (\x,.42)--(\x,-.47);
+    \node[below,text=flowerblue,font=\small,inner sep=1.5pt]
+      at (\x,-.47) {$(\a,\b)$};
+ }
+\end{tikzpicture}

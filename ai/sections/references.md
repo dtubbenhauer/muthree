@@ -1,4 +1,4 @@
-[Contents](README.md) · [Complete text](../paper.md) · [PDF](../../Hexagonal_webs.pdf#page=45)
+[Contents](README.md) · [Complete text](../paper.md) · [PDF](../../Hexagonal_webs.pdf#page=61)
 
 <a name="section-references"></a>
 
@@ -26,7 +26,7 @@ H. H. Andersen. An inversion formula for the Kazhdan–Lusztig polynomials for a
 
 **[A+18]**
 
-O. Angel, I. Benjamini and N. Horesh. An isoperimetric inequality for planar triangulations. *Discrete Comput. Geom.*, 59:802–809, 2018. [arXiv:1604.05863](https://arxiv.org/abs/1604.05863), [doi:10.1007/s00454-017-9942-3](https://doi.org/10.1007/s00454-017-9942-3). The theorem numbering here is that of the preprint.
+O. Angel, I. Benjamini and N. Horesh. An isoperimetric inequality for planar triangulations. *Discrete Comput. Geom.*, 59:802–809, 2018. [arXiv:1604.05863](https://arxiv.org/abs/1604.05863), [doi:10.1007/s00454-017-9942-3](https://doi.org/10.1007/s00454-017-9942-3).
 
 <a name="ref-AD10"></a>
 
@@ -152,7 +152,7 @@ G. James. The decomposition matrices of $\mathrm{GL}_n(q)$ for $n\le 10$. *Proc.
 
 **[JW17]**
 
-L. T. Jensen and G. Williamson. The $p$-canonical basis for Hecke algebras. In *Categorification and Higher Representation Theory*, Contemp. Math. **683**, Amer. Math. Soc., 2017, 333–361. [arXiv:1510.01556](https://arxiv.org/abs/1510.01556), [doi:10.1090/conm/683/13719](https://doi.org/10.1090/conm/683/13719).
+L. T. Jensen and G. Williamson. The $p$-canonical basis for Hecke algebras. In *Categorification and Higher Representation Theory*, Contemp. Math. 683, Amer. Math. Soc., 2017, 333–361. [arXiv:1510.01556](https://arxiv.org/abs/1510.01556), [doi:10.1090/conm/683/13719](https://doi.org/10.1090/conm/683/13719).
 
 <a name="ref-JMW14"></a>
 
@@ -268,12 +268,6 @@ M. Mackaay and P. Vaz. The diagrammatic Soergel category and $\mathfrak{sl}(N)$-
 
 M. Mackaay and P. Vaz. The universal $\mathfrak{sl}_3$-link homology. *Algebr. Geom. Topol.*, 7:1135–1169, 2007. [arXiv:math/0603307](https://arxiv.org/abs/math/0603307), [doi:10.2140/agt.2007.7.1135](https://doi.org/10.2140/agt.2007.7.1135).
 
-<a name="ref-Mat26"></a>
-
-**[Mat26]**
-
-A. Mathas. Research report: Character Theory and Categorification. Unpublished workshop report, Mathematisches Forschungsinstitut Oberwolfach, 25–30 October 2026.
-
 <a name="ref-Matxx"></a>
 
 **[Matxx]**
@@ -326,13 +320,19 @@ L. L. Scott and T. Sprowl. Computing individual Kazhdan–Lusztig basis elements
 
 **[SX10]**
 
-L. L. Scott and N. Xi. Some non-trivial Kazhdan–Lusztig coefficients of an affine Weyl group of type $\widetilde A_n$. *Sci. China Math.*, 53:1919–1930, 2010. [arXiv:0909.3394](https://arxiv.org/abs/0909.3394), [doi:10.1007/s11425-010-4041-4](https://doi.org/10.1007/s11425-010-4041-4).
+L. L. Scott and N. Xi. Some non-trivial Kazhdan–Lusztig coefficients of an affine Weyl group of type $\tilde A_n$. *Sci. China Math.*, 53:1919–1930, 2010. [arXiv:0909.3394](https://arxiv.org/abs/0909.3394), [doi:10.1007/s11425-010-4041-4](https://doi.org/10.1007/s11425-010-4041-4).
 
 <a name="ref-Spe26"></a>
 
 **[Spe26]**
 
 L. Speyer. The minimal counterexample to James’s conjecture. 2026. [arXiv:2601.08218](https://arxiv.org/abs/2601.08218).
+
+<a name="ref-SWxx"></a>
+
+**[SWxx]**
+
+L. Speyer and G. Williamson. On Andersen's Conjecture for tilting modules. In preparation.
 
 <a name="ref-Str05"></a>
 

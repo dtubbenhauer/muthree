@@ -1,0 +1,100 @@
+% The labels s0,...,s15 follow the sixteen elementary operations from the input.
+% An H has two vertices l,r joined by a rung. Ports are numbered from left to right.
+\begin{tikzpicture}[x=.78cm,y=.84cm,line cap=round,line join=round,
+  web/.style={draw=flowerblue,line width=.84pt},
+  vertex/.style={circle,draw=flowerblue,line width=.56pt,minimum size=3.3pt,inner sep=0pt},
+  letter/.style={font=\scriptsize\ttfamily,inner sep=1.9pt}]
+  \coordinate (i0) at (0.000,0.000);
+  \coordinate (i1) at (5.500,0.000);
+  \coordinate (i2) at (11.000,0.000);
+  \coordinate (o0) at (0.000,4.000);
+  \coordinate (o1) at (1.000,4.000);
+  \coordinate (o2) at (2.000,4.000);
+  \coordinate (o3) at (3.000,4.000);
+  \coordinate (o4) at (4.000,4.000);
+  \coordinate (o5) at (5.000,4.000);
+  \coordinate (o6) at (6.000,4.000);
+  \coordinate (o7) at (7.000,4.000);
+  \coordinate (o8) at (8.000,4.000);
+  \coordinate (o9) at (9.000,4.000);
+  \coordinate (o10) at (10.000,4.000);
+  \coordinate (o11) at (11.000,4.000);
+  \coordinate (s0) at (1.703,1.105);
+  \coordinate (s1l) at (3.823,1.297);
+  \coordinate (s1r) at (5.500,0.776);
+  \coordinate (s2l) at (7.177,1.297);
+  \coordinate (s2r) at (9.297,1.105);
+  \coordinate (s3) at (9.713,2.571);
+  \coordinate (s4) at (4.264,2.143);
+  \coordinate (s5l) at (5.500,2.451);
+  \coordinate (s5r) at (6.736,2.143);
+  \coordinate (s6l) at (7.530,2.807);
+  \coordinate (s6r) at (8.841,2.995);
+  \coordinate (s7) at (9.280,3.651);
+  \coordinate (s8) at (5.500,3.119);
+  \coordinate (s9l) at (6.171,3.479);
+  \coordinate (s9r) at (7.013,3.343);
+  \coordinate (s10) at (7.338,3.775);
+  \coordinate (s11) at (1.287,2.571);
+  \coordinate (s12l) at (2.159,2.995);
+  \coordinate (s12r) at (3.470,2.807);
+  \coordinate (s13l) at (3.987,3.343);
+  \coordinate (s13r) at (4.829,3.479);
+  \coordinate (s14) at (3.662,3.775);
+  \coordinate (s15) at (1.720,3.651);
+  % Each filled hexagon is a cycle of the face permutation of the strip.
+  \fill[flowerice] (s0) -- (s11) -- (s12l) -- (s12r) -- (s4) -- (s1l) -- cycle;
+  \fill[flowerred!18] (s1l) -- (s4) -- (s5l) -- (s5r) -- (s2l) -- (s1r) -- cycle;
+  \fill[flowerice] (s2l) -- (s5r) -- (s6l) -- (s6r) -- (s3) -- (s2r) -- cycle;
+  \fill[flowerice] (s4) -- (s12r) -- (s13l) -- (s13r) -- (s8) -- (s5l) -- cycle;
+  \fill[flowerice] (s5l) -- (s8) -- (s9l) -- (s9r) -- (s6l) -- (s5r) -- cycle;
+  \draw[web]
+    (s0) -- (i0)
+    (s0) -- (s1l)
+    (s0) -- (s11)
+    (s1l) -- (s1r)
+    (s1l) -- (s4)
+    (s1r) -- (i1)
+    (s1r) -- (s2l)
+    (s2l) -- (s2r)
+    (s2l) -- (s5r)
+    (s2r) -- (i2)
+    (s2r) -- (s3)
+    (s3) -- (s6r)
+    (s3) -- (o11)
+    (s4) -- (s5l)
+    (s5l) -- (s5r)
+    (s5l) -- (s8)
+    (s5r) -- (s6l)
+    (s6l) -- (s6r)
+    (s6l) -- (s9r)
+    (s6r) -- (s7)
+    (s7) -- (o9)
+    (s7) -- (o10)
+    (s8) -- (s9l)
+    (s9l) -- (s9r)
+    (s9l) -- (o6)
+    (s10) -- (s9r)
+    (s10) -- (o7)
+    (s10) -- (o8)
+    (s11) -- (s12l)
+    (s11) -- (o0)
+    (s12l) -- (s12r)
+    (s12l) -- (s15)
+    (s12r) -- (s4)
+    (s12r) -- (s13l)
+    (s13l) -- (s13r)
+    (s13l) -- (s14)
+    (s13r) -- (s8)
+    (s13r) -- (o5)
+    (s14) -- (o3)
+    (s14) -- (o4)
+    (s15) -- (o1)
+    (s15) -- (o2);
+  \foreach \v in {s1l,s2l,s3,s5l,s6l,s7,s9l,s10,s11,s12r,s13r,s14,s15}
+    \node[vertex,fill=flowerblue] at (\v) {};
+  \foreach \v in {s0,s1r,s2r,s4,s5r,s6r,s8,s9r,s12l,s13l}
+    \node[vertex,fill=white] at (\v) {};
+  \foreach \i in {0,1,2}{\node[letter,below] at (i\i) {A};}
+  \foreach \i/\a in {0/A,1/A,2/B,3/A,4/B,5/B,6/A,7/A,8/C,9/A,10/C,11/C}{\node[letter,above] at (o\i) {\a};}
+\end{tikzpicture}

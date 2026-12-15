@@ -1,0 +1,62 @@
+% Requires TikZ with arrows.meta and calc.
+\begingroup
+\definecolor{speyergraph}{HTML}{AD4B39}
+\definecolor{speyercycle}{HTML}{356488}
+\begin{tikzpicture}[
+  x=1.04cm,y=1.04cm,font=\small,line cap=round,line join=round,
+  graph/.style={draw=speyergraph,line width=.76pt},
+  cycle/.style={draw=speyercycle,line width=1.16pt},
+  direction/.style={-{Stealth[length=3.9pt,width=3.55pt]}},
+  topvertex/.style={circle,inner sep=0pt,minimum size=3.25pt,fill=speyergraph},
+  bottomvertex/.style={topvertex,fill=white,draw=speyergraph,line width=.66pt},
+  root/.style={circle,inner sep=0pt,minimum size=3.55pt,fill=speyercycle}
+]
+% The contracted ladder for 13 flowers has 12 rungs and two extra end edges.
+\foreach \i in {1,...,12}{
+  \coordinate (t\i) at ({\i-1},.47);
+  \coordinate (b\i) at ({\i-1},-.47);
+}
+\fill[speyercycle!9]
+  (t1) -- (t6) -- (b6) -- (b1)
+  .. controls (-.95,-.47) and (-.95,.47) .. (t1) -- cycle;
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,11}{
+  \ifnum\i<6 \def\railstyle{cycle}\else \def\railstyle{graph}\fi
+  \draw[\railstyle] (t\i) -- (t\j) (b\j) -- (b\i);
+  \draw[\railstyle,direction] ($(t\i)!.34!(t\j)$) -- ($(t\i)!.57!(t\j)$);
+  \draw[\railstyle,direction] ($(b\j)!.34!(b\i)$) -- ($(b\j)!.57!(b\i)$);
+}
+\foreach \i in {1,...,12}{
+  \ifnum\i=6 \def\rungstyle{cycle}\else \def\rungstyle{graph}\fi
+  \draw[\rungstyle] (t\i) -- (b\i);
+  \draw[\rungstyle,direction] ($(t\i)!.34!(b\i)$) -- ($(t\i)!.57!(b\i)$);
+}
+\draw[cycle] (b1) .. controls (-.95,-.47) and (-.95,.47) .. (t1);
+\draw[cycle,direction] (-.7125,-.14) -- (-.7125,.025);
+\draw[graph] (t12) .. controls (11.95,.47) and (11.95,-.47) .. (b12);
+\draw[graph,direction] (11.7125,.14) -- (11.7125,-.025);
+\foreach \i in {1,...,12}{
+  \node[topvertex] at (t\i) {};
+  \node[bottomvertex] at (b\i) {};
+  \ifnum\i=6
+    \node[text=speyercycle] at ({\i-1},.82) {\bfseries \i};
+  \else
+    \node at ({\i-1},.82) {\i};
+  \fi
+}
+\node[anchor=west] at (11.87,0) {13};
+
+\node at (5.5,-.99)
+  {$e_0$ as drawn. Reverse cycle $i$ to get $e_i$.};
+
+% One orthonormal vector per orientation, with its sum and zero-sum lattice.
+\node at (1.8,-1.82) {$u=\sum_{i=0}^{13} e_i$};
+\node at (1.8,-2.43) {$\langle u,u\rangle=14$};
+\node at (1.8,-2.9) {Foam pairing up to sign};
+
+\node at (8.15,-1.82) {$u^\perp$ with basis $e_{i-1}-e_i$, $1\le i\le13$};
+\draw[speyercycle,line width=.72pt] (4.85,-2.43) -- (11.45,-2.43);
+\foreach \i in {0,...,12}
+  \node[root] at ({4.85+.55*\i},-2.43) {};
+\node at (8.15,-2.9) {Cartan form of type $A_{13}$};
+\end{tikzpicture}%
+\endgroup

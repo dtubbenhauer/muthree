@@ -8,7 +8,7 @@
 - [Full text in Markdown](https://raw.githubusercontent.com/dtubbenhauer/muthree/main/ai/paper.md)
 - [Theorem index](https://github.com/dtubbenhauer/muthree/blob/main/ai/theorem-index.md)
 - [Diagram descriptions](https://github.com/dtubbenhauer/muthree/blob/main/ai/diagrams.md)
-- [Matching LaTeX source](https://github.com/dtubbenhauer/muthree/blob/main/main.tex)
+- [Matching LaTeX source](https://github.com/dtubbenhauer/muthree/blob/main/paper/main.tex)
 - [Paper with the original figures](https://github.com/dtubbenhauer/muthree/blob/main/Hexagonal_webs.pdf)
 
 ## Verify the results

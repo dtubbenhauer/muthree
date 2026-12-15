@@ -2,9 +2,11 @@
 
 Tom Goertzen, Abel Lacabanne, Daniel Tubbenhauer and Pedro Vaz
 
-[Complete paper in Markdown](ai/paper.md) · [Raw text on main](https://raw.githubusercontent.com/dtubbenhauer/muthree/main/ai/paper.md) · [Read by section](ai/sections/README.md) · [PDF](Hexagonal_webs.pdf) · [LaTeX](main.tex)
+[Complete paper in Markdown](ai/paper.md) · [Raw text on main](https://raw.githubusercontent.com/dtubbenhauer/muthree/main/ai/paper.md) · [Read by section](ai/sections/README.md) · [PDF](Hexagonal_webs.pdf) · [LaTeX](paper/main.tex)
 
 Start with the seven-hexagon flower. Its red ring can be oriented in two ways, giving a scalar of absolute value two. Arranging flowers in a binary web realizes every integer $n\ge2$ as the full integral pairing of two foams, using $O(\log n)$ faces and legs. A common boundary cut gives two $4321$-avoiding permutations whose indicated $p$-canonical coefficient is one exactly at the prime divisors of $n$. Disk, strip and annular arrangements give three further coefficient bounds. [Introduction](ai/sections/section-1.md) · [Proof map](ai/proof_map.md)
+
+The current source is [paper/main.tex](paper/main.tex). The root [main.tex](main.tex) is the 7 December version used for the [Lean replay](ai/verification.md).
 
 ## Where to look
 

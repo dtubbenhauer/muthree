@@ -1,0 +1,45 @@
+% The dual of H_1 is a triangular-lattice hexagon of side two.
+\begin{tikzpicture}[x=.92cm,y=.92cm,line cap=round,line join=round,
+  web/.style={draw=flowerblue,line width=.85pt},
+  ring/.style={circle,draw=flowerblue,line width=.54pt,minimum size=3pt,inner sep=0pt},
+  dual/.style={draw=black!61,line width=.58pt}]
+  \fill[flowerice] (30:.57735) -- (90:.57735) -- (150:.57735)
+                -- (210:.57735) -- (270:.57735) -- (330:.57735) -- cycle;
+  \fill[flowerred!17] (0,0) -- (1,0) -- (.5,.86603) -- cycle;
+  % The disk boundary meets one web leg at the midpoint of each dual boundary edge.
+  \draw[black!40,densely dotted] (0:2) -- (60:2) -- (120:2) --
+                             (180:2) -- (240:2) -- (300:2) -- cycle;
+  \foreach \j in {0,...,5}{
+    \begin{scope}[rotate={60*\j}]
+      \draw[web] (.5,.28868) -- (.5,-.28868)
+        (.5,.28868) -- (1,.57735) -- (1.5,.28868) -- (1.5,-.28868) -- (1,-.57735)
+        (1.5,.28868) -- (1.75,.43301) (1.5,-.28868) -- (1.75,-.43301);
+    \end{scope}
+  }
+  \foreach \j in {0,...,5}{
+    \begin{scope}[rotate={60*\j}]
+      \ifodd\j\relax\def\first{flowerblue}\def\second{white}%
+      \else\def\first{white}\def\second{flowerblue}\fi
+      \node[ring,fill=\first] at (.5,.28868) {};
+      \node[ring,fill=\second] at (1,.57735) {};
+      \node[ring,fill=\first] at (1.5,.28868) {};
+      \node[ring,fill=\second] at (1.5,-.28868) {};
+    \end{scope}
+  }
+  \draw[flowerred,line width=.66pt,densely dashed] (0,0) -- (1,0) -- (.5,.86603) -- cycle;
+  \fill[flowerred] (0,0) circle[radius=1.5pt];
+  \begin{scope}[shift={(5.05,0)}]
+    \fill[flowerred!17] (0,0) -- (1,0) -- (.5,.86603) -- cycle;
+    \foreach \angle in {0,60,120}{
+      \begin{scope}[rotate=\angle]
+        \draw[dual] (-2,0) -- (2,0);
+        \foreach \sign in {-1,1}{
+          \draw[dual] (-1.5,{\sign*.8660254}) -- (1.5,{\sign*.8660254})
+                      (-1,{\sign*1.7320508}) -- (1,{\sign*1.7320508});
+        }
+      \end{scope}
+    }
+    \draw[flowerred,line width=.85pt] (0,0) -- (1,0) -- (.5,.86603) -- cycle;
+    \fill[flowerred] (0,0) circle[radius=1.5pt];
+  \end{scope}
+\end{tikzpicture}

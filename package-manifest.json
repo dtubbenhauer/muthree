@@ -1,8 +1,7 @@
 {
   "repository": "https://github.com/dtubbenhauer/muthree",
-  "source_snapshot": "c09d2c219e081911ed6fd7db6b9acec782a793d6",
   "manuscript": {
-    "source": "main.tex",
+    "source": "paper/main.tex",
     "pdf": "Hexagonal_webs.pdf"
   },
   "formalization": {
@@ -16,7 +15,11 @@
       "4I.1 L:Optimal"
     ],
     "statement_index": "code/Lean/FIDELITY.tsv",
-    "assumptions": "code/Lean/ASSUMPTIONS.md"
+    "assumptions": "code/Lean/ASSUMPTIONS.md",
+    "source_snapshot": "c09d2c219e081911ed6fd7db6b9acec782a793d6",
+    "source": "main.tex",
+    "figures": "figures/",
+    "scope_notes": "ai/verification.md"
   },
   "verification": {
     "lean_replay": {
@@ -25,18 +28,20 @@
       "core_import_declarations": 17958,
       "core_indexed_declarations": 38,
       "application_import_declarations": 10445,
-      "application_indexed_declarations": 79
+      "application_indexed_declarations": 79,
+      "source": "main.tex",
+      "report": "code/Lean/reports/replay.txt",
+      "note": "Recorded replay on the 7 December verification inputs. Only the source audit was rerun for this update."
     },
     "manuscript": {
-      "pages": 48,
+      "pages": 64,
       "all_references_resolved": true
     },
     "python": {
       "status": "passed",
       "command": "python3 -B code/verify.py",
       "tested_versions": [
-        "3.12.16",
-        "3.13.5"
+        "3.12.16"
       ],
       "matched_laurent_tables": 2,
       "matched_generated_drawings": 3
@@ -45,15 +50,20 @@
     "citation_metadata": "valid CFF 1.2.0",
     "reader_indexes": {
       "numbered_results": 40,
-      "figures": 41,
+      "figures": 42,
       "bibliography_entries": 63
+    },
+    "lean_source_audit": {
+      "status": "passed",
+      "source": "main.tex",
+      "command": "sh code/Lean/verify_lean.sh --source-only"
     }
   },
   "files": [
     {
       "path": "AI_README.md",
-      "bytes": 2627,
-      "sha256": "3bb27763b842b4bc8672206f3611e8b1d4c82627d2159f5a0ad1101444f83f32"
+      "bytes": 2794,
+      "sha256": "e0aeea7f39be03bd9273431658d0e21b5387c6c6bfd5b226ac18000c0467de45"
     },
     {
       "path": "CITATION.cff",
@@ -62,8 +72,8 @@
     },
     {
       "path": "Hexagonal_webs.pdf",
-      "bytes": 2732948,
-      "sha256": "eded29dfcebc3e33ba4ef527652ee72aab086ec677154c5bb97edd6a971de764"
+      "bytes": 11267421,
+      "sha256": "fb5c85b6d8084df0637990d458cce9251dcc57836f99361adf1497e245c686b3"
     },
     {
       "path": "LICENSE",
@@ -72,108 +82,123 @@
     },
     {
       "path": "README.md",
-      "bytes": 4572,
-      "sha256": "30c547f3082e961d5b581fceab95e2f9179f6d6e260aa0b53f99fa0fc0f606ad"
+      "bytes": 4957,
+      "sha256": "7f3d8124c531ef1ed57d63a3c3e042b58373324fd85267d1bbf60c56b1786681"
     },
     {
       "path": "ai/diagrams.md",
-      "bytes": 17363,
-      "sha256": "fdec9b00d598ea2ea1af98ae071b0e58a17d7b9ac88dc9d33d3b8feedb508287"
+      "bytes": 19665,
+      "sha256": "ddf06da81706b32c6248b0a95b6bd2b63c120c5c6dba5ca432bfc2404aecd76f"
     },
     {
       "path": "ai/index.json",
-      "bytes": 30331,
-      "sha256": "0cc9a26580c4ede8c85c76e6783f90be11e53de2e869b35ee3d7918dcecfe5ab"
+      "bytes": 31447,
+      "sha256": "65c69d0472be4387db222f080af81e0c707f184f1cc5a8fdff81040a8b1060db"
     },
     {
       "path": "ai/notation.md",
-      "bytes": 1523,
-      "sha256": "e6dcf1253291143130304ec1e6e613fb4d817b99abed247f1b1aacf1949371ea"
+      "bytes": 1514,
+      "sha256": "1ff68be3f2c76cbff4255ef9ac94aa14e853048108ba35891fb95ec0a630ff8f"
     },
     {
       "path": "ai/paper.md",
-      "bytes": 194353,
-      "sha256": "2e8d59f5886101ed536a9639b492fb3ba4e8c1c521e15997685c9bfce0f6d466"
+      "bytes": 245394,
+      "sha256": "d68992b6ec3f5117a500424af1f56a80002278dfc625d5d3bb084b826e9d20c5"
     },
     {
       "path": "ai/proof_map.md",
-      "bytes": 3919,
-      "sha256": "32b4264c9b4f072e7ca06b57f0c66cb03e48df0536278b11800bae38f3507860"
+      "bytes": 4034,
+      "sha256": "a45e8feb788e8a348f29d71e3d2b611b5ad89cf1f0a89f775991f857f2680f0f"
     },
     {
       "path": "ai/sections/README.md",
-      "bytes": 1330,
-      "sha256": "3717bbb95fda2613ea91832a3422b0df6feac53be3a5a074c8f8403e3cc17c77"
+      "bytes": 1624,
+      "sha256": "cf790bf3985590a3652b4872c78043d676dfd6ea043fd562e89bfe2e2810f140"
     },
     {
       "path": "ai/sections/appendix-a.md",
-      "bytes": 2119,
-      "sha256": "24258bcaa9b0e4b47fcd53c650a1a790ff1bb5a83432cdd015804a76d1a4d170"
+      "bytes": 2153,
+      "sha256": "ce2b97e1cc70e2f8be1d0b280c321107689f3613b568c6d4733b1a87cc646a25"
     },
     {
       "path": "ai/sections/appendix-b.md",
-      "bytes": 4160,
-      "sha256": "978c8e6ecd96207a210bc9591ac7830844e8da20e9eddcf03bdbac43df0c9262"
+      "bytes": 4336,
+      "sha256": "9816ac08a8619ccf0cd497022cd330f395986d5287bc22c5f052ba012809df3b"
     },
     {
       "path": "ai/sections/appendix-c.md",
-      "bytes": 13517,
-      "sha256": "b6c5d2ae8a150eecc7cf58097eca712dfe465ff7801074c0651cdbba7f61ba36"
+      "bytes": 13796,
+      "sha256": "56fb2e889e1c545e6396364fcfd192bf372b4a3dc2bd06002ea4a8f4741a9a3e"
+    },
+    {
+      "path": "ai/sections/appendix-d.md",
+      "bytes": 6917,
+      "sha256": "8a2ae890505e5608dbe47ac575fd5da5b3ac81ba507789e18d810460ef62db91"
+    },
+    {
+      "path": "ai/sections/appendix-e.md",
+      "bytes": 5641,
+      "sha256": "3cdcdaad6b19ff73a349abe090c8e5d1f2e13d3597e11f4ff96884ae083dc23e"
+    },
+    {
+      "path": "ai/sections/appendix-f.md",
+      "bytes": 5075,
+      "sha256": "a284a9609343eb6890be7fa4a801f3976a186f7ae68264874d53ac2d318d1d61"
     },
     {
       "path": "ai/sections/references.md",
-      "bytes": 18184,
-      "sha256": "50373871e9056eae23576882ac8032e8725faacc7ed30d30441375c4f6e63e72"
+      "bytes": 18048,
+      "sha256": "f56f92617493abc02b022dd2f3fdbde605b58570fd4d347b8926ee5097f7a3a9"
     },
     {
       "path": "ai/sections/section-1.md",
-      "bytes": 28548,
-      "sha256": "574e71f777a90d61110c8231a46763c29d33c37892c2e4c9293a4d08bbdadcaf"
+      "bytes": 32622,
+      "sha256": "76863df6487b999e8714c15b49f7313b0575942c4b86fbb5ca8ddd594bcdb011"
     },
     {
       "path": "ai/sections/section-2.md",
-      "bytes": 10923,
-      "sha256": "065baa3ecd0ded010c3f51852943c3a0aaacefeb353569590fc9f4db5fac7730"
+      "bytes": 12394,
+      "sha256": "a634d336facb2be8c11329c002c72f1ec9be85f83d6e7498dda59ec42a362bd0"
     },
     {
       "path": "ai/sections/section-3.md",
-      "bytes": 26630,
-      "sha256": "4dd71f72f3683dafa70e57557702e6f54f27b4ab0b9d9b6149367045233bce81"
+      "bytes": 27785,
+      "sha256": "b7cddd92d55964768e6eee513eebaa5f3e696317ca99b7b0a5f10997fbfadf49"
     },
     {
       "path": "ai/sections/section-4.md",
-      "bytes": 47072,
-      "sha256": "fbcc369e2b76fd334800bf857d01f2f37095bc98db4ccfa0a7ad008e2ba5c630"
+      "bytes": 63811,
+      "sha256": "00b8cd8c61bc91c1967f7c488fc78aa7155fb19cfb854bd28b18319a59e015db"
     },
     {
       "path": "ai/sections/section-5.md",
-      "bytes": 7789,
-      "sha256": "f3995ccb18efe771e6c7186f50df34bfd8020ddb5d0b60e8514d551f1884acca"
+      "bytes": 10907,
+      "sha256": "a2ac76c6b344bf84f4f2730efe177a4913415c907b1c63f3478727c70e3bc408"
     },
     {
       "path": "ai/sections/section-6.md",
-      "bytes": 12735,
-      "sha256": "733b57b3aa6371417481115591ca122f008dcf62eae093a8de4a5fbf28af1c77"
+      "bytes": 19205,
+      "sha256": "f011e9bb830db0f75d52df218dcbe39fabe6d74816d41554881db5ea60e18448"
     },
     {
       "path": "ai/sections/section-7.md",
-      "bytes": 22541,
-      "sha256": "5dd063215c578e93a1bf08b1a3b222d655d87e1299cc54301abe2a5ce56d6c01"
+      "bytes": 23988,
+      "sha256": "29c10a1c0aacbe3c0856485268eab5c20388256c0791bbd9c40eb30921cdc0e3"
     },
     {
       "path": "ai/sections/section-8.md",
-      "bytes": 3784,
-      "sha256": "7c9d1b79b34a1db836e597c2161ad01305a14b1b64865a561c64b744dce7f007"
+      "bytes": 3796,
+      "sha256": "9560d54b61b3a5681be83f5c70c69d0ecc7164f2eaa6592d7c564a9246c7b2ea"
     },
     {
       "path": "ai/theorem-index.md",
-      "bytes": 11669,
-      "sha256": "b2931da97220b5382fe232ab74bfc54e64e8c2b986f882c89839ac802cdfa4e9"
+      "bytes": 11947,
+      "sha256": "e9dd65105bbde076a41bd7a1b1fc82930ddaa4e43ed5bc0f6ae7c7f91ec8b4b5"
     },
     {
       "path": "ai/verification.md",
-      "bytes": 1573,
-      "sha256": "dd0e28b9ba9d58fb14c7e76da1dec7f7290cd29b0c6639936732577f8387be12"
+      "bytes": 2422,
+      "sha256": "13d59ae0bfd58334e2e70e8429802771365b6fed2a03f01f0bc2519d8ca1aa28"
     },
     {
       "path": "code/Lean/ASSUMPTIONS.md",
@@ -3088,7 +3113,7 @@
     {
       "path": "code/check_strip.py",
       "bytes": 7413,
-      "sha256": "dad3f04aec7204c294b29ee33506bd9f91a71af6f4cdc5bd82a7ce3e5da7e38e"
+      "sha256": "c6b42e75631d7df493399ffb2d3942929dc9c24eb331858f4366a52266d20d66"
     },
     {
       "path": "code/check_strip_faces.py",
@@ -3442,8 +3467,8 @@
     },
     {
       "path": "llms.txt",
-      "bytes": 1168,
-      "sha256": "efb40a45fdd438ee2fd9ff04b826d6b2708cbdd39a7e8dd0b24653f81f3cabd1"
+      "bytes": 1174,
+      "sha256": "73e38f438ddbd554a6ac19ed85f3e14f46e849562a043fd0b9d4cc292f5aa497"
     },
     {
       "path": "main.tex",
@@ -3452,8 +3477,344 @@
     },
     {
       "path": "paper/README.md",
-      "bytes": 791,
-      "sha256": "ca8ff75ba2f28a074d8078a092b4759e2c94e2b032184b88d8a2910fd619e114"
+      "bytes": 1114,
+      "sha256": "0cb18c939439caae4f5886c9401d0ba0ee35e0981d832f04c5f2c935dcef8ad4"
+    },
+    {
+      "path": "paper/figures/annular-examples.pdf",
+      "bytes": 114904,
+      "sha256": "bc4c32d88c7293e8cc18f69237b01ab29453d7d727a4fdea96e35c0f213eb8bd"
+    },
+    {
+      "path": "paper/figures/annular-key.pdf",
+      "bytes": 78084,
+      "sha256": "cc11a0d48ef6c7ef4e189d705fc5bb68b6eee2f5689df0f79d78ec813ce16ce4"
+    },
+    {
+      "path": "paper/figures/annular-sweep-periods.pdf",
+      "bytes": 39174,
+      "sha256": "6b2e6af75b033239251a0c4434a9cf53aca31e16a4ab058e449ca57f3c2d0905"
+    },
+    {
+      "path": "paper/figures/arc-basis.tex",
+      "bytes": 944,
+      "sha256": "9d403bf2f8122558511cface6424e0b777062b84af052c54e2b42fc5d893cb3b"
+    },
+    {
+      "path": "paper/figures/background-foam.tex",
+      "bytes": 3401,
+      "sha256": "d8592143a87140f754ce5e2cb2e5fe651f83920f3f71b220c9e2f353ab3f5bf5"
+    },
+    {
+      "path": "paper/figures/background-reduction.tex",
+      "bytes": 6086,
+      "sha256": "b978cc7ad258bfb13456b9e3ea32015862e8e41888a941baa20598b190bb94a9"
+    },
+    {
+      "path": "paper/figures/background-web.tex",
+      "bytes": 2974,
+      "sha256": "bdf6e61918a2c0ad900b9432f24a7299742d9b6f6d29e9c095c9106768b14373"
+    },
+    {
+      "path": "paper/figures/background-zip.tex",
+      "bytes": 1843,
+      "sha256": "be2735b3d0530f272b85ae8f7924d3ad1f021e40590570e531fdd4a42ba801d9"
+    },
+    {
+      "path": "paper/figures/binary-cut.tex",
+      "bytes": 17280,
+      "sha256": "1e80578926db64a5fb3038f4cbbe1e0cfad7e1e962774d9353f6b3c2ddf7a5b5"
+    },
+    {
+      "path": "paper/figures/binary-four-state-grid.tex",
+      "bytes": 1284,
+      "sha256": "2d4cd9d3572a35a2bc4cf72c6a8cbe557906324f3c351c7077d5401a509dcada"
+    },
+    {
+      "path": "paper/figures/binary-thirteen-count.pdf",
+      "bytes": 57876,
+      "sha256": "5a7c56fa9596940c8d2800cea6b85453a139d55b17e09c19bfb7f2a977bc1735"
+    },
+    {
+      "path": "paper/figures/binary-thirteen-top-paths.pdf",
+      "bytes": 29823,
+      "sha256": "b22770796bea24181a7751c746e8fcfa683802c628df75845e18f1f1e0da94c7"
+    },
+    {
+      "path": "paper/figures/binary13-web.tex",
+      "bytes": 28304,
+      "sha256": "26e1cd3e24f8fd6d0af7143ab26c11390363a70f34f956a5793c65cd03015af6"
+    },
+    {
+      "path": "paper/figures/braden-first-leg.pdf",
+      "bytes": 67342,
+      "sha256": "111e051ba3725619c25903d302a059b9532aae7df800a346fa938112f7da30f1"
+    },
+    {
+      "path": "paper/figures/branched-flower-optimization.pdf",
+      "bytes": 31565,
+      "sha256": "1adbb93832f74544804ca1b124e6138683b918d31063b35ea03abd6984475f37"
+    },
+    {
+      "path": "paper/figures/charge-roundings.tex",
+      "bytes": 1053,
+      "sha256": "45a86dff49e7bdce19fb3fa0ad68dd6f38887c81c09855385b2ec1907c7c38d7"
+    },
+    {
+      "path": "paper/figures/colored-zip-reflection.pdf",
+      "bytes": 454923,
+      "sha256": "c558124fc3639e7fee889958b39306c239f295f8dd4aba89144024a5fd080a6b"
+    },
+    {
+      "path": "paper/figures/endomorphism-stack.pdf",
+      "bytes": 74815,
+      "sha256": "1251e3ef87928796cf204f50cdea70c5af0d86265d2fb6dcd04858c61da4969e"
+    },
+    {
+      "path": "paper/figures/finite-prefix-web.tex",
+      "bytes": 3541,
+      "sha256": "69defe0aec98bde87567a7fbb8b801c101cbcc66eaa5a479bccb4fe18f7804bc"
+    },
+    {
+      "path": "paper/figures/first-red-graphs.tex",
+      "bytes": 16365,
+      "sha256": "23f48a68325b4e113684ce206ee38fba5bae466cd81aeda4c574a8c349171425"
+    },
+    {
+      "path": "paper/figures/flag-two-cuts.tex",
+      "bytes": 9285,
+      "sha256": "fbdc8e6f071f58dd824a8b8fb15e0739a63fdd0f090dbab3ada95cc05f6e0f7f"
+    },
+    {
+      "path": "paper/figures/flower-edge-resolution.pdf",
+      "bytes": 196314,
+      "sha256": "6eecfb999f5d7309717733c692d6f4c2440e4a66eac929d67c34b3394e93e35f"
+    },
+    {
+      "path": "paper/figures/flower-foam.pdf",
+      "bytes": 477379,
+      "sha256": "9e54d141715fb42a8ea873c5567966107d4c9eb071fda5455a08cbe14fd867b6"
+    },
+    {
+      "path": "paper/figures/flower-opening.tex",
+      "bytes": 2837,
+      "sha256": "c09b2bebd7dea66650a50343c25b3edde880330d37a40d18d85ac2c7be0e5ac4"
+    },
+    {
+      "path": "paper/figures/flower-orientations.tex",
+      "bytes": 708,
+      "sha256": "9d809ed3d6bd3b3e97478f459da323b09988d30a6f8a3432a55d9401c00ad530"
+    },
+    {
+      "path": "paper/figures/flower-prism.tex",
+      "bytes": 959,
+      "sha256": "2aefce1a6874ea931c96662948aa246cce52b6fa1c736ed66615d1ab9fc60d02"
+    },
+    {
+      "path": "paper/figures/flower_colorings.pdf",
+      "bytes": 10251,
+      "sha256": "49bb40d6eca5768643424ae27d59be5b525eb0ac939ca6677b52b56d4a1f1d60"
+    },
+    {
+      "path": "paper/figures/fork-on-an-arc.tex",
+      "bytes": 1525,
+      "sha256": "d993abb107ad1453f49f070aa6a8678bf78ce6dd7365138dc2141830b84f4599"
+    },
+    {
+      "path": "paper/figures/glimpse-annulus.tex",
+      "bytes": 213,
+      "sha256": "05b3c3694cd0baa7f68483aa2908163ce42ff6dc8cc09ece57d6f037bc139745"
+    },
+    {
+      "path": "paper/figures/glimpse-disk-panel.tex",
+      "bytes": 910,
+      "sha256": "a59145562ee77e412a5daaa76bd64c9a2117dd7767b3eda354788fe8d729175e"
+    },
+    {
+      "path": "paper/figures/glimpse-flags.tex",
+      "bytes": 1118,
+      "sha256": "d818f22cce2ab9c01c03008f26f0a7c0aba2079ba66c163f067b116fce3e4991"
+    },
+    {
+      "path": "paper/figures/glimpse-six-flags.tex",
+      "bytes": 680,
+      "sha256": "783f0568278d9e8279464f51a448ff1a41fa4e33e24f814289a4943e66cd4fd5"
+    },
+    {
+      "path": "paper/figures/glimpse-six.tex",
+      "bytes": 16943,
+      "sha256": "b4ba92f786b3a1f5a9908633fb0fece2420a623396146ac7759d046bb2a843b8"
+    },
+    {
+      "path": "paper/figures/glimpse-strip-panel.tex",
+      "bytes": 4841,
+      "sha256": "3e5e21b6bd6fab7e2a1069595f6e31ab3c4961249927a4cd39cbd3a13490b3e8"
+    },
+    {
+      "path": "paper/figures/honeycomb-dual.tex",
+      "bytes": 2122,
+      "sha256": "8e80be162a4ecdafe3999bfb033b95e902e0f1b53de16e833a4b9cf35f2e8f50"
+    },
+    {
+      "path": "paper/figures/honeycomb-two-projectors.pdf",
+      "bytes": 129007,
+      "sha256": "d5f75bc8276c2b7081ed08658af23be134c66e288280e372815940a6e1a9309f"
+    },
+    {
+      "path": "paper/figures/interface-webs.tex",
+      "bytes": 1688,
+      "sha256": "34828c09e3571059c626e387d3ab0104ccb68a166e0e85453e68abf014adf5a2"
+    },
+    {
+      "path": "paper/figures/ladder-rung-states.pdf",
+      "bytes": 76883,
+      "sha256": "36c01d51c2f763fa1e4409f7edcb53f5f4edb341ab7ca805cbd0aa702a40ef79"
+    },
+    {
+      "path": "paper/figures/layered-strata.tex",
+      "bytes": 2783,
+      "sha256": "6e16e2e4695f7d0a234a3ffcb2e4cd11ca4a74815e72958a0368a9394c555d88"
+    },
+    {
+      "path": "paper/figures/local-pigments.tex",
+      "bytes": 1880,
+      "sha256": "3e17821e559ab53f04ac7e10ba0377839e011316cbfa3eee154d60d28120b051"
+    },
+    {
+      "path": "paper/figures/matching-closures.tex",
+      "bytes": 1295,
+      "sha256": "ad8422136de8092887a7f7c9c50595772598a7ca89cf6f95ba82034497ca0cf1"
+    },
+    {
+      "path": "paper/figures/matching-saddle.pdf",
+      "bytes": 1017848,
+      "sha256": "86e4bdddc12fe551cc7d0c6e20a4e104660f625848e396b77248794cfa559422"
+    },
+    {
+      "path": "paper/figures/native_kazhdan_lusztig_webs.pdf",
+      "bytes": 21377,
+      "sha256": "42021ef4afe43566bacfc115090528809dab26dfe40df89c75989b5d5573bc9b"
+    },
+    {
+      "path": "paper/figures/near_steinberg_strips.pdf",
+      "bytes": 89901,
+      "sha256": "4465fafe80b40867f8fecf927b3b2abd5e21f51acc9e9c6956b0db2469d4fa7f"
+    },
+    {
+      "path": "paper/figures/opening-daffodil.png",
+      "bytes": 1468346,
+      "sha256": "3213aaa21b9ce87f6bbf88e941e14ba71838a6778e88f7afda422867389ec5dc"
+    },
+    {
+      "path": "paper/figures/pavement-flowers.pdf",
+      "bytes": 4200687,
+      "sha256": "d0f81e0617dd9ffcf51322f4af4e33ad0819c1534929d4693c60f14a57ac2ad4"
+    },
+    {
+      "path": "paper/figures/petal-foam.pdf",
+      "bytes": 88764,
+      "sha256": "3f76918bce82071cb788c355f42f4b096423dfe6685e128bae4f2fe358b6d255"
+    },
+    {
+      "path": "paper/figures/prism-digon-foam.pdf",
+      "bytes": 721143,
+      "sha256": "571cc443bebb4796e3ee925e217a892a51983c6b6f164f2ea7910c833e373a8b"
+    },
+    {
+      "path": "paper/figures/prism-join.pdf",
+      "bytes": 16686,
+      "sha256": "f06bf9ce1cffdf85fd94c17f136e6a6866e58d8111151fff3c7e0ab411fb1bca"
+    },
+    {
+      "path": "paper/figures/prism-square-resolution.pdf",
+      "bytes": 38837,
+      "sha256": "596361ca389386f7cfd4eaf26068c5648d257a2e21eae20c639408a2097cc20b"
+    },
+    {
+      "path": "paper/figures/proof-overview.pdf",
+      "bytes": 229499,
+      "sha256": "9f7bcde131f48029397cd6a4e124bd4ac8f416164d41bd04988b0d66c24b7f39"
+    },
+    {
+      "path": "paper/figures/rail-orientations.tex",
+      "bytes": 1244,
+      "sha256": "7df694422de8aa7f67cf08e083d87f71f13657a653531ccc0d09dd95937ac0f2"
+    },
+    {
+      "path": "paper/figures/red-corner-web.tex",
+      "bytes": 3046,
+      "sha256": "753f2a0c56f25c90ac6853522e64673ee5a7e53d54eb3478ff1062006822c7a9"
+    },
+    {
+      "path": "paper/figures/red-face-selection.tex",
+      "bytes": 2158,
+      "sha256": "ec0c3aa79b34414a9a73047798146cc781956c19c3042cb692022261c9552170"
+    },
+    {
+      "path": "paper/figures/red-orientation-test.tex",
+      "bytes": 1357,
+      "sha256": "e9deaf9b1a8e57e6fa436220d9535a3e1bc182ba83ad030e0a534fe83dccf28d"
+    },
+    {
+      "path": "paper/figures/red-theta-count.tex",
+      "bytes": 1268,
+      "sha256": "2a681f3d34add738e5735d22b800d3e220fae6f28059a6f546d797d23d854cdb"
+    },
+    {
+      "path": "paper/figures/single-cell.tex",
+      "bytes": 3434,
+      "sha256": "ae91cd0612d89a22a62f997d46ba529847a8000419fc20ee0f93b3e8f1d41d18"
+    },
+    {
+      "path": "paper/figures/speyer-flower-lattice.tex",
+      "bytes": 2536,
+      "sha256": "68fe4bef645b0ba558fd8a122071e4e620ead0df4f5fa375ae39f7fe13866561"
+    },
+    {
+      "path": "paper/figures/staircase-band.tex",
+      "bytes": 533,
+      "sha256": "83204819d8286ea11d864c4d1bcf03b228faa96f2f3d85b445582e5f78a8aabf"
+    },
+    {
+      "path": "paper/figures/strip-two-states.tex",
+      "bytes": 581,
+      "sha256": "d803bcaa5dcd95dcc0a42d89dff0034461aaacbb087a8ea76075140a916b62c4"
+    },
+    {
+      "path": "paper/figures/three-flower-pigments.tex",
+      "bytes": 11018,
+      "sha256": "0245be9cdbe79fbfed1aee0374c001de54d887131e09003c8a93c097756c8798"
+    },
+    {
+      "path": "paper/figures/three-flowers-comparison.tex",
+      "bytes": 6466,
+      "sha256": "59e0894f8baeddcecac96d7fda89b9bc131b6b1cb8a008ef436e2563ab2062d0"
+    },
+    {
+      "path": "paper/figures/torsion-proliferation-packing.pdf",
+      "bytes": 17543,
+      "sha256": "fcb5340f189b53f9fbf8bf54874a91ca0ad861e1d97a7058f0fafa9a5278ae46"
+    },
+    {
+      "path": "paper/figures/two-flags.tex",
+      "bytes": 625,
+      "sha256": "d54209593b771908d9ca4272a1559942356c9d5a899878c31ef8aa0618108095"
+    },
+    {
+      "path": "paper/figures/two-flower-theta.pdf",
+      "bytes": 19455,
+      "sha256": "cdf3cf86e858a304794bfe3a31d623f0971e71ea87c79130769bbc4089ed9733"
+    },
+    {
+      "path": "paper/figures/webs-and-foams-figure.pdf",
+      "bytes": 616247,
+      "sha256": "672821380ded6d9c71f16a6a061aeeaf1d4bef2db7c467d929dfadb2a7982591"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 301782,
+      "sha256": "10aff1746d969e982c8986b0f6a828d132565843335fa527cf98e09e6b3fb67b"
     }
-  ]
+  ],
+  "base_commit": "95f3c73e98dee49e499cf2766794ae9383d665bf"
 }

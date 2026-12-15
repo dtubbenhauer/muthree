@@ -1,0 +1,19 @@
+% Identity strips on one oriented arc, with their degrees.
+\begin{tikzpicture}[baseline=(current bounding box.center),x=1cm,y=1cm,
+  line cap=round,line join=round]
+  \foreach \offset/\dots/\degree in {0/0/0,1.6/1/2,3.2/2/4}{
+    \begin{scope}[shift={(\offset,0)}]
+      \path[fill=flowerice,draw=flowerblue!65,line width=.52pt]
+        (-.53,0)--(.43,0)--(.53,.51)--(-.43,.51)--cycle;
+      \foreach \x/\y in {0/0,.1/.51}{
+        \draw[flowerblue,line width=.8pt] (-.53+\x,\y)--(.43+\x,\y);
+        \draw[flowerblue,line width=.65pt,-{Stealth[length=3pt,width=2.6pt]}]
+          (-.12+\x,\y)--(.08+\x,\y);
+      }
+      \ifnum\dots=1\fill[black!85] (0,.26) circle[radius=1.5pt];\fi
+      \ifnum\dots=2\fill[black!85] (-.15,.26) circle[radius=1.5pt]
+                                      (.15,.26) circle[radius=1.5pt];\fi
+      \node[below,font=\scriptsize,inner sep=2pt] at (0,-.02) {degree $\degree$};
+    \end{scope}
+  }
+\end{tikzpicture}

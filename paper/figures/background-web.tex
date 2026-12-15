@@ -1,0 +1,71 @@
+% The same four oriented boundary germs are used in all three square disks.
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+  web/.style={draw=flowerblue,line width=1pt,line cap=round,line join=round},
+  disk/.style={draw=black!26,fill=black!2,line width=.4pt,dash pattern=on 1.7pt off 1.7pt},
+  direction/.style={web,-{Stealth[length=3.4pt,width=3.5pt]}},
+  source/.style={circle,draw=flowerblue,fill=flowerblue,inner sep=0pt,minimum size=2.9pt},
+  sink/.style={circle,draw=flowerblue,fill=white,line width=.65pt,inner sep=0pt,minimum size=3.1pt},
+  lab/.style={font=\small,inner sep=1pt}]
+
+  % A closed circle and the empty diagram.
+  \draw[disk] (0,0) circle (.74);
+  \draw[web] (0,0) circle (.36);
+  \draw[direction] (22:.36) arc[start angle=22,end angle=86,radius=.36];
+  \node at (1.03,0) {$=$};
+  \node at (1.51,0) {$[3]$};
+  \draw[disk] (2.60,0) circle (.74);
+  \node[lab] at (1.30,-1.02) {circle};
+
+  % Both external arrows point up. The parallel sides go from source to sink.
+  \begin{scope}[xshift=4.70cm]
+    \draw[disk] (0,0) circle (.74);
+    \draw[web] (0,-.74)--(0,-.32) (0,.32)--(0,.74);
+    \draw[direction] (0,-.72)--(0,-.45);
+    \draw[direction] (0,.35)--(0,.64);
+    \draw[web] (0,.32) .. controls (-.41,.18) and (-.41,-.18) .. (0,-.32)
+                        .. controls (.41,-.18) and (.41,.18) .. cycle;
+    \node[source] at (0,.32) {};
+    \node[sink] at (0,-.32) {};
+    \node at (1.04,0) {$=$};
+    \node at (1.52,0) {$[2]$};
+    \begin{scope}[xshift=2.61cm]
+      \draw[disk] (0,0) circle (.74);
+      \draw[web] (0,-.74)--(0,.74);
+      \draw[direction] (0,-.72)--(0,-.45);
+      \draw[direction] (0,.35)--(0,.64);
+    \end{scope}
+    \node[lab] at (1.30,-1.02) {digon};
+  \end{scope}
+
+  % Indices denote NW, NE, SW, SE corners through their signs.
+  \foreach \position/\term in {9.40/0,11.40/1,13.40/2}{
+    \begin{scope}[xshift=\position cm]
+      \draw[disk] (0,0) circle (.74);
+      \foreach \x/\y in {-1/1,1/1,-1/-1,1/-1}{
+        \draw[web] ({.52326*\x},{.52326*\y}) -- ({.26*\x},{.26*\y});
+        \ifnum\x=\y\relax
+          \draw[direction] ({.507*\x},{.507*\y}) -- ({.352*\x},{.352*\y});
+        \else
+          \draw[direction] ({.29*\x},{.29*\y}) -- ({.455*\x},{.455*\y});
+        \fi
+      }
+      \ifcase\term\relax
+        \draw[web] (-.26,.26)--(.26,.26)--(.26,-.26)--(-.26,-.26)--cycle;
+        \node[source] at (-.26,.26) {}; \node[source] at (.26,-.26) {};
+        \node[sink] at (.26,.26) {}; \node[sink] at (-.26,-.26) {};
+      \or
+        \foreach \y in {-1,1}{
+          \draw[web] (.26,{.26*\y}) .. controls
+            (.13,{.13*\y}) and (-.13,{.13*\y}) .. (-.26,{.26*\y});
+        }
+      \or
+        \foreach \x in {-1,1}{
+          \draw[web] ({.26*\x},.26) .. controls
+            ({.13*\x},.13) and ({.13*\x},-.13) .. ({.26*\x},-.26);
+        }
+      \fi
+    \end{scope}
+  }
+  \node at (10.40,0) {$=$}; \node at (12.40,0) {$+$};
+  \node[lab] at (11.40,-1.02) {square};
+\end{tikzpicture}

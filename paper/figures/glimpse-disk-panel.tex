@@ -1,0 +1,22 @@
+% The dots are the 127 face centers of H_6 in axial coordinates.
+\resizebox{!}{27mm}{%
+\begin{tikzpicture}[x=3mm,y=3mm,line cap=round,line join=round]
+  \foreach \q in {-6,...,6}{
+    \foreach \r in {-6,...,6}{
+      \ifnum\numexpr\q+\r\relax<7
+      \ifnum\numexpr\q+\r\relax>-7
+        \fill[flowerblue!72] ({\q+\r/2},{.8660254*\r}) circle (.14);
+      \fi\fi
+    }
+  }
+  \foreach \q/\r in {0/0,4/0,-4/0,0/4,0/-4,4/-4,-4/4}{
+    \begin{scope}[shift={({\q+\r/2},{.8660254*\r})}]
+      \fill[flowerred!9] (0:1) -- (60:1) -- (120:1) -- (180:1) --
+                              (240:1) -- (300:1) -- cycle;
+      \draw[flowerred,line width=.5pt] (0:1) -- (60:1) -- (120:1) --
+                             (180:1) -- (240:1) -- (300:1) -- cycle;
+      \foreach \a in {0,60,...,300}{\draw[red hexagon vertex] (\a:1) circle (.16);}
+      \fill[flowerblue] (0,0) circle (.15);
+    \end{scope}
+  }
+\end{tikzpicture}}

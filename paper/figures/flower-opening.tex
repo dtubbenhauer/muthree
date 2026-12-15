@@ -1,0 +1,64 @@
+% The 60-degree rotations of the eastern petal alternate the two
+% bipartite classes. East, the upper boundary leg runs in and the lower
+% one runs out. The corresponding arc on the right points down.
+\begin{tikzpicture}[x=.52cm,y=.52cm,baseline=(current bounding box.center),
+  line cap=round,line join=round,
+  web/.style={draw=flowerblue,line width=.87pt},
+  source/.style={circle,draw=flowerblue,fill=flowerblue,
+                 inner sep=0pt,minimum size=2.65pt,line width=.38pt},
+  sink/.style={circle,draw=flowerblue,fill=white,
+               inner sep=0pt,minimum size=2.65pt,line width=.65pt},
+  arc arrow/.style={web,-{Stealth[length=3.4pt,width=3.4pt]}},
+  map/.style={draw=black!85,line width=.64pt,-{Stealth[length=3.9pt,width=3.8pt]}}]
+
+  % Shade exactly the six selected faces, then draw each web edge once.
+  \foreach \j in {0,...,5}{
+    \begin{scope}[rotate={60*\j}]
+      \fill[flowerice] (.86603,.5)--(1.73205,1)--(2.59808,.5)
+                    --(2.59808,-.5)--(1.73205,-1)--(.86603,-.5)--cycle;
+    \end{scope}
+  }
+  \foreach \j in {0,...,5}{
+    \begin{scope}[rotate={60*\j}]
+      \draw[web] (.86603,.5)--(.86603,-.5)
+                 (.86603,.5)--(1.73205,1)--(2.59808,.5)
+                    --(2.59808,-.5)--(1.73205,-1)
+                 (2.59808,.5)--(3.0224,.745)
+                 (2.59808,-.5)--(3.0224,-.745);
+    \end{scope}
+  }
+  % Draw the markers after all incident edges so the sinks stay hollow.
+  \foreach \j in {0,...,5}{
+    \begin{scope}[rotate={60*\j}]
+      \ifodd\j\relax\def\first{source}\def\second{sink}%
+      \else\def\first{sink}\def\second{source}\fi
+      \node[\first]  at (.86603,.5) {};
+      \node[\second] at (1.73205,1) {};
+      \node[\first]  at (2.59808,.5) {};
+      \node[\second] at (2.59808,-.5) {};
+    \end{scope}
+  }
+  \draw[flowerred,line width=.79pt,dash pattern=on 2.4pt off 1.8pt]
+    (0:1.73205)--(60:1.73205)--(120:1.73205)--(180:1.73205)
+               --(240:1.73205)--(300:1.73205)--cycle;
+  \foreach \j in {0,...,5}{\draw[red hexagon vertex] ({60*\j}:1.73205) circle[radius=1.42pt];}
+  \node[inner sep=1.5pt] at (0,-3.80) {$W$};
+
+  \draw[map] (3.38,.45)--(5.66,.45) node[midway,above=1pt] {$\redfoam$};
+  \draw[map] (5.66,-.45)--(3.38,-.45) node[midway,below=1pt] {$i$};
+
+  \begin{scope}[xshift=4.70cm]
+    \foreach \j in {0,...,5}{
+      \begin{scope}[rotate={60*\j}]
+        \draw[web] (3.0224,.745) .. controls (2.59808,.5)
+                          and (2.59808,-.5) .. (3.0224,-.745);
+        % Follow the first half of the same cubic from its incoming end.
+        \ifodd\j\relax\def\d{-1}\else\def\d{1}\fi
+        \draw[arc arrow] (3.0224,{\d*.745})
+          .. controls (2.81024,{\d*.6225}) and (2.70416,{\d*.31125})
+          .. (2.70416,0);
+      \end{scope}
+    }
+    \node[inner sep=1.5pt] at (0,-3.80) {$R$};
+  \end{scope}
+\end{tikzpicture}

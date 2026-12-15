@@ -1,12 +1,16 @@
 {
   "manuscript": {
     "tex": {
-      "path": "main.tex",
-      "sha256": "fbe32161f5314731ba9c7756e5ca2e6f1bede201a526f9fc599d412c1116501d"
+      "path": "paper/main.tex",
+      "sha256": "10aff1746d969e982c8986b0f6a828d132565843335fa527cf98e09e6b3fb67b"
     },
     "pdf": {
       "path": "Hexagonal_webs.pdf",
-      "sha256": "eded29dfcebc3e33ba4ef527652ee72aab086ec677154c5bb97edd6a971de764"
+      "sha256": "fb5c85b6d8084df0637990d458cce9251dcc57836f99361adf1497e245c686b3"
+    },
+    "verification_source": {
+      "path": "main.tex",
+      "sha256": "fbe32161f5314731ba9c7756e5ca2e6f1bede201a526f9fc599d412c1116501d"
     }
   },
   "counts": {
@@ -14,7 +18,7 @@
     "lemmas": 34,
     "formalized_theorems": 6,
     "formalized_lemmas": 33,
-    "numbered_figures": 41,
+    "numbered_figures": 42,
     "bibliography_entries": 63
   },
   "proofs": [
@@ -34,7 +38,7 @@
       "number": "1C.1",
       "type": "theorem",
       "label": "thm:flags",
-      "pdf_page": 3,
+      "pdf_page": 4,
       "statement": "ai/paper.md#thm:flags",
       "proof": "ai/paper.md#proof-thm:flags",
       "formal_scope": "relative",
@@ -76,7 +80,7 @@
       "number": "1E.2",
       "type": "theorem",
       "label": "thm:strip",
-      "pdf_page": 6,
+      "pdf_page": 7,
       "statement": "ai/paper.md#thm:strip",
       "proof": "ai/paper.md#proof-thm:strip",
       "formal_scope": "relative",
@@ -104,7 +108,7 @@
       "number": "2A.1",
       "type": "lemma",
       "label": "thm:flower-pairing",
-      "pdf_page": 8,
+      "pdf_page": 9,
       "statement": "ai/paper.md#thm:flower-pairing",
       "proof": "ai/paper.md#proof-thm:flower-pairing",
       "formal_scope": "relative",
@@ -121,7 +125,7 @@
       "number": "2B.1",
       "type": "lemma",
       "label": "lem:mixed-hom",
-      "pdf_page": 9,
+      "pdf_page": 10,
       "statement": "ai/paper.md#lem:mixed-hom",
       "proof": "ai/paper.md#proof-lem:mixed-hom",
       "formal_scope": "relative",
@@ -134,7 +138,7 @@
       "number": "2C.3",
       "type": "lemma",
       "label": "prop:red-count",
-      "pdf_page": 10,
+      "pdf_page": 12,
       "statement": "ai/paper.md#prop:red-count",
       "proof": "ai/paper.md#proof-prop:red-count",
       "formal_scope": "relative",
@@ -146,7 +150,7 @@
       "number": "3B.3",
       "type": "lemma",
       "label": "prop:scalars",
-      "pdf_page": 12,
+      "pdf_page": 14,
       "statement": "ai/paper.md#prop:scalars",
       "proof": "ai/paper.md#proof-prop:scalars",
       "formal_scope": "relative",
@@ -159,7 +163,7 @@
       "number": "3C.1",
       "type": "lemma",
       "label": "lem:chain-closure",
-      "pdf_page": 13,
+      "pdf_page": 15,
       "statement": "ai/paper.md#lem:chain-closure",
       "proof": "ai/paper.md#proof-lem:chain-closure",
       "formal_scope": "relative",
@@ -173,7 +177,7 @@
       "number": "3D.1",
       "type": "lemma",
       "label": "lem:pigments",
-      "pdf_page": 13,
+      "pdf_page": 15,
       "statement": "ai/paper.md#lem:pigments",
       "proof": "ai/paper.md#proof-lem:pigments",
       "formal_scope": "relative",
@@ -187,7 +191,7 @@
       "number": "3E.1",
       "type": "lemma",
       "label": "thm:chain-order",
-      "pdf_page": 14,
+      "pdf_page": 16,
       "statement": "ai/paper.md#thm:chain-order",
       "proof": "ai/paper.md#proof-thm:chain-order",
       "formal_scope": "relative",
@@ -201,7 +205,7 @@
       "number": "3F.1",
       "type": "lemma",
       "label": "thm:prime",
-      "pdf_page": 15,
+      "pdf_page": 17,
       "statement": "ai/paper.md#thm:prime",
       "proof": "ai/paper.md#proof-thm:prime",
       "formal_scope": "relative",
@@ -215,7 +219,7 @@
       "number": "3F.3",
       "type": "lemma",
       "label": "cor:log-prime",
-      "pdf_page": 16,
+      "pdf_page": 18,
       "statement": "ai/paper.md#cor:log-prime",
       "proof": "ai/paper.md#proof-cor:log-prime",
       "formal_scope": "relative",
@@ -227,7 +231,7 @@
       "number": "3F.4",
       "type": "lemma",
       "label": "prop:size",
-      "pdf_page": 16,
+      "pdf_page": 18,
       "statement": "ai/paper.md#prop:size",
       "proof": "ai/paper.md#proof-prop:size",
       "formal_scope": "relative",
@@ -242,7 +246,7 @@
       "number": "3G.2",
       "type": "lemma",
       "label": "lem:polygon-closure",
-      "pdf_page": 17,
+      "pdf_page": 20,
       "statement": "ai/paper.md#lem:polygon-closure",
       "proof": "ai/paper.md#proof-lem:polygon-closure",
       "formal_scope": "relative",
@@ -254,7 +258,7 @@
       "number": "3G.3",
       "type": "lemma",
       "label": "cor:binary-order",
-      "pdf_page": 18,
+      "pdf_page": 20,
       "statement": "ai/paper.md#cor:binary-order",
       "proof": "ai/paper.md#proof-cor:binary-order",
       "formal_scope": "relative",
@@ -269,7 +273,7 @@
       "number": "4B.1",
       "type": "lemma",
       "label": "lem:rectangle-two-rsk",
-      "pdf_page": 19,
+      "pdf_page": 22,
       "statement": "ai/paper.md#lem:rectangle-two-rsk",
       "proof": "ai/paper.md#proof-lem:rectangle-two-rsk",
       "formal_scope": "relative",
@@ -283,7 +287,7 @@
       "number": "4C.1",
       "type": "lemma",
       "label": "lem:integral",
-      "pdf_page": 20,
+      "pdf_page": 23,
       "statement": "ai/paper.md#lem:integral",
       "proof": "ai/paper.md#proof-lem:integral",
       "formal_scope": "relative",
@@ -297,7 +301,7 @@
       "number": "4C.2",
       "type": "lemma",
       "label": "lem:dynkin",
-      "pdf_page": 20,
+      "pdf_page": 24,
       "statement": "ai/paper.md#lem:dynkin",
       "proof": "ai/paper.md#proof-lem:dynkin",
       "formal_scope": "relative",
@@ -309,7 +313,7 @@
       "number": "4D.1",
       "type": "lemma",
       "label": "prop:fixed-parabolic-correction",
-      "pdf_page": 21,
+      "pdf_page": 25,
       "statement": "ai/paper.md#prop:fixed-parabolic-correction",
       "proof": "ai/paper.md#proof-prop:fixed-parabolic-correction",
       "formal_scope": "relative",
@@ -325,7 +329,7 @@
       "number": "4D.2",
       "type": "lemma",
       "label": "cor:chain-flag-coefficient",
-      "pdf_page": 21,
+      "pdf_page": 26,
       "statement": "ai/paper.md#cor:chain-flag-coefficient",
       "proof": "ai/paper.md#proof-cor:chain-flag-coefficient",
       "formal_scope": "relative",
@@ -345,7 +349,7 @@
       "number": "4F.1",
       "type": "lemma",
       "label": "prop:local-primary-form",
-      "pdf_page": 23,
+      "pdf_page": 28,
       "statement": "ai/paper.md#prop:local-primary-form",
       "proof": "ai/paper.md#proof-prop:local-primary-form",
       "formal_scope": "relative",
@@ -361,7 +365,7 @@
       "number": "4F.2",
       "type": "lemma",
       "label": "cor:integral-local-intersection",
-      "pdf_page": 24,
+      "pdf_page": 30,
       "statement": "ai/paper.md#cor:integral-local-intersection",
       "proof": "ai/paper.md#proof-cor:integral-local-intersection",
       "formal_scope": "relative",
@@ -374,7 +378,7 @@
       "number": "4G.1",
       "type": "lemma",
       "label": "thm:layered",
-      "pdf_page": 25,
+      "pdf_page": 30,
       "statement": "ai/paper.md#thm:layered",
       "proof": "ai/paper.md#proof-thm:layered",
       "formal_scope": "relative",
@@ -386,7 +390,7 @@
       "number": "4G.2",
       "type": "lemma",
       "label": "cor:many-constituents",
-      "pdf_page": 25,
+      "pdf_page": 31,
       "statement": "ai/paper.md#cor:many-constituents",
       "proof": "ai/paper.md#proof-cor:many-constituents",
       "formal_scope": "relative",
@@ -398,7 +402,7 @@
       "number": "4I.1",
       "type": "lemma",
       "label": "L:Optimal",
-      "pdf_page": 28,
+      "pdf_page": 34,
       "statement": "ai/paper.md#L:Optimal",
       "proof": "ai/paper.md#proof-L:Optimal",
       "formal_scope": "proof-sketch-only",
@@ -408,7 +412,7 @@
       "number": "5A.1",
       "type": "lemma",
       "label": "lem:packing-projectors",
-      "pdf_page": 29,
+      "pdf_page": 37,
       "statement": "ai/paper.md#lem:packing-projectors",
       "proof": "ai/paper.md#proof-lem:packing-projectors",
       "formal_scope": "relative",
@@ -426,7 +430,7 @@
       "number": "5B.1",
       "type": "lemma",
       "label": "cor:optimal-web",
-      "pdf_page": 30,
+      "pdf_page": 38,
       "statement": "ai/paper.md#cor:optimal-web",
       "proof": "ai/paper.md#proof-cor:optimal-web",
       "formal_scope": "relative",
@@ -440,7 +444,7 @@
       "number": "6C.1",
       "type": "lemma",
       "label": "prop:strip-sum",
-      "pdf_page": 33,
+      "pdf_page": 42,
       "statement": "ai/paper.md#prop:strip-sum",
       "proof": "ai/paper.md#proof-prop:strip-sum",
       "formal_scope": "relative",
@@ -456,7 +460,7 @@
       "number": "6D.1",
       "type": "lemma",
       "label": "prop:square-mass",
-      "pdf_page": 33,
+      "pdf_page": 44,
       "statement": "ai/paper.md#prop:square-mass",
       "proof": "ai/paper.md#proof-prop:square-mass",
       "formal_scope": "relative",
@@ -471,7 +475,7 @@
       "number": "7A.1",
       "type": "lemma",
       "label": "cor:affine",
-      "pdf_page": 35,
+      "pdf_page": 46,
       "statement": "ai/paper.md#cor:affine",
       "proof": "ai/paper.md#proof-cor:affine",
       "formal_scope": "relative",
@@ -485,7 +489,7 @@
       "number": "7B.1",
       "type": "lemma",
       "label": "lem:affine-averaging",
-      "pdf_page": 35,
+      "pdf_page": 46,
       "statement": "ai/paper.md#lem:affine-averaging",
       "proof": "ai/paper.md#proof-lem:affine-averaging",
       "formal_scope": "relative",
@@ -497,7 +501,7 @@
       "number": "7C.1",
       "type": "lemma",
       "label": null,
-      "pdf_page": 36,
+      "pdf_page": 47,
       "statement": "ai/paper.md#statement-7C.1",
       "proof": "ai/paper.md#proof-statement-7C.1",
       "formal_scope": "relative",
@@ -510,7 +514,7 @@
       "number": "7C.4",
       "type": "lemma",
       "label": "prop:charge-walks",
-      "pdf_page": 36,
+      "pdf_page": 47,
       "statement": "ai/paper.md#prop:charge-walks",
       "proof": "ai/paper.md#proof-prop:charge-walks",
       "formal_scope": "relative",
@@ -523,7 +527,7 @@
       "number": "7D.1",
       "type": "lemma",
       "label": "prop:first-charges",
-      "pdf_page": 37,
+      "pdf_page": 48,
       "statement": "ai/paper.md#prop:first-charges",
       "proof": "ai/paper.md#proof-prop:first-charges",
       "formal_scope": "relative",
@@ -541,7 +545,7 @@
       "number": "7E.1",
       "type": "lemma",
       "label": "prop:mean-charge",
-      "pdf_page": 38,
+      "pdf_page": 49,
       "statement": "ai/paper.md#prop:mean-charge",
       "proof": "ai/paper.md#proof-prop:mean-charge",
       "formal_scope": "relative",
@@ -555,7 +559,7 @@
       "number": "CA.1",
       "type": "lemma",
       "label": "lem:ordinary-chain-double",
-      "pdf_page": 41,
+      "pdf_page": 52,
       "statement": "ai/paper.md#lem:ordinary-chain-double",
       "proof": "ai/paper.md#proof-lem:ordinary-chain-double",
       "formal_scope": "relative",
@@ -568,7 +572,7 @@
       "number": "CD.1",
       "type": "lemma",
       "label": "lem:binary-top-degree",
-      "pdf_page": 44,
+      "pdf_page": 55,
       "statement": "ai/paper.md#lem:binary-top-degree",
       "proof": "ai/paper.md#proof-lem:binary-top-degree",
       "formal_scope": "relative",
@@ -585,8 +589,9 @@
       "label": "fig:flower",
       "pdf_page": 1,
       "sources": [
-        "figures/flower-opening.tex",
-        "figures/flower-orientations.tex"
+        "paper/figures/pavement-flowers.pdf",
+        "paper/figures/flower-opening.tex",
+        "paper/figures/flower-orientations.tex"
       ]
     },
     {
@@ -594,7 +599,8 @@
       "label": "fig:opening-shape",
       "pdf_page": 2,
       "sources": [
-        "figures/opening-daffodil.png"
+        "paper/figures/opening-daffodil.png",
+        "paper/main.tex"
       ]
     },
     {
@@ -602,24 +608,24 @@
       "label": "fig:first-counts",
       "pdf_page": 3,
       "sources": [
-        "figures/first-red-graphs.tex"
+        "paper/figures/first-red-graphs.tex"
       ]
     },
     {
       "number": 4,
       "label": "fig:intro-six",
-      "pdf_page": 4,
+      "pdf_page": 5,
       "sources": [
-        "figures/glimpse-six.tex",
-        "figures/glimpse-six-flags.tex"
+        "paper/figures/glimpse-six.tex",
+        "paper/figures/glimpse-six-flags.tex"
       ]
     },
     {
       "number": 5,
       "label": "fig:glimpse-flags",
-      "pdf_page": 5,
+      "pdf_page": 6,
       "sources": [
-        "figures/glimpse-flags.tex"
+        "paper/figures/glimpse-flags.tex"
       ]
     },
     {
@@ -627,292 +633,311 @@
       "label": "fig:intro-families",
       "pdf_page": 6,
       "sources": [
-        "figures/glimpse-disk-panel.tex",
-        "figures/glimpse-strip-panel.tex",
-        "figures/glimpse-annulus.tex"
+        "paper/figures/glimpse-disk-panel.tex",
+        "paper/figures/glimpse-strip-panel.tex",
+        "paper/figures/glimpse-annulus.tex",
+        "paper/figures/near_steinberg_strips.pdf"
       ]
     },
     {
       "number": 7,
       "label": "fig:background-web",
-      "pdf_page": 8,
+      "pdf_page": 9,
       "sources": [
-        "figures/background-web.tex"
+        "paper/figures/background-web.tex"
       ]
     },
     {
       "number": 8,
       "label": "fig:background-foam",
-      "pdf_page": 9,
+      "pdf_page": 10,
       "sources": [
-        "figures/background-foam.tex"
+        "paper/figures/background-foam.tex"
       ]
     },
     {
       "number": 9,
       "label": "fig:background-zip",
-      "pdf_page": 9,
+      "pdf_page": 10,
       "sources": [
-        "figures/background-zip.tex"
+        "paper/figures/background-zip.tex",
+        "paper/main.tex"
       ]
     },
     {
       "number": 10,
       "label": "fig:matching-closures",
-      "pdf_page": 9,
+      "pdf_page": 10,
       "sources": [
-        "figures/matching-closures.tex"
+        "paper/figures/matching-closures.tex",
+        "paper/figures/matching-saddle.pdf",
+        "paper/main.tex"
       ]
     },
     {
       "number": 11,
       "label": "fig:red-selection",
-      "pdf_page": 10,
+      "pdf_page": 11,
       "sources": [
-        "figures/red-face-selection.tex"
+        "paper/figures/red-face-selection.tex"
       ]
     },
     {
       "number": 12,
       "label": "fig:background-reduction",
-      "pdf_page": 10,
+      "pdf_page": 11,
       "sources": [
-        "figures/background-reduction.tex"
+        "paper/figures/background-reduction.tex",
+        "paper/figures/flower-foam.pdf",
+        "paper/figures/petal-foam.pdf",
+        "paper/main.tex"
       ]
     },
     {
       "number": 13,
       "label": "fig:red-fit",
-      "pdf_page": 10,
+      "pdf_page": 12,
       "sources": [
-        "figures/red-orientation-test.tex"
+        "paper/figures/red-orientation-test.tex",
+        "paper/figures/flower-edge-resolution.pdf"
       ]
     },
     {
       "number": 14,
       "label": "fig:flower-prism",
-      "pdf_page": 11,
+      "pdf_page": 12,
       "sources": [
-        "figures/flower-prism.tex"
+        "paper/figures/flower-prism.tex",
+        "paper/figures/prism-digon-foam.pdf"
       ]
     },
     {
       "number": 15,
       "label": "fig:theta",
-      "pdf_page": 11,
+      "pdf_page": 13,
       "sources": [
-        "figures/two-flower-theta.pdf",
-        "figures/red-theta-count.tex"
+        "paper/figures/two-flower-theta.pdf",
+        "paper/figures/red-theta-count.tex"
       ]
     },
     {
       "number": 16,
       "label": "fig:chain",
-      "pdf_page": 12,
+      "pdf_page": 14,
       "sources": [
-        "figures/flower_chain.pdf"
+        "paper/figures/ladder-rung-states.pdf"
       ]
     },
     {
       "number": 17,
       "label": "fig:prism",
-      "pdf_page": 13,
+      "pdf_page": 15,
       "sources": [
-        "figures/prism-join.pdf"
+        "paper/figures/prism-join.pdf"
       ]
     },
     {
       "number": 18,
       "label": "fig:colored-three",
-      "pdf_page": 14,
+      "pdf_page": 16,
       "sources": [
-        "figures/three-flower-pigments.tex"
+        "paper/figures/three-flower-pigments.tex"
       ]
     },
     {
       "number": 19,
       "label": "fig:local-colors",
-      "pdf_page": 14,
+      "pdf_page": 16,
       "sources": [
-        "figures/local-pigments.tex"
+        "paper/figures/colored-zip-reflection.pdf",
+        "paper/figures/local-pigments.tex"
       ]
     },
     {
       "number": 20,
       "label": "fig:fork-arc",
-      "pdf_page": 15,
+      "pdf_page": 18,
       "sources": [
-        "figures/fork-on-an-arc.tex"
+        "paper/figures/fork-on-an-arc.tex"
       ]
     },
     {
       "number": 21,
       "label": "fig:rail-choices",
-      "pdf_page": 16,
+      "pdf_page": 18,
       "sources": [
-        "figures/rail-orientations.tex"
+        "paper/figures/rail-orientations.tex"
       ]
     },
     {
       "number": 22,
       "label": "fig:binary",
-      "pdf_page": 17,
+      "pdf_page": 19,
       "sources": [
-        "figures/binary13-red.tex",
-        "figures/binary13-web.tex"
+        "paper/figures/binary-thirteen-count.pdf",
+        "paper/figures/binary13-web.tex"
       ]
     },
     {
       "number": 23,
       "label": "fig:red-corner",
-      "pdf_page": 17,
+      "pdf_page": 19,
       "sources": [
-        "figures/red-corner-web.tex"
+        "paper/figures/red-corner-web.tex"
       ]
     },
     {
       "number": 24,
       "label": "fig:two-flags",
-      "pdf_page": 19,
+      "pdf_page": 21,
       "sources": [
-        "figures/braden-cut-webs.tex",
-        "figures/two-flags.tex"
+        "paper/figures/braden-first-leg.pdf",
+        "paper/figures/two-flags.tex"
       ]
     },
     {
       "number": 25,
       "label": "fig:braden",
-      "pdf_page": 19,
+      "pdf_page": 22,
       "sources": [
-        "figures/flag-tableaux-braden.tex"
+        "paper/figures/braden-first-leg.pdf"
       ]
     },
     {
       "number": 26,
       "label": "fig:flag-two-cuts",
-      "pdf_page": 23,
+      "pdf_page": 27,
       "sources": [
-        "figures/flag-two-cuts.tex"
+        "paper/figures/flag-two-cuts.tex"
       ]
     },
     {
       "number": 27,
       "label": "fig:layered",
-      "pdf_page": 25,
+      "pdf_page": 30,
       "sources": [
-        "figures/layered-strata.tex"
+        "paper/figures/layered-strata.tex"
       ]
     },
     {
       "number": 28,
       "label": "fig:speyer-flower-lattice",
-      "pdf_page": 27,
+      "pdf_page": 34,
       "sources": [
-        "figures/speyer-flower-lattice.tex"
+        "paper/figures/speyer-flower-lattice.tex"
       ]
     },
     {
       "number": 29,
       "label": "fig:where-flowers-grow",
-      "pdf_page": 27,
+      "pdf_page": 34,
       "sources": [
-        "figures/torsion-proliferation-packing.pdf"
+        "paper/figures/torsion-proliferation-packing.pdf"
       ]
     },
     {
       "number": 30,
       "label": "fig:torsion-explosion-optimization",
-      "pdf_page": 28,
+      "pdf_page": 35,
       "sources": [
-        "figures/branched-flower-optimization.pdf"
+        "paper/figures/branched-flower-optimization.pdf"
       ]
     },
     {
       "number": 31,
       "label": "fig:packing",
-      "pdf_page": 29,
+      "pdf_page": 36,
       "sources": [
-        "figures/honeycomb_packing.pdf"
+        "paper/figures/honeycomb-two-projectors.pdf"
       ]
     },
     {
       "number": 32,
       "label": "fig:colorings",
-      "pdf_page": 30,
+      "pdf_page": 37,
       "sources": [
-        "figures/flower_colorings.pdf"
+        "paper/figures/flower_colorings.pdf"
       ]
     },
     {
       "number": 33,
       "label": "fig:honeycomb-dual",
-      "pdf_page": 30,
+      "pdf_page": 38,
       "sources": [
-        "figures/honeycomb-dual.tex"
+        "paper/figures/honeycomb-dual.tex"
       ]
     },
     {
       "number": 34,
       "label": "fig:strip",
-      "pdf_page": 31,
+      "pdf_page": 39,
       "sources": [
-        "figures/native_kazhdan_lusztig_webs.pdf"
+        "paper/figures/native_kazhdan_lusztig_webs.pdf",
+        "paper/main.tex"
       ]
     },
     {
       "number": 35,
       "label": "fig:strip-states",
-      "pdf_page": 32,
+      "pdf_page": 40,
       "sources": [
-        "figures/strip-two-states.tex"
+        "paper/figures/strip-two-states.tex"
       ]
     },
     {
       "number": 36,
       "label": "fig:finite-prefix-web",
-      "pdf_page": 32,
+      "pdf_page": 41,
       "sources": [
-        "figures/finite-prefix-web.tex"
+        "paper/figures/finite-prefix-web.tex"
       ]
     },
     {
       "number": 37,
       "label": "fig:annular",
-      "pdf_page": 34,
+      "pdf_page": 45,
       "sources": [
-        "figures/near_steinberg_strips.pdf"
+        "paper/figures/annular-examples.pdf"
       ]
     },
     {
       "number": 38,
-      "label": "fig:annular-first-sweep",
-      "pdf_page": 35,
+      "label": "fig:annular-key",
+      "pdf_page": 45,
       "sources": [
-        "figures/annular-first-sweep.tex"
+        "paper/figures/annular-key.pdf"
       ]
     },
     {
       "number": 39,
-      "label": "fig:charge-roundings",
-      "pdf_page": 36,
+      "label": "fig:annular-first-sweep",
+      "pdf_page": 45,
       "sources": [
-        "figures/charge-roundings.tex"
+        "paper/figures/annular-sweep-periods.pdf"
       ]
     },
     {
       "number": 40,
-      "label": "fig:affine-band",
-      "pdf_page": 37,
+      "label": "fig:charge-roundings",
+      "pdf_page": 47,
       "sources": [
-        "figures/staircase-band.tex"
+        "paper/figures/charge-roundings.tex"
       ]
     },
     {
       "number": 41,
-      "label": "fig:open-chain-cell",
-      "pdf_page": 43,
+      "label": "fig:affine-band",
+      "pdf_page": 48,
       "sources": [
-        "figures/single-cell.tex"
+        "paper/figures/staircase-band.tex"
+      ]
+    },
+    {
+      "number": 42,
+      "label": "fig:open-chain-cell",
+      "pdf_page": 54,
+      "sources": [
+        "paper/figures/single-cell.tex"
       ]
     }
   ],
@@ -1094,10 +1119,6 @@
       "entry": "ai/paper.md#ref-MV07"
     },
     {
-      "key": "Mat26",
-      "entry": "ai/paper.md#ref-Mat26"
-    },
-    {
       "key": "Matxx",
       "entry": "ai/paper.md#ref-Matxx"
     },
@@ -1136,6 +1157,10 @@
     {
       "key": "Spe26",
       "entry": "ai/paper.md#ref-Spe26"
+    },
+    {
+      "key": "SWxx",
+      "entry": "ai/paper.md#ref-SWxx"
     },
     {
       "key": "Str05",

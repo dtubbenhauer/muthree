@@ -1,0 +1,44 @@
+% Three local selections at the same vertex of a hexagonal tiling.
+% Rotating the upper sector by 120 or 240 degrees produces its neighbors.
+\begin{tikzpicture}[x=.54cm,y=.54cm,line cap=round,line join=round,
+  primal/.style={draw=flowerblue,line width=.70pt},
+  dual edge/.style={draw=flowerred,line width=.85pt,dash pattern=on 2pt off 1.2pt}]
+\foreach \offset/\numberchosen/\panelname in
+  {0/1/{one face},4.55/2/{two adjacent faces},9.10/3/{three faces (forbidden)}}{%
+  \begin{scope}[xshift=\offset cm]
+    % Fill just the selected faces. White faces have no dual vertex.
+    \foreach \angle/\index in {0/1,120/2,240/3}{%
+      \ifnum\index>\numberchosen\relax\else
+        \begin{scope}[rotate=\angle]
+          \fill[flowerice] (0,0)--(.86603,.5)--(.86603,1.5)--(0,2)
+             --(-.86603,1.5)--(-.86603,.5)--cycle;
+        \end{scope}
+      \fi}
+    % Four outer sides, one shared side, and three continuations per sector.
+    \foreach \angle in {0,120,240}{%
+      \begin{scope}[rotate=\angle]
+        \draw[primal] (.86603,.5)--(.86603,1.5)--(0,2)
+                      --(-.86603,1.5)--(-.86603,.5)
+                      (0,0)--(.86603,.5)
+                      (0,2)--(0,2.25)
+                      (.86603,1.5)--(1.08254,1.625)
+                      (-.86603,1.5)--(-1.08254,1.625);
+      \end{scope}}
+    \coordinate (top) at (0,1);
+    \coordinate (left) at (-.86603,-.5);
+    \coordinate (right) at (.86603,-.5);
+    \ifnum\numberchosen=1
+      % Only the germ pointing away from the selected sector is gray at v.
+      \draw[black!65,line width=1.9pt] (0,0)--(0,-.54);
+      \node[anchor=east,font=\scriptsize,inner sep=.4pt,text=black!80]
+         at (-.10,-.33) {gray};
+    \fi
+    \ifnum\numberchosen>1 \draw[dual edge] (top)--(left);\fi
+    \ifnum\numberchosen>2 \draw[dual edge] (left)--(right)--(top);\fi
+    \foreach \name/\index in {top/1,left/2,right/3}{%
+      \ifnum\index>\numberchosen\relax\else
+        \draw[red hexagon vertex] (\name) circle[radius=1.55pt];\fi}
+    \fill[flowerblue] (0,0) circle[radius=1.25pt];
+    \node[font=\small,anchor=north,inner sep=1pt] at (0,-1.98) {\panelname};
+  \end{scope}}
+\end{tikzpicture}

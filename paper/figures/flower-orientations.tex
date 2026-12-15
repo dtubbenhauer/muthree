@@ -1,0 +1,17 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),x=.73cm,y=.73cm]
+\foreach \offset/\step in {0/1,2.65/-1}{
+  \begin{scope}[shift={(\offset,0)}]
+    \foreach \i in {0,...,5}{
+      \pgfmathtruncatemacro{\angleA}{30+60*\i}
+      \pgfmathtruncatemacro{\angleB}{\angleA+60*\step}
+      \coordinate (a) at (\angleA:.8);
+      \coordinate (b) at (\angleB:.8);
+      \draw[flowerred,line width=.73pt] (a)--(b);
+      \path (a)--(b) coordinate[pos=.66] (c);
+      \draw[flowerred,-{Stealth[length=3.2pt,width=2.8pt]},line width=.73pt] (a)--(c);
+    }
+    \foreach \i in {0,...,5}{\draw[red hexagon vertex] ({30+60*\i}:.8) circle[radius=1.38pt];}
+  \end{scope}
+}
+\node at (1.325,0) {$+$};
+\end{tikzpicture}

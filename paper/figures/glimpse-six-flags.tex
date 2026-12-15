@@ -1,0 +1,13 @@
+% Left to right gives the position, bottom to top the value.
+\begin{tikzpicture}[x=.093cm,y=.093cm]
+\newcommand{\drawintropermutation}[3]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[step=1,black!12,line width=.1pt] (0,0) grid (25,25);
+    \draw[step=5,flowerblue!45,line width=.32pt] (0,0) grid (25,25);
+    \foreach \val [count=\pos] in {#3}
+      \fill[flowerblue!80!black] (\pos-.5,\val-.5) circle[radius=.79pt];
+    \node[below] at (12.5,-1.2) {$#2$};
+  \end{scope}}
+\drawintropermutation{0}{x}{3,2,1,6,5,4,9,8,7,12,11,10,15,14,13,18,17,16,21,20,19,24,23,22,25}
+\drawintropermutation{29}{w}{9,15,2,17,3,5,6,11,1,18,4,12,13,20,7,21,8,14,23,24,10,25,16,19,22}
+\end{tikzpicture}
